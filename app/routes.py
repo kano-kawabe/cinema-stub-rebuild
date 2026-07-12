@@ -1,9 +1,63 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+
+from app.services import get_movies, save_movie
 
 
 main = Blueprint("main", __name__)
 
-
-@main.route("/")
+@main.route("/", methods=("GET", "POST"))
 def index():
-    return render_template("index.html")
+    if request.method == "POST":
+        title = request.form["title"].strip()
+        watch_date = request.form["watch_date"]
+        rating = request.form["rating"]
+        memory = request.form["memory"].strip()
+
+        error = validate_movie_form(
+            title=title,
+            watch_date=watch_date,
+            rating=rating,
+        )
+
+        if error is not None:
+            flash(error, "error")
+        else:
+            save_movie(
+                title=title,
+                watch_date=watch_date,
+                rating=int(rating),
+                memory=memory,
+            )
+
+            flash("映画を保存しました。", "success")
+
+            return redirect(url_for("main.index"))
+
+    movies = get_movies()
+
+    return render_template(
+        "index.html",
+        movies=movies,
+    )
+
+def validate_movie_form(title, watch_date, rating):
+    """映画登録フォームの入力内容を確認する。"""
+
+    if not title:
+        return "映画名を入力してください。"
+
+    if not watch_date:
+        return "鑑賞日を入力してください。"
+
+    if not rating:
+        return "評価を選択してください。"
+
+    try:
+        rating_number = int(rating)
+    except ValueError:
+        return "評価が正しくありません。"
+
+    if rating_number not in range(1, 6):
+        return "評価は1から5までで選択してください。"
+
+    return None

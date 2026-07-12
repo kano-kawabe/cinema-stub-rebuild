@@ -1,0 +1,82 @@
+import random
+
+from app.db import get_db
+
+
+SEAT_ROWS = "ABCDEFGHIJK"
+
+
+def create_seat():
+    """映画館の座席番号をランダムに作る。"""
+
+    row = random.choice(SEAT_ROWS)
+    number = random.randint(1, 20)
+
+    return f"{row}-{number}"
+
+
+def create_ticket_number(movie_id):
+    """映画IDから6桁のチケット番号を作る。"""
+
+    return f"{movie_id:06d}"
+
+
+def save_movie(title, watch_date, rating, memory):
+    """入力された映画をデータベースへ保存する。"""
+
+    db = get_db()
+
+    next_movie_id = db.execute(
+        """
+        SELECT COALESCE(MAX(id), 0) + 1
+        FROM movies
+        """
+    ).fetchone()[0]
+
+    ticket_number = create_ticket_number(next_movie_id)
+    seat = create_seat()
+
+    db.execute(
+        """
+        INSERT INTO movies (
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat,
+        ),
+    )
+
+    db.commit()
+
+def get_movies():
+    """登録済みの映画を新しく登録した順で取得する。"""
+
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            id,
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat,
+            created_at
+        FROM movies
+        ORDER BY id DESC
+        """
+    ).fetchall()
