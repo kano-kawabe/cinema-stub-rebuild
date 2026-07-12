@@ -31,12 +31,12 @@ def index():
 
             flash("映画を保存しました。", "success")
 
-            return redirect(url_for("main.index"))
+            return redirect(url_for("main.collection"))
 
     movies = get_movies()
 
     return render_template(
-        "index.html",
+        "issue.html",
         movies=movies,
     )
 
@@ -61,3 +61,13 @@ def validate_movie_form(title, watch_date, rating):
         return "評価は1から5までで選択してください。"
 
     return None
+
+@main.route("/collection")    
+def collection():
+
+    movies = get_movies()
+
+    return render_template(
+        "collection.html",
+        movies=movies,
+    )

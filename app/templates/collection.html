@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Collection
+{% endblock %}
+
+{% block content %}
+
+<h1>My Collection</h1>
+
+{% if movies %}
+
+<ul>
+
+{% for movie in movies %}
+
+<li>
+
+<p>No. {{ movie["ticket_number"] }}</p>
+
+<h3>{{ movie["title"] }}</h3>
+
+<p>{{ movie["watch_date"] }}</p>
+
+<p>
+
+{% for star in range(movie["rating"]) %}
+★
+{% endfor %}
+
+</p>
+
+<p>{{ movie["memory"] }}</p>
+
+<p>Seat {{ movie["seat"] }}</p>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>まだ半券はありません。</p>
+
+{% endif %}
+
+{% endblock %}
