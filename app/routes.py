@@ -10,6 +10,7 @@ from app.services import (
     update_movie,
     save_watch_movie,
     get_watch_movie_by_id,
+    toggle_favorite,
 )
 
 main = Blueprint("main", __name__)
@@ -158,6 +159,14 @@ def delete_movie(movie_id):
     delete_movie_by_id(movie_id)
 
     flash("映画を削除しました。", "success")
+
+    return redirect(url_for("main.collection"))
+
+@main.route("/movies/<int:movie_id>/favorite", methods=("POST",))
+def toggle_movie_favorite(movie_id):
+    toggle_favorite(movie_id)
+
+    flash("お気に入りを更新しました。", "success")
 
     return redirect(url_for("main.collection"))
 

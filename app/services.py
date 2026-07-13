@@ -73,6 +73,7 @@ def get_movies():
             watch_date,
             rating,
             memory,
+            favorite,
             ticket_number,
             seat,
             created_at
@@ -109,6 +110,7 @@ def get_movie_by_id(movie_id):
             watch_date,
             rating,
             memory,
+            favorite,
             ticket_number,
             seat,
             created_at
@@ -185,6 +187,25 @@ def delete_watch_movie_by_id(movie_id):
     db.execute(
         """
         DELETE FROM watch_list
+        WHERE id = ?
+        """,
+        (movie_id,),
+    )
+
+    db.commit()
+
+def toggle_favorite(movie_id):
+    """お気に入り状態を切り替える。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        UPDATE movies
+        SET favorite = CASE
+            WHEN favorite = 1 THEN 0
+            ELSE 1
+        END
         WHERE id = ?
         """,
         (movie_id,),

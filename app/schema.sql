@@ -9,6 +9,7 @@ CREATE TABLE movies (
     rating INTEGER NOT NULL
         CHECK (rating BETWEEN 1 AND 5),
     memory TEXT,
+    favorite INTEGER NOT NULL DEFAULT 0,
     poster_path TEXT,
     ticket_number TEXT NOT NULL UNIQUE,
     seat TEXT NOT NULL,

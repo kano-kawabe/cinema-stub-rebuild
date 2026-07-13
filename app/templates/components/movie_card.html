@@ -36,6 +36,19 @@
 
 <form
     method="post"
+    action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
+>
+    <button type="submit">
+        {% if movie["favorite"] %}
+            ⭐ Favorite
+        {% else %}
+            ☆ Favorite
+        {% endif %}
+    </button>
+</form>
+
+<form
+    method="post"
     action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
 >
     <button type="submit">

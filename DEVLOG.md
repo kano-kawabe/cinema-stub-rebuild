@@ -113,3 +113,19 @@ routes.pyは画面遷移と入力処理に集中させた。
 - フォームの修正箇所を1か所に集約
 - 重複コードを削減
 - 今後の入力項目追加やUI変更を行いやすい構成に改善
+
+## Mission9: Watch List
+
+### 実施内容
+
+- Watch Listページ作成
+- Watch List追加・一覧表示・削除
+- 「観た！」画面作成
+- Watch ListからCollectionへ映画を移動
+- 保存後にWatch Listから自動削除
+
+### 改善点
+
+- CollectionとWatch Listを分離
+- 映画鑑賞までの流れを自然なUXに改善
+- Service・Route・Templateの責務を維持したまま実装

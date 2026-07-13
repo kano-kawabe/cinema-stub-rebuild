@@ -43,9 +43,39 @@ def init_db_command():
     init_db()
     click.echo("Initialized the Cinema Stub database.")
 
+@click.command("add-favorite-column")
+def add_favorite_column_command():
+    """既存データを残したままfavoriteカラムを追加する。"""
+
+    db = get_db()
+
+    columns = db.execute(
+        "PRAGMA table_info(movies)"
+    ).fetchall()
+
+    column_names = [
+        column["name"]
+        for column in columns
+    ]
+
+    if "favorite" in column_names:
+        click.echo("favorite column already exists.")
+        return
+
+    db.execute(
+        """
+        ALTER TABLE movies
+        ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0
+        """
+    )
+    db.commit()
+
+    click.echo("Added favorite column.")
+
 
 def init_app(app):
     """データベース機能をFlaskアプリへ登録する。"""
 
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+    app.cli.add_command(add_favorite_column_command)
