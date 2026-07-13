@@ -23,6 +23,27 @@ if (issueButton) {
     });
 }
 
+const editButton = document.querySelector("[data-edit-submit]");
+
+if (editButton) {
+    const editForm = editButton.closest("form");
+
+    editForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        editButton.disabled = true;
+        editButton.textContent = "更新中...";
+
+        window.setTimeout(() => {
+            editButton.textContent = "更新しました！";
+
+            window.setTimeout(() => {
+                editForm.submit();
+            }, 500);
+        }, 800);
+    });
+}
+
 document.querySelectorAll(".watch-button").forEach((button) => {
     button.addEventListener("click", (event) => {
         event.preventDefault();

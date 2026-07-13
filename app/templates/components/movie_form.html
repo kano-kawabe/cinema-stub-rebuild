@@ -75,8 +75,13 @@
     <button
     type="submit"
     class="movie-form__submit"
+
     {% if button_text == "発券する" %}
         data-issue-submit
+    {% endif %}
+
+    {% if button_text == "更新する" %}
+        data-edit-submit
     {% endif %}
 >
     {{ button_text }}
