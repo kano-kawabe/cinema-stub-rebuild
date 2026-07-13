@@ -37,21 +37,25 @@ body {
 }
 
 .start-card__label {
-    margin: 0 0 20px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    margin: 0 0 8px;
+    color: #9d8d72;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
 }
 
 .start-card__title {
+    font-weight: 600;
     margin: 0;
-    font-size: clamp(36px, 8vw, 56px);
-    letter-spacing: 0.04em;
+    font-size: clamp(34px, 7vw, 46px);
+    letter-spacing: 0.02em;
 }
 
 .start-card__description {
-    margin: 12px 0 40px;
-    font-size: 14px;
+    margin: 8px 0 28px;
+    color: #b8aa96;
+    font-size: 13px;
+    font-style: italic;
 }
 
 .start-card__status {
@@ -344,18 +348,19 @@ body {
 }
 .ticket-stamp {
     position: absolute;
-    top: 28px;
-    right: 28px;
-    width: 64px;
-    height: 64px;
+    top: 22px;
+    right: 22px;
+    width: 74px;
+    height: 74px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #8f3f46;
+    color: rgba(143, 63, 70, 0.8);
+    border-color: rgba(143, 63, 70, 0.75);
     border: 1px dashed #8f3f46;
     border-radius: 50%;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: 0.08em;
