@@ -2,23 +2,23 @@
 
 console.log("Cinema Stub is ready.");
 
-const stars = document.querySelectorAll(".rating-star");
-const ratingInput = document.querySelector("#rating-value");
+const issueButton = document.querySelector("[data-issue-submit]");
 
-stars.forEach((star, index) => {
-    star.addEventListener("click", () => {
-        const selectedRating = star.dataset.value;
+if (issueButton) {
+    const issueForm = issueButton.closest("form");
 
-        ratingInput.value = selectedRating;
+    issueForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-        stars.forEach((currentStar, currentIndex) => {
-            if (currentIndex <= index) {
-                currentStar.textContent = "★";
-                currentStar.style.color = "#9a7428";
-            } else {
-                currentStar.textContent = "☆";
-                currentStar.style.color = "#c8b9a1";
-            }
-        });
+        issueButton.disabled = true;
+        issueButton.textContent = "発券中...";
+
+        window.setTimeout(() => {
+            issueButton.textContent = "発券しました！";
+
+            window.setTimeout(() => {
+                issueForm.submit();
+            }, 500);
+        }, 800);
     });
-});
+}

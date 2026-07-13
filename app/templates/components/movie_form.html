@@ -9,6 +9,7 @@
             id="title"
             name="title"
             type="text"
+            placeholder="映画タイトルを入力"
             value="{{ request.form.get('title', movie.title if movie else '') }}"
             required
         >
@@ -57,12 +58,6 @@
     </select>
 </div>
 
-<input
-    type="hidden"
-    id="rating-value"
-    name="rating"
-    value="{{ request.form.get('rating', movie.rating if movie else '') }}"
->
 
     <div class="movie-form__group">
         <label for="memory">
@@ -73,11 +68,18 @@
             id="memory"
             name="memory"
             rows="5"
+            placeholder="あの日の思い出をひとこと..."
         >{{ request.form.get('memory', movie.memory if movie else '') }}</textarea>
     </div>
 
-    <button type="submit">
-        {{ button_text }}
-    </button>
+    <button
+    type="submit"
+    class="movie-form__submit"
+    {% if button_text == "発券する" %}
+        data-issue-submit
+    {% endif %}
+>
+    {{ button_text }}
+</button>
 
 </form>
