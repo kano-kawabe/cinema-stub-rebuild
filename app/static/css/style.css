@@ -485,3 +485,62 @@ body {
         transform: translateX(-50%) translateY(-40px) scale(0.9);
     }
 }
+
+.popcorn-effect__kernel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    font-size: 10px;
+    color: #f4d06f;
+
+    opacity: 0;
+
+    animation: popcorn-kernel 700ms ease-out forwards;
+}
+
+.popcorn-effect__kernel--1 {
+    --kernel-x: -55px;
+    --kernel-y: -45px;
+}
+
+.popcorn-effect__kernel--2 {
+    --kernel-x: -30px;
+    --kernel-y: -70px;
+}
+
+.popcorn-effect__kernel--3 {
+    --kernel-x: 15px;
+    --kernel-y: -75px;
+}
+
+.popcorn-effect__kernel--4 {
+    --kernel-x: 45px;
+    --kernel-y: -50px;
+}
+
+.popcorn-effect__kernel--5 {
+    --kernel-x: 60px;
+    --kernel-y: -20px;
+}
+
+@keyframes popcorn-kernel {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--kernel-x)),
+                calc(-50% + var(--kernel-y))
+            )
+            scale(1);
+    }
+}

@@ -28,14 +28,27 @@ document.querySelectorAll(".watch-button").forEach((button) => {
         event.preventDefault();
 
         const popcorn = document.createElement("div");
-
         popcorn.classList.add("popcorn-effect");
         popcorn.textContent = "🍿";
+
+        const kernelSymbols = ["●", "●", "●", "●", "●"];
+
+        kernelSymbols.forEach((symbol, index) => {
+            const kernel = document.createElement("span");
+
+            kernel.classList.add(
+                "popcorn-effect__kernel",
+                `popcorn-effect__kernel--${index + 1}`
+            );
+
+            kernel.textContent = symbol;
+            popcorn.appendChild(kernel);
+        });
 
         document.body.appendChild(popcorn);
 
         window.setTimeout(() => {
             window.location.href = button.href;
-        }, 900);
+        }, 1000);
     });
 });
