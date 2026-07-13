@@ -4,7 +4,9 @@ from app.services import (
     delete_movie_by_id,
     get_movie_by_id,
     get_movies,
+    get_watch_list,
     save_movie,
+    update_movie,
 )
 
 main = Blueprint("main", __name__)
@@ -78,7 +80,12 @@ def collection():
 
 @main.route("/watch-list")
 def watch_list():
-    return render_template("watch_list.html")
+    movies = get_watch_list()
+
+    return render_template(
+        "watch_list.html",
+        movies=movies,
+    )
 
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
 def delete_movie(movie_id):

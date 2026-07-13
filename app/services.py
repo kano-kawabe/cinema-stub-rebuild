@@ -142,4 +142,20 @@ def update_movie(movie_id, title, watch_date, rating, memory):
         ),
     )
 
+def get_watch_list():
+    """Watch Listを新しく追加した順で取得する。"""
+
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            id,
+            title,
+            created_at
+        FROM watch_list
+        ORDER BY id DESC
+        """
+    ).fetchall()
+
     db.commit()
