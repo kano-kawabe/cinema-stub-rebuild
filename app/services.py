@@ -167,6 +167,7 @@ def update_movie(movie_id, title, watch_date, rating, memory):
             movie_id,
         ),
     )
+    db.commit()
 
 def get_watch_list():
     """Watch Listを新しく追加した順で取得する。"""
@@ -183,8 +184,6 @@ def get_watch_list():
         ORDER BY id DESC
         """
     ).fetchall()
-
-    db.commit()
 
 def get_watch_movie_by_id(movie_id):
     """Watch Listから指定された映画を1件取得する。"""
