@@ -1,5 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
+from datetime import datetime
+
 from app.services import (
     delete_movie_by_id,
     delete_watch_movie_by_id,
@@ -45,10 +47,12 @@ def index():
             return redirect(url_for("main.collection"))
 
     movies = get_movies()
+    today = datetime.now()
 
     return render_template(
         "issue.html",
         movies=movies,
+        today=today,
     )
 
 def validate_movie_form(title, watch_date, rating):

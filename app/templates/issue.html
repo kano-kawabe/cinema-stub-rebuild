@@ -18,6 +18,16 @@ Cinema Stub
         Collect your movie memories.
     </p>
 
+    <div class="ticket-stamp">
+    <span class="ticket-stamp__day">
+        {{ today.strftime("%d %b").upper() }}
+    </span>
+
+    <span class="ticket-stamp__year">
+        {{ today.strftime("%Y") }}
+    </span>
+</div>
+
     <div class="page-nav">
 
     <a
