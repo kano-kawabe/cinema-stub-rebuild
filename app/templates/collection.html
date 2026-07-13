@@ -8,17 +8,7 @@ My Collection
 
 <section class="start-card">
 
-    <p>
-        <a href="{{ url_for('main.index') }}">
-            ← 発券ページへ戻る
-        </a>
-    </p>
-
-    <p>
-        <a href="{{ url_for('main.watch_list') }}">
-            Watch Listを見る
-        </a>
-    </p>
+    
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -30,16 +20,46 @@ My Collection
         {% endif %}
     {% endwith %}
 
-    <h1>
+    <header class="collection-header">
+
+    <p class="collection-header__eyebrow">
+        CINEMA STUB ARCHIVE
+    </p>
+
+    <h1 class="collection-header__title">
         My Collection
     </h1>
 
+    <p class="collection-header__description">
+        Collect your movie memories.
+    </p>
+
+</header>
+
+<div class="page-nav">
+
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.index') }}"
+    >
+        Issue Ticket
+    </a>
+
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.watch_list') }}"
+    >
+        Watch List
+    </a>
+
+</div>
+
     <form
         method="get"
-        class="search-form"
+        class="collection-search"
     >
         <input
-            class="search-form__input"
+            class="collection-search__input"
             type="text"
             name="keyword"
             value="{{ keyword }}"
@@ -47,10 +67,10 @@ My Collection
         >
 
         <button
-            class="search-form__button"
+            class="collection-search__button"
             type="submit"
         >
-            🔍 検索
+            検索
         </button>
     </form>
 
