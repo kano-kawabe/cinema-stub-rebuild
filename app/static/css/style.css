@@ -275,3 +275,69 @@ body {
     box-shadow: 0 8px 16px rgba(143, 63, 70, 0.28);
 }
 
+.movie-form {
+    width: min(100%, 340px);
+    margin: 0 auto;
+    text-align: left;
+}
+
+.movie-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.movie-form__group label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.movie-form__group input,
+.movie-form__group select,
+.movie-form__group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--color-text);
+    background: #fffdf8;
+    border: 1px solid rgba(37, 37, 37, 0.2);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.movie-form__group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.movie-form__rating-preview {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.movie-form__rating-preview .rating-star {
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    border: none;
+    padding: 0;
+    color: #c8b9a1;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.movie-form__rating-preview .rating-star:hover {
+    color: #9a7428;
+    transform: scale(1.15);
+}
+
+.rating-star:focus {
+    outline: none;
+}

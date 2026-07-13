@@ -1,8 +1,8 @@
 <form method="post" class="movie-form">
 
-    <div>
+    <div class="movie-form__group">
         <label for="title">
-            映画名
+            MOVIE
         </label>
 
         <input
@@ -14,9 +14,9 @@
         >
     </div>
 
-    <div>
+    <div class="movie-form__group">
         <label for="watch_date">
-            鑑賞日
+            DATE
         </label>
 
         <input
@@ -28,10 +28,27 @@
         >
     </div>
 
-    <div>
+    <div class="movie-form__group">
         <label for="rating">
-            評価
+            RATING
         </label>
+
+        <div class="movie-form__rating-preview">
+    <button type="button" class="rating-star">☆</button>
+    <button type="button" class="rating-star">☆</button>
+    <button type="button" class="rating-star">☆</button>
+    <button type="button" class="rating-star">☆</button>
+    <button type="button" class="rating-star">☆</button>
+</div>
+
+<select
+    id="rating"
+    name="rating"
+    required
+>
+    ...
+</select>
+        
 
         <select
             id="rating"
@@ -57,9 +74,9 @@
         </select>
     </div>
 
-    <div>
+    <div class="movie-form__group">
         <label for="memory">
-            思い出
+            MEMORY
         </label>
 
         <textarea
