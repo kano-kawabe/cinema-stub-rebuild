@@ -1,31 +1,36 @@
 <article>
-    <p>
+    <p class="movie-card__number">
         No. {{ movie["ticket_number"] }}
     </p>
 
-    <h3>
-        {{ movie["title"] }}
+    <h3 class="movie-card__title">
+    {{ movie["title"] }}
     </h3>
 
-    <p>
-        鑑賞日：{{ movie["watch_date"] }}
+    <p class="movie-card__date">
+    {{ movie["watch_date"] }}
     </p>
 
-    <p>
-        評価：
-        {% for star in range(movie["rating"]) %}
-            ★
-        {% endfor %}
+    <p class="movie-card__rating">
+    {% for star in range(movie["rating"]) %}
+        ★
+    {% endfor %}
     </p>
 
     {% if movie["memory"] %}
+    <div class="movie-card__memory">
+        <p class="movie-card__memory-label">
+            MEMORY
+        </p>
+
         <p>
             {{ movie["memory"] }}
         </p>
+    </div>
     {% endif %}
 
-    <p>
-        Seat {{ movie["seat"] }}
+    <p class="movie-card__seat">
+    Seat {{ movie["seat"] }}
     </p>
 
 <div class="movie-card__actions">

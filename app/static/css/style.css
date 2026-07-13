@@ -85,6 +85,7 @@ body {
     border-left: 2px dashed rgba(37, 37, 37, 0.28);
     border-radius: 10px;
     transform: rotate(-0.5deg);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
 }
 
 .movie-card__actions {
@@ -101,4 +102,47 @@ body {
 
 .movie-card__actions a {
     text-decoration: none;
+}
+
+.movie-card__number {
+    margin: 0 0 20px;
+    text-align: right;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+.movie-card__title {
+    margin: 0 0 28px;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.movie-card__seat {
+    margin: 28px 0 20px;
+    text-align: right;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+
+.movie-card__date {
+    margin: 0 0 18px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+}
+
+.movie-card__rating {
+    margin: 0 0 22px;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+}
+
+.movie-card__memory {
+    margin: 0 0 26px;
+}
+
+.movie-card__memory-label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
 }
