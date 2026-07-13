@@ -121,3 +121,13 @@ document.querySelectorAll(".favorite-button").forEach((button) => {
         }, 800);
     });
 });
+
+document.querySelectorAll(".toast-message").forEach((toast) => {
+    window.setTimeout(() => {
+        toast.classList.add("toast-message--hide");
+
+        window.setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 2200);
+});
