@@ -19,16 +19,28 @@ Watch List
     Movies waiting to become tickets.
 </p>
 
-    <form method="post">
+    <form method="post" class="movie-form">
 
-    <input
-        type="text"
-        name="title"
-        placeholder="MOVIE"
-        required
+    <div class="movie-form__group">
+
+        <label for="title">
+            MOVIE
+        </label>
+
+        <input
+            id="title"
+            type="text"
+            name="title"
+            placeholder="映画タイトルを入力"
+            required
+        >
+
+    </div>
+
+    <button
+        type="submit"
+        class="movie-form__submit"
     >
-
-    <button type="submit">
         Watch Listに追加
     </button>
 
@@ -41,28 +53,36 @@ Watch List
 
     {% for movie in movies %}
 
-    <li>
-        <span>
-            {{ movie["title"] }}
-        </span>
+    <li class="watch-card">
+
+    <p class="watch-card__title">
+        {{ movie["title"] }}
+    </p>
+
+    <div class="watch-card__actions">
+
+        <a
+            class="watch-card__watched"
+            href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
+        >
+            観た！
+        </a>
 
         <form
             method="post"
             action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
         >
-            <button type="submit">
+            <button
+                type="submit"
+                class="watch-card__delete"
+            >
                 削除
             </button>
         </form>
 
-    
-        <a
-    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
->
-    観た！
-</a>
+    </div>
 
-    </li>
+</li>
 
 {% endfor %}
 
