@@ -86,6 +86,14 @@ body {
     border-radius: 10px;
     transform: rotate(-0.5deg);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.start-card article:hover {
+    transform: rotate(-0.5deg) translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
 }
 
 .movie-card__actions {
@@ -115,6 +123,15 @@ body {
     font-size: 13px;
     line-height: 1;
     text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.movie-card__actions a:hover,
+.movie-card__actions button:hover {
+    background: rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
 }
 
 .movie-card__actions button {
