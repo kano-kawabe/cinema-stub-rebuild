@@ -987,3 +987,6 @@ body {
         transform: translateX(24px);
     }
 }
+.watch-list + .page-nav {
+    margin-top: 32px;
+}
