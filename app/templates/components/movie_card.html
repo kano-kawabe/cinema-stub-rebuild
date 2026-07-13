@@ -1,0 +1,30 @@
+<article>
+    <p>
+        No. {{ movie["ticket_number"] }}
+    </p>
+
+    <h3>
+        {{ movie["title"] }}
+    </h3>
+
+    <p>
+        鑑賞日：{{ movie["watch_date"] }}
+    </p>
+
+    <p>
+        評価：
+        {% for star in range(movie["rating"]) %}
+            ★
+        {% endfor %}
+    </p>
+
+    {% if movie["memory"] %}
+        <p>
+            {{ movie["memory"] }}
+        </p>
+    {% endif %}
+
+    <p>
+        Seat {{ movie["seat"] }}
+    </p>
+</article>

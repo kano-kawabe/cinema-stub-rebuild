@@ -19,30 +19,10 @@ My Collection
 <ul>
 
 {% for movie in movies %}
-
-<li>
-
-<p>No. {{ movie["ticket_number"] }}</p>
-
-<h3>{{ movie["title"] }}</h3>
-
-<p>{{ movie["watch_date"] }}</p>
-
-<p>
-
-{% for star in range(movie["rating"]) %}
-★
-{% endfor %}
-
-</p>
-
-<p>{{ movie["memory"] }}</p>
-
-<p>Seat {{ movie["seat"] }}</p>
-
-</li>
-
-{% endfor %}
+    <li>
+        {% include "components/movie_card.html" %}
+    </li>
+    {% endfor %}
 
 </ul>
 
