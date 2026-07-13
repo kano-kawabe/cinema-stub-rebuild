@@ -889,17 +889,21 @@ body {
 ========================= */
 
 .collection-search {
+    width: 100%;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: .6rem;
 
-    margin-bottom: 1rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
 }
 
 .collection-search__input {
 
-    width: 320px;
+    width: 100%;
+    max-width: 520px;
+    flex: 1;
 
     padding: .8rem 1rem;
 
@@ -1032,4 +1036,18 @@ body {
 }
 .watch-list + .page-nav {
     margin-top: 32px;
+}
+
+.collection-count {
+    width: 100%;
+    max-width: 520px;
+
+    margin: -0.4rem auto 0.7rem;
+
+    color: #9d8d72;
+    text-align: left;
+
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
 }
