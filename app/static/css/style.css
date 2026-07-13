@@ -318,18 +318,20 @@ body {
 
 .movie-form__rating-preview {
     display: flex;
-    gap: 8px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
     margin: 8px 0 12px;
 }
 
+.movie-form__rating-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .movie-form__rating-preview .rating-star {
-    appearance: none;
-    -webkit-appearance: none;
-    outline: none;
-    border: none;
-    padding: 0;
-    color: #c8b9a1;
-    background: transparent;
+    color: #d7c9b3;
     font-size: 30px;
     line-height: 1;
     cursor: pointer;
@@ -338,14 +340,16 @@ body {
         transform 0.2s ease;
 }
 
-.movie-form__rating-preview .rating-star:hover {
+.movie-form__rating-preview .rating-star:hover,
+.movie-form__rating-preview .rating-star:hover ~ .rating-star,
+.movie-form__rating-input:checked ~ .rating-star {
     color: #9a7428;
-    transform: scale(1.15);
 }
 
-.rating-star:focus {
-    outline: none;
+.movie-form__rating-preview .rating-star:hover {
+    transform: scale(1.12);
 }
+
 .ticket-stamp {
     position: absolute;
     top: 22px;

@@ -30,32 +30,42 @@
     </div>
 
 <div class="movie-form__group">
-    <label for="rating">
+    <label>
         RATING
     </label>
 
-    <select
-        id="rating"
-        name="rating"
-        required
-    >
-        {% if not movie %}
-        <option value="">
-            選択してください
-        </option>
-        {% endif %}
+    {% set current_rating = request.form.get(
+        'rating',
+        movie.rating|string if movie else ''
+    ) %}
 
+    <div
+        class="movie-form__rating-preview"
+        role="radiogroup"
+        aria-label="映画の評価"
+    >
         {% for number in range(1, 6) %}
-            <option
+            <input
+                class="movie-form__rating-input"
+                id="rating-{{ number }}"
+                name="rating"
+                type="radio"
                 value="{{ number }}"
-                {% if request.form.get('rating', movie.rating|string if movie else '') == number|string %}
-                    selected
+                {% if current_rating == number|string %}
+                    checked
                 {% endif %}
+                required
             >
-                {{ number }}
-            </option>
+
+            <label
+                class="rating-star"
+                for="rating-{{ number }}"
+                aria-label="{{ number }}点"
+            >
+                ★
+            </label>
         {% endfor %}
-    </select>
+    </div>
 </div>
 
 
