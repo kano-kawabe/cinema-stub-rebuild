@@ -1,6 +1,11 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from app.services import delete_movie_by_id, get_movies, save_movie
+from app.services import (
+    delete_movie_by_id,
+    get_movie_by_id,
+    get_movies,
+    save_movie,
+)
 
 main = Blueprint("main", __name__)
 
@@ -78,3 +83,16 @@ def delete_movie(movie_id):
     flash("映画を削除しました。", "success")
 
     return redirect(url_for("main.collection"))
+
+@main.route("/movies/<int:movie_id>/edit")
+def edit_movie(movie_id):
+    movie = get_movie_by_id(movie_id)
+
+    if movie is None:
+        flash("映画が見つかりませんでした。", "error")
+        return redirect(url_for("main.collection"))
+
+    return render_template(
+        "edit.html",
+        movie=movie,
+    )

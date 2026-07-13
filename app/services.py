@@ -95,3 +95,25 @@ def delete_movie_by_id(movie_id):
     )
 
     db.commit()
+
+def get_movie_by_id(movie_id):
+    """指定されたIDの映画を1件取得する。"""
+
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            id,
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat,
+            created_at
+        FROM movies
+        WHERE id = ?
+        """,
+        (movie_id,),
+    ).fetchone()
