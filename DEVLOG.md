@@ -293,3 +293,11 @@ The purpose is to collect movie ticket memories.
 TMDB is used only to enrich the ticket design, not to display movie information.
 
 The ticket is the main character.
+
+Mission16
+- IssueページUIをリデザイン
+- MOVIE / DATE / RATING / MEMORYへ統一
+- プレースホルダー追加
+- 発券ボタンを映画館カラーへ変更
+- 「発券中... → 発券しました！」演出を実装
+- 発券日スタンプ（日付自動表示）の土台を実装
