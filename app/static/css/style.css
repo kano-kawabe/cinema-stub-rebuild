@@ -457,11 +457,112 @@ body {
     bottom: 35%;
     z-index: 9999;
 
-    font-size: 48px;
+    width: 72px;
+    height: 78px;
 
     pointer-events: none;
 
     animation: popcorn-pop 900ms ease-out forwards;
+}
+
+.popcorn-effect__bucket {
+    position: relative;
+
+    width: 72px;
+    height: 78px;
+}
+
+.popcorn-effect__box {
+    position: absolute;
+    left: 8px;
+    bottom: 0;
+
+    width: 56px;
+    height: 54px;
+
+    border: 3px solid #7b1f24;
+    border-radius: 3px 3px 10px 10px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #f8ead4 0,
+            #f8ead4 10px,
+            #8e2730 10px,
+            #8e2730 20px
+        );
+
+    clip-path: polygon(5% 0, 95% 0, 84% 100%, 16% 100%);
+
+    box-sizing: border-box;
+}
+
+.popcorn-effect__box::after {
+    content: "POP";
+
+    position: absolute;
+    left: 50%;
+    top: 22px;
+
+    padding: 2px 5px;
+
+    border-radius: 50%;
+    background: #f8ead4;
+    color: #7b1f24;
+
+    font-family: Georgia, serif;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    transform: translateX(-50%);
+}
+
+.popcorn-effect__puff {
+    position: absolute;
+    z-index: 2;
+
+    width: 22px;
+    height: 19px;
+
+    border: 2px solid #d5ad58;
+    border-radius: 55% 45% 50% 50%;
+
+    background: #fff8df;
+
+    box-sizing: border-box;
+}
+
+.popcorn-effect__puff--1 {
+    left: 5px;
+    top: 14px;
+
+    transform: rotate(-18deg);
+}
+
+.popcorn-effect__puff--2 {
+    left: 20px;
+    top: 4px;
+
+    width: 25px;
+    height: 22px;
+}
+
+.popcorn-effect__puff--3 {
+    right: 5px;
+    top: 14px;
+
+    transform: rotate(18deg);
+}
+
+.popcorn-effect__puff--4 {
+    left: 27px;
+    top: 20px;
+
+    width: 20px;
+    height: 17px;
+
+    background: #f3d67c;
 }
 
 @keyframes popcorn-pop {

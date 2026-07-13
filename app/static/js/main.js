@@ -36,7 +36,19 @@ document.querySelectorAll(".watch-button").forEach((button) => {
 
         const popcorn = document.createElement("div");
         popcorn.classList.add("popcorn-effect");
-        popcorn.textContent = "🍿";
+
+        const popcornBucket = document.createElement("div");
+        popcornBucket.classList.add("popcorn-effect__bucket");
+
+        popcornBucket.innerHTML = `
+            <span class="popcorn-effect__puff popcorn-effect__puff--1"></span>
+            <span class="popcorn-effect__puff popcorn-effect__puff--2"></span>
+            <span class="popcorn-effect__puff popcorn-effect__puff--3"></span>
+            <span class="popcorn-effect__puff popcorn-effect__puff--4"></span>
+            <span class="popcorn-effect__box"></span>
+        `;
+
+        popcorn.appendChild(popcornBucket);
 
         const kernelCount = 7;
 
