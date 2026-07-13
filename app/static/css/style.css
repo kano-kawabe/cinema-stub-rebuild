@@ -100,15 +100,43 @@ body {
     margin: 0;
 }
 
-.movie-card__actions a {
+.movie-card__actions a,
+.movie-card__actions button {
+    min-height: 30px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid rgba(37, 37, 37, 0.45);
+    border-radius: 3px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
     text-decoration: none;
 }
 
+.movie-card__actions button {
+    cursor: pointer;
+}
+
+.movie-card__admit {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: #666;
+    text-transform: uppercase;
+}
+
 .movie-card__number {
-    margin: 0 0 20px;
+    margin: 0 0 32px;
     text-align: right;
-    font-size: 13px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #444;
 }
 
 .movie-card__title {
