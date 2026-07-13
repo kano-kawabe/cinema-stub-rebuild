@@ -1074,3 +1074,45 @@ body {
 
     color: #666;
 }
+
+/* =========================
+   Collection Ticket Redesign
+========================= */
+
+.start-card--collection .movie-card {
+    text-align: left;
+}
+
+.start-card--collection .movie-card__title {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.start-card--collection .movie-card__date {
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.start-card--collection .movie-card__rating {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.start-card--collection .movie-card__memory {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.start-card--collection .movie-card__memory p:last-child {
+    display: -webkit-box;
+    overflow: hidden;
+
+    margin-top: 4px;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.start-card--collection .movie-card__seat {
+    margin: 8px 0 12px;
+    text-align: left;
+}
