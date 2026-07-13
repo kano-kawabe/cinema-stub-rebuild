@@ -21,10 +21,17 @@ from app.services import (
 def create_barcode(ticket_number):
     generator = random.Random(str(ticket_number))
 
-    barcode = ""
+    barcode = []
 
-    for _ in range(34):
-        barcode += "|" if generator.random() > 0.25 else " "
+    for _ in range(32):
+        value = generator.random()
+
+        if value < 0.18:
+            barcode.append("gap")
+        elif value < 0.62:
+            barcode.append("thin")
+        else:
+            barcode.append("thick")
 
     return barcode
 

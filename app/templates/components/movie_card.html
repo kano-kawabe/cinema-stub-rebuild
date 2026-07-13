@@ -3,9 +3,6 @@
     <p class="movie-card__admit">
     ADMIT ONE
     </p>
-    <p class="movie-card__number">
-        No. {{ movie["ticket_number"] }}
-    </p>
 
     <h3 class="movie-card__title">
     {{ movie["title"] }}
@@ -33,12 +30,29 @@
     </div>
     {% endif %}
 
-    <p class="movie-card__seat">
-    Seat {{ movie["seat"] }}
-    </p>
+    <div class="movie-card__stub">
 
-    <div class="movie-card__barcode">
-    {{ movie["barcode"] }}
+    <div
+        class="movie-card__barcode"
+        aria-hidden="true"
+    >
+        {% for bar in movie["barcode"] %}
+            <span
+                class="movie-card__barcode-line movie-card__barcode-line--{{ bar }}"
+            ></span>
+        {% endfor %}
+    </div>
+
+    <div class="movie-card__stub-details">
+        <span>
+            Ticket #{{ movie["ticket_number"] }}
+        </span>
+
+        <span>
+            Seat {{ movie["seat"] }}
+        </span>
+    </div>
+
 </div>
 
 <div class="movie-card__actions">

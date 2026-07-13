@@ -160,13 +160,6 @@ body {
     text-transform: uppercase;
 }
 
-.movie-card__number {
-    margin: 0 0 32px;
-    text-align: right;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    color: #444;
-}
 
 .movie-card__title {
     margin: 0 0 36px;
@@ -1071,16 +1064,7 @@ body {
     color: #2f2f2f;
 }
 
-.movie-card__barcode-number {
-    margin: 0 0 20px;
 
-    text-align: center;
-
-    font-size: 10px;
-    letter-spacing: 0.2em;
-
-    color: #666;
-}
 
 /* =========================
    Collection Ticket Redesign
@@ -1119,15 +1103,63 @@ body {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
-.start-card--collection .movie-card__seat {
-    margin: 8px 0 12px;
-    text-align: left;
-}
 
-.start-card--collection .movie-card__barcode {
-    margin-top: 16px;
+
+.start-card--collection .movie-card__stub {
+    margin-top: 18px;
     padding-top: 18px;
 
     border-top: 1px dashed rgba(95, 86, 74, 0.45);
+}
+
+.start-card--collection .movie-card__barcode {
+    height: 42px;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1px;
+
+    margin: 0;
+
+    overflow: hidden;
+}
+
+.start-card--collection .movie-card__barcode-line {
+    display: block;
+
+    height: 100%;
+
+    flex: 0 0 auto;
+
+    background: #292723;
+}
+
+.start-card--collection .movie-card__barcode-line--thin {
+    width: 1px;
+}
+
+.start-card--collection .movie-card__barcode-line--thick {
+    width: 4px;
+}
+
+.start-card--collection .movie-card__barcode-line--gap {
+    width: 3px;
+
+    background: transparent;
+}
+
+.start-card--collection .movie-card__stub-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 7px;
+
+    color: #756d62;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.02em;
 }
 
