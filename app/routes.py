@@ -11,6 +11,7 @@ from app.services import (
     save_watch_movie,
     get_watch_movie_by_id,
     toggle_favorite,
+    search_movies,
 )
 
 main = Blueprint("main", __name__)
@@ -72,14 +73,20 @@ def validate_movie_form(title, watch_date, rating):
 
     return None
 
-@main.route("/collection")    
+@main.route("/collection")
 def collection():
 
-    movies = get_movies()
+    keyword = request.args.get("keyword", "").strip()
+
+    if keyword:
+        movies = search_movies(keyword)
+    else:
+        movies = get_movies()
 
     return render_template(
         "collection.html",
         movies=movies,
+        keyword=keyword,
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))
@@ -217,11 +224,3 @@ def edit_movie(movie_id):
         "edit.html",
         movie=movie,
     )
-
-from app.services import (
-    delete_movie_by_id,
-    get_movie_by_id,
-    get_movies,
-    save_movie,
-    update_movie,
-)

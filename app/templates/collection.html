@@ -26,13 +26,30 @@ My Collection
 
 {% if movies %}
 
+<form method="get">
+
+    <input
+        type="text"
+        name="keyword"
+        value="{{ keyword }}"
+        placeholder="映画名で検索"
+    >
+
+    <button type="submit">
+        🔍 検索
+    </button>
+
+</form>
+
 <ul>
 
+{% if movies %}
 {% for movie in movies %}
     <li>
         {% include "components/movie_card.html" %}
     </li>
     {% endfor %}
+{% endif %}
 
 </ul>
 

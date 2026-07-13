@@ -82,6 +82,30 @@ def get_movies():
         """
     ).fetchall()
 
+def search_movies(keyword):
+    """映画タイトルにキーワードを含む映画を取得する。"""
+
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            id,
+            title,
+            watch_date,
+            rating,
+            memory,
+            favorite,
+            ticket_number,
+            seat,
+            created_at
+        FROM movies
+        WHERE title LIKE ?
+        ORDER BY id DESC
+        """,
+        (f"%{keyword}%",),
+    ).fetchall()
+
 def delete_movie_by_id(movie_id):
     """指定されたIDの映画をデータベースから削除する。"""
 
