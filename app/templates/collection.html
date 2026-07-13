@@ -8,20 +8,6 @@ My Collection
 
 <section class="start-card">
 
-    
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-        <div class="toast-container">
-            {% for category, message in messages %}
-                <div class="toast-message">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-{% endwith %}
-
     <header class="collection-header">
 
     <p class="collection-header__eyebrow">
