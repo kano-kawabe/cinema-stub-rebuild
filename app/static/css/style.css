@@ -87,7 +87,6 @@ body {
     padding: 28px 24px;
     background: #fffdf8;
     border: 1px solid rgba(37, 37, 37, 0.18);
-    border-left: 2px dashed rgba(37, 37, 37, 0.28);
     border-radius: 10px;
     transform: rotate(-0.5deg);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
@@ -115,27 +114,35 @@ body {
 
 .movie-card__actions a,
 .movie-card__actions button {
-    min-height: 30px;
-    padding: 5px 10px;
+    min-height: auto;
+    padding: 0;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-text);
+
+    color: #5f564a;
     background: transparent;
-    border: 1px solid rgba(37, 37, 37, 0.45);
-    border-radius: 3px;
+    border: none;
+    border-radius: 0;
+
     font: inherit;
-    font-size: 13px;
+    font-size: 11px;
     line-height: 1;
+    letter-spacing: 0.08em;
     text-decoration: none;
+
+    box-shadow: none;
+
     transition:
-        background-color 0.2s ease,
+        color 0.2s ease,
         transform 0.2s ease;
 }
 
 .movie-card__actions a:hover,
 .movie-card__actions button:hover {
-    background: rgba(0, 0, 0, 0.04);
+    color: #8f3f46;
+    background: transparent;
     transform: translateY(-1px);
 }
 
