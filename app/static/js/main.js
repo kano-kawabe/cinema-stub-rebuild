@@ -70,3 +70,54 @@ document.querySelectorAll(".watch-button").forEach((button) => {
         }, 1000);
     });
 });
+
+document.querySelectorAll(".favorite-button").forEach((button) => {
+    button.addEventListener("click", (event) => {
+        const isFavorite = button.classList.contains(
+            "movie-card__favorite-button--active"
+        );
+
+        if (isFavorite) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (button.dataset.isAnimating === "true") {
+            return;
+        }
+
+        button.dataset.isAnimating = "true";
+        button.disabled = true;
+
+        const favoriteForm = button.closest("form");
+
+        const confetti = document.createElement("div");
+        confetti.classList.add("favorite-confetti");
+
+        const rect = button.getBoundingClientRect();
+
+        confetti.style.left = `${rect.left + rect.width / 2}px`;
+        confetti.style.top = `${rect.top + rect.height / 2}px`;
+
+        const pieceCount = 9;
+
+        for (let index = 0; index < pieceCount; index += 1) {
+            const piece = document.createElement("span");
+
+            piece.classList.add(
+                "favorite-confetti__piece",
+                `favorite-confetti__piece--${index + 1}`
+            );
+
+            confetti.appendChild(piece);
+        }
+
+        document.body.appendChild(confetti);
+
+        window.setTimeout(() => {
+            confetti.remove();
+            favoriteForm.submit();
+        }, 800);
+    });
+});

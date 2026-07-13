@@ -676,3 +676,122 @@ body {
     }
 
 }
+
+/* Favorite Confetti */
+
+.favorite-confetti {
+    position: fixed;
+    z-index: 9999;
+
+    width: 1px;
+    height: 1px;
+
+    pointer-events: none;
+}
+
+.favorite-confetti__piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 7px;
+    height: 11px;
+
+    border-radius: 2px;
+    background: #b68a2e;
+
+    opacity: 0;
+
+    animation: favorite-confetti-pop 800ms ease-out forwards;
+}
+
+.favorite-confetti__piece:nth-child(3n + 1) {
+    background: #b68a2e;
+}
+
+.favorite-confetti__piece:nth-child(3n + 2) {
+    background: #f8ead4;
+}
+
+.favorite-confetti__piece:nth-child(3n) {
+    background: #8e2730;
+}
+
+.favorite-confetti__piece--1 {
+    --confetti-x: -55px;
+    --confetti-y: -45px;
+    --confetti-rotate: -180deg;
+}
+
+.favorite-confetti__piece--2 {
+    --confetti-x: -30px;
+    --confetti-y: -65px;
+    --confetti-rotate: 220deg;
+}
+
+.favorite-confetti__piece--3 {
+    --confetti-x: 0px;
+    --confetti-y: -75px;
+    --confetti-rotate: -260deg;
+}
+
+.favorite-confetti__piece--4 {
+    --confetti-x: 35px;
+    --confetti-y: -65px;
+    --confetti-rotate: 190deg;
+}
+
+.favorite-confetti__piece--5 {
+    --confetti-x: 58px;
+    --confetti-y: -40px;
+    --confetti-rotate: -210deg;
+}
+
+.favorite-confetti__piece--6 {
+    --confetti-x: -62px;
+    --confetti-y: -10px;
+    --confetti-rotate: 250deg;
+}
+
+.favorite-confetti__piece--7 {
+    --confetti-x: 62px;
+    --confetti-y: -5px;
+    --confetti-rotate: -230deg;
+}
+
+.favorite-confetti__piece--8 {
+    --confetti-x: -35px;
+    --confetti-y: 20px;
+    --confetti-rotate: 180deg;
+}
+
+.favorite-confetti__piece--9 {
+    --confetti-x: 35px;
+    --confetti-y: 22px;
+    --confetti-rotate: -190deg;
+}
+
+@keyframes favorite-confetti-pop {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0.3)
+            rotate(0deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--confetti-x)),
+                calc(-50% + var(--confetti-y))
+            )
+            scale(0.9)
+            rotate(var(--confetti-rotate));
+    }
+}
