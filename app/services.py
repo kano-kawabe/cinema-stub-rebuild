@@ -80,3 +80,18 @@ def get_movies():
         ORDER BY id DESC
         """
     ).fetchall()
+
+def delete_movie_by_id(movie_id):
+    """指定されたIDの映画をデータベースから削除する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        DELETE FROM movies
+        WHERE id = ?
+        """,
+        (movie_id,),
+    )
+
+    db.commit()

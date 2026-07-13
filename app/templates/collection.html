@@ -12,6 +12,16 @@ My Collection
     </a>
 </p>
 
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div>
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
 <h1>My Collection</h1>
 
 {% if movies %}

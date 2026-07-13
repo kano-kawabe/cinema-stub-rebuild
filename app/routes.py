@@ -1,7 +1,6 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from app.services import get_movies, save_movie
-
+from app.services import delete_movie_by_id, get_movies, save_movie
 
 main = Blueprint("main", __name__)
 
@@ -71,3 +70,11 @@ def collection():
         "collection.html",
         movies=movies,
     )
+
+@main.route("/movies/<int:movie_id>/delete", methods=("POST",))
+def delete_movie(movie_id):
+    delete_movie_by_id(movie_id)
+
+    flash("映画を削除しました。", "success")
+
+    return redirect(url_for("main.collection"))

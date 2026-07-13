@@ -27,4 +27,14 @@
     <p>
         Seat {{ movie["seat"] }}
     </p>
+
+<form
+    method="post"
+    action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+>
+    <button type="submit">
+        🗑 Delete
+    </button>
+</form>
+
 </article>
