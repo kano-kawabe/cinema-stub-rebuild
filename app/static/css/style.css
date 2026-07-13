@@ -448,3 +448,40 @@ body {
 .start-card .watch-card {
     margin: 20px auto;
 }
+
+/* Popcorn effect */
+
+.popcorn-effect {
+    position: fixed;
+    left: 50%;
+    bottom: 35%;
+    z-index: 9999;
+
+    font-size: 48px;
+
+    pointer-events: none;
+
+    animation: popcorn-pop 900ms ease-out forwards;
+}
+
+@keyframes popcorn-pop {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px) scale(0.5);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-10px) scale(1.25);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-20px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-40px) scale(0.9);
+    }
+}
