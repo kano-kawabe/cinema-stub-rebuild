@@ -24,6 +24,12 @@ Cinema Stub
     </a>
 </p>
 
+<p>
+    <a href="{{ url_for('main.watch_list') }}">
+        Watch Listを見る
+    </a>
+</p>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             <div>
