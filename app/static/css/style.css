@@ -1076,21 +1076,21 @@ body {
 
 .start-card--collection .movie-card__title {
     margin-bottom: 4px;
-    text-align: left;
+    text-align: center;    
 }
 
 .start-card--collection .movie-card__date {
     margin-bottom: 8px;
-    text-align: left;
+    text-align: center;
 }
 
 .start-card--collection .movie-card__rating {
     margin-bottom: 10px;
-    text-align: left;
+    text-align: center;
+
 }
 
 .start-card--collection .movie-card__memory {
-    margin-bottom: 10px;
     text-align: left;
 }
 
@@ -1106,8 +1106,8 @@ body {
 
 
 .start-card--collection .movie-card__stub {
-    margin-top: 22px;
-    padding-top: 22px;
+    margin-top: 14px;
+    padding-top: 18px;
 
     border-top: 1px dashed rgba(95, 86, 74, 0.45);
 }
@@ -1173,8 +1173,8 @@ body {
 
 .movie-card__header {
     display: flex;
-    align-items: flex-start;
-    gap: 18px;
+    align-items: center;
+    gap: 14px;
 
     margin-bottom: 20px;
 }
@@ -1182,8 +1182,8 @@ body {
 .movie-card__poster-placeholder {
     flex-shrink: 0;
 
-    width: 82px;
-    height: 120px;
+    width: 120px;
+    height: 178px;
 
     display: flex;
     align-items: center;
@@ -1207,7 +1207,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    justify-content: flex-start;
+    justify-content: center;
 }
 
 .movie-card__header-content {
@@ -1216,7 +1216,9 @@ body {
 
     gap: 6px;
 
-    margin-top: 6px;
+    margin-top: 10px;
+
+    text-align: center;
 }
 
 .movie-card__header-content .movie-card__title {
@@ -1229,4 +1231,13 @@ body {
 
 .movie-card__header-text .movie-card__admit {
     margin-top: 8px;
+}
+.start-card--collection .movie-card__memory--full {
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.start-card--collection .movie-card__memory--full p:last-child {
+    max-width: 100%;
+    line-height: 1.65;
 }

@@ -27,7 +27,7 @@
                     ★
                 {% endfor %}
             </p>
-
+            
         </div>
 
     </div>
@@ -35,16 +35,18 @@
 </div>
 
     {% if movie["memory"] %}
-    <div class="movie-card__memory">
-        <p class="movie-card__memory-label">
-            MEMORY
-        </p>
+<div class="movie-card__memory movie-card__memory--full">
 
-        <p>
-            {{ movie["memory"] }}
-        </p>
-    </div>
-    {% endif %}
+    <p class="movie-card__memory-label">
+        MEMORY
+    </p>
+
+    <p>
+        {{ movie["memory"] }}
+    </p>
+
+</div>
+{% endif %}
 
     <div class="movie-card__stub">
 
