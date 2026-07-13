@@ -13,7 +13,27 @@ Watch List
     </h1>
 
     <p>
-        Coming Soon...
+        {% if movies %}
+
+    <ul>
+
+    {% for movie in movies %}
+
+        <li>
+            {{ movie["title"] }}
+        </li>
+
+    {% endfor %}
+
+    </ul>
+
+{% else %}
+
+    <p>
+        まだ登録されていません。
+    </p>
+
+{% endif %}
     </p>
 
 </section>
