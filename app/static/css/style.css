@@ -198,3 +198,8 @@ body {
     margin-top: 14px;
     line-height: 1.7;
 }
+
+.movie-card--favorite {
+    border: 2px solid #b08d57;
+    box-shadow: 0 14px 30px rgba(176, 141, 87, 0.18);
+}
