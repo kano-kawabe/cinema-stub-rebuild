@@ -34,11 +34,22 @@ Watch List
 
     {% for movie in movies %}
 
-        <li>
+    <li>
+        <span>
             {{ movie["title"] }}
-        </li>
+        </span>
 
-    {% endfor %}
+        <form
+            method="post"
+            action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+        >
+            <button type="submit">
+                削除
+            </button>
+        </form>
+    </li>
+
+{% endfor %}
 
     </ul>
 

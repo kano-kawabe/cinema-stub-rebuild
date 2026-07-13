@@ -160,6 +160,38 @@ def get_watch_list():
 
     db.commit()
 
+def get_watch_movie_by_id(movie_id):
+    """Watch Listから指定された映画を1件取得する。"""
+
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            id,
+            title,
+            created_at
+        FROM watch_list
+        WHERE id = ?
+        """,
+        (movie_id,),
+    ).fetchone()
+
+def delete_watch_movie_by_id(movie_id):
+    """Watch Listから指定された映画を削除する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        DELETE FROM watch_list
+        WHERE id = ?
+        """,
+        (movie_id,),
+    )
+
+    db.commit()
+
 def save_watch_movie(title):
     """Watch Listへ映画を追加する。"""
 
