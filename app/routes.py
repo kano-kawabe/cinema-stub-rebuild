@@ -76,6 +76,10 @@ def collection():
         movies=movies,
     )
 
+@main.route("/watch-list")
+def watch_list():
+    return render_template("watch_list.html")
+
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
 def delete_movie(movie_id):
     delete_movie_by_id(movie_id)
