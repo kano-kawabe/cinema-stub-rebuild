@@ -132,8 +132,10 @@ body {
 
 .movie-card__rating {
     margin: 0 0 22px;
-    font-size: 18px;
-    letter-spacing: 0.12em;
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    color: #9a7428;
+    line-height: 1;
 }
 
 .movie-card__memory {
