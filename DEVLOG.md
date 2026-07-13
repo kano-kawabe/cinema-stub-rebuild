@@ -283,3 +283,13 @@ GitHub公開
 バージョンタグ
 DEVLOG最終整理
 就活用説明文作成
+
+## Design Note
+
+Cinema Stub is not a movie database.
+
+The purpose is to collect movie ticket memories.
+
+TMDB is used only to enrich the ticket design, not to display movie information.
+
+The ticket is the main character.

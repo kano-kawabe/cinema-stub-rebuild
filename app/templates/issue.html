@@ -18,17 +18,23 @@ Cinema Stub
         Collect your movie memories.
     </p>
 
-    <p>
-    <a href="{{ url_for('main.collection') }}">
-        My Collectionを見る
-    </a>
-</p>
+    <div class="page-nav">
 
-<p>
-    <a href="{{ url_for('main.watch_list') }}">
-        Watch Listを見る
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.collection') }}"
+    >
+        Collection
     </a>
-</p>
+
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.watch_list') }}"
+    >
+        Watch List
+    </a>
+
+</div>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}

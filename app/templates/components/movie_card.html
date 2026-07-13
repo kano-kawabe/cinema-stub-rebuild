@@ -43,13 +43,17 @@
         method="post"
         action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
     >
-        <button type="submit">
-            {% if movie["favorite"] %}
-                ⭐ Favorite
-            {% else %}
-                ☆ Favorite
-            {% endif %}
-        </button>
+        <button
+    type="submit"
+    class="movie-card__favorite-button{% if movie['favorite'] %} movie-card__favorite-button--active{% endif %}"
+>
+    {% if movie["favorite"] %}
+        ⭐ Favorite
+    {% else %}
+        ☆ Favorite
+    {% endif %}
+</button>
+
     </form>
 
     <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
