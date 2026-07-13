@@ -1,0 +1,76 @@
+<form method="post">
+
+    <div>
+        <label for="title">
+            映画名
+        </label>
+
+        <input
+            id="title"
+            name="title"
+            type="text"
+            value="{{ request.form.get('title', movie.title if movie else '') }}"
+            required
+        >
+    </div>
+
+    <div>
+        <label for="watch_date">
+            鑑賞日
+        </label>
+
+        <input
+            id="watch_date"
+            name="watch_date"
+            type="date"
+            value="{{ request.form.get('watch_date', movie.watch_date if movie else '') }}"
+            required
+        >
+    </div>
+
+    <div>
+        <label for="rating">
+            評価
+        </label>
+
+        <select
+            id="rating"
+            name="rating"
+            required
+        >
+            {% if not movie %}
+            <option value="">
+                選択してください
+            </option>
+            {% endif %}
+
+            {% for number in range(1, 6) %}
+                <option
+                    value="{{ number }}"
+                    {% if request.form.get('rating', movie.rating|string if movie else '') == number|string %}
+                        selected
+                    {% endif %}
+                >
+                    {{ number }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="memory">
+            思い出
+        </label>
+
+        <textarea
+            id="memory"
+            name="memory"
+            rows="5"
+        >{{ request.form.get('memory', movie.memory if movie else '') }}</textarea>
+    </div>
+
+    <button type="submit">
+        {{ button_text }}
+    </button>
+
+</form>
