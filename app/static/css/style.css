@@ -488,6 +488,7 @@ body {
 
 .popcorn-effect__kernel {
     position: absolute;
+    transform-origin: center;
     top: 50%;
     left: 50%;
 
@@ -534,13 +535,31 @@ body {
     --kernel-y: -20px;
 }
 
+.popcorn-effect__kernel--6 {
+    --kernel-x: -70px;
+    --kernel-y: -15px;
+
+    animation-delay: 0.03s;
+}
+
+.popcorn-effect__kernel--7 {
+    --kernel-x: 75px;
+    --kernel-y: -65px;
+
+    animation-delay: 0.06s;
+}
+
 @keyframes popcorn-kernel {
+
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.4);
+        transform:
+            translate(-50%, -50%)
+            scale(0.3)
+            rotate(0deg);
     }
 
-    25% {
+    20% {
         opacity: 1;
     }
 
@@ -551,6 +570,8 @@ body {
                 calc(-50% + var(--kernel-x)),
                 calc(-50% + var(--kernel-y))
             )
-            scale(1);
+            scale(1)
+            rotate(260deg);
     }
+
 }

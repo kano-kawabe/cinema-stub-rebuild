@@ -38,7 +38,7 @@ document.querySelectorAll(".watch-button").forEach((button) => {
         popcorn.classList.add("popcorn-effect");
         popcorn.textContent = "🍿";
 
-        const kernelCount = 5;
+        const kernelCount = 7;
 
         for (let index = 0; index < kernelCount; index += 1) {
             const kernel = document.createElement("span");
