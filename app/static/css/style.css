@@ -1051,3 +1051,26 @@ body {
     font-weight: 400;
     letter-spacing: 0.04em;
 }
+
+.movie-card__barcode {
+    margin: 18px 0 4px;
+
+    text-align: center;
+
+    font-family: monospace;
+    font-size: 20px;
+    letter-spacing: -1px;
+
+    color: #2f2f2f;
+}
+
+.movie-card__barcode-number {
+    margin: 0 0 20px;
+
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 0.2em;
+
+    color: #666;
+}

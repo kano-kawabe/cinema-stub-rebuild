@@ -1,3 +1,5 @@
+import random
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from datetime import datetime
@@ -13,8 +15,18 @@ from app.services import (
     save_watch_movie,
     get_watch_movie_by_id,
     toggle_favorite,
-    search_movies,
+    search_movies, 
 )
+
+def create_barcode(ticket_number):
+    generator = random.Random(str(ticket_number))
+
+    barcode = ""
+
+    for _ in range(34):
+        barcode += "|" if generator.random() > 0.25 else " "
+
+    return barcode
 
 main = Blueprint("main", __name__)
 
@@ -79,13 +91,19 @@ def validate_movie_form(title, watch_date, rating):
 
 @main.route("/collection")
 def collection():
-
     keyword = request.args.get("keyword", "").strip()
 
     if keyword:
-        movies = search_movies(keyword)
+        movie_rows = search_movies(keyword)
     else:
-        movies = get_movies()
+        movie_rows = get_movies()
+
+    movies = []
+
+    for movie_row in movie_rows:
+        movie = dict(movie_row)
+        movie["barcode"] = create_barcode(movie["ticket_number"])
+        movies.append(movie)
 
     return render_template(
         "collection.html",
