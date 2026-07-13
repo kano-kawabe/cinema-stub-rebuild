@@ -1123,3 +1123,11 @@ body {
     margin: 8px 0 12px;
     text-align: left;
 }
+
+.start-card--collection .movie-card__barcode {
+    margin-top: 16px;
+    padding-top: 18px;
+
+    border-top: 1px dashed rgba(95, 86, 74, 0.45);
+}
+
