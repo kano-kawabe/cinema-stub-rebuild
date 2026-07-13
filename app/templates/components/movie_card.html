@@ -1,8 +1,18 @@
 <article class="movie-card{% if movie['favorite'] %} movie-card--favorite{% endif %}">
 
-    <p class="movie-card__admit">
-    ADMIT ONE
-    </p>
+    <div class="movie-card__header">
+
+    <div class="movie-card__poster-placeholder">
+        NO POSTER
+    </div>
+
+    <div class="movie-card__header-text">
+        <p class="movie-card__admit">
+            ADMIT ONE
+        </p>
+    </div>
+
+</div>
 
     <h3 class="movie-card__title">
     {{ movie["title"] }}
