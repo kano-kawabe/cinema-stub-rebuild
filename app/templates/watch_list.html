@@ -47,6 +47,14 @@ Watch List
                 削除
             </button>
         </form>
+
+    
+        <a
+    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
+>
+    観た！
+</a>
+
     </li>
 
 {% endfor %}

@@ -208,3 +208,13 @@ def save_watch_movie(title):
     )
 
     db.commit()
+
+def save_movie_from_watch_list(title):
+    """Watch ListからCollectionへ映画を追加する。"""
+
+    save_movie(
+        title=title,
+        watch_date="",
+        rating=3,
+        memory="",
+    )

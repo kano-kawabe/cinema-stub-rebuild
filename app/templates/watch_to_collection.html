@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}
+Issue from Watch List
+{% endblock %}
+
+{% block content %}
+<section class="start-card">
+    <p>
+        <a href="{{ url_for('main.watch_list') }}">
+            ← Watch Listへ戻る
+        </a>
+    </p>
+
+    <h1>
+        観た映画を発券する
+    </h1>
+
+    {% set button_text = "発券する" %}
+
+    {% include "components/movie_form.html" %}
+</section>
+{% endblock %}

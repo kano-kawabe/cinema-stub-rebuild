@@ -9,6 +9,7 @@ from app.services import (
     save_movie,
     update_movie,
     save_watch_movie,
+    get_watch_movie_by_id,
 )
 
 main = Blueprint("main", __name__)
@@ -99,6 +100,57 @@ def watch_list():
     return render_template(
         "watch_list.html",
         movies=movies,
+    )
+
+@main.route(
+    "/watch-list/<int:movie_id>/watched",
+    methods=("GET", "POST"),
+)
+def watch_to_collection(movie_id):
+    watch_movie = get_watch_movie_by_id(movie_id)
+
+    if watch_movie is None:
+        flash("Watch Listの映画が見つかりませんでした。", "error")
+        return redirect(url_for("main.watch_list"))
+
+    movie = {
+        "title": watch_movie["title"],
+        "watch_date": "",
+        "rating": "",
+        "memory": "",
+    }
+
+    if request.method == "POST":
+        title = request.form["title"].strip()
+        watch_date = request.form["watch_date"]
+        rating = request.form["rating"]
+        memory = request.form["memory"].strip()
+
+        error = validate_movie_form(
+            title=title,
+            watch_date=watch_date,
+            rating=rating,
+        )
+
+        if error is not None:
+            flash(error, "error")
+        else:
+            save_movie(
+                title=title,
+                watch_date=watch_date,
+                rating=int(rating),
+                memory=memory,
+            )
+
+            delete_watch_movie_by_id(movie_id)
+
+            flash("映画をCollectionへ保存しました。", "success")
+
+            return redirect(url_for("main.collection"))
+
+    return render_template(
+        "watch_to_collection.html",
+        movie=movie,
     )
 
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
