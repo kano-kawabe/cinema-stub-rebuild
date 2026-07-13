@@ -9,32 +9,27 @@ Watch List
 <section class="start-card">
 
 <p>
-    <a href="{{ url_for('main.index') }}">
-        ← 発券ページへ戻る
-    </a>
-</p>
-
-<p>
-    <a href="{{ url_for('main.collection') }}">
-        My Collectionを見る
-    </a>
+    
 </p>
 
     <h1>
         Watch List
     </h1>
+    <p class="page-description">
+    Movies waiting to become tickets.
+</p>
 
     <form method="post">
 
     <input
         type="text"
         name="title"
-        placeholder="映画名"
+        placeholder="MOVIE"
         required
     >
 
     <button type="submit">
-        Watch Listへ追加
+        Watch Listに追加
     </button>
 
 </form>
@@ -78,6 +73,24 @@ Watch List
     <p>
         まだ登録されていません。
     </p>
+
+    <div class="page-nav">
+
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.index') }}"
+    >
+        Issue Ticket
+    </a>
+
+    <a
+        class="page-nav__link"
+        href="{{ url_for('main.collection') }}"
+    >
+        Collection
+    </a>
+
+</div>
 
 {% endif %}
     </p>
