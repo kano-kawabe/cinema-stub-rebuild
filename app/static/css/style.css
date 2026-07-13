@@ -491,12 +491,22 @@ body {
     top: 50%;
     left: 50%;
 
-    font-size: 10px;
-    color: #f4d06f;
+    width: 12px;
+    height: 10px;
+
+    border-radius: 55% 45% 60% 40%;
+    background: #fff8df;
+    box-shadow:
+        -3px 1px 0 #f0d77a,
+        2px -2px 0 #fff3c4;
 
     opacity: 0;
 
     animation: popcorn-kernel 700ms ease-out forwards;
+}
+
+.watch-button[aria-disabled="true"] {
+    pointer-events: none;
 }
 
 .popcorn-effect__kernel--1 {

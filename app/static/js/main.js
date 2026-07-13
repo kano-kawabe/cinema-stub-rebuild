@@ -27,13 +27,20 @@ document.querySelectorAll(".watch-button").forEach((button) => {
     button.addEventListener("click", (event) => {
         event.preventDefault();
 
+        if (button.dataset.isAnimating === "true") {
+            return;
+        }
+
+        button.dataset.isAnimating = "true";
+        button.setAttribute("aria-disabled", "true");
+
         const popcorn = document.createElement("div");
         popcorn.classList.add("popcorn-effect");
         popcorn.textContent = "🍿";
 
-        const kernelSymbols = ["●", "●", "●", "●", "●"];
+        const kernelCount = 5;
 
-        kernelSymbols.forEach((symbol, index) => {
+        for (let index = 0; index < kernelCount; index += 1) {
             const kernel = document.createElement("span");
 
             kernel.classList.add(
@@ -41,9 +48,8 @@ document.querySelectorAll(".watch-button").forEach((button) => {
                 `popcorn-effect__kernel--${index + 1}`
             );
 
-            kernel.textContent = symbol;
             popcorn.appendChild(kernel);
-        });
+        }
 
         document.body.appendChild(popcorn);
 
