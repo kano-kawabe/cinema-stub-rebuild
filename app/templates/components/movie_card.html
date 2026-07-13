@@ -28,32 +28,34 @@
         Seat {{ movie["seat"] }}
     </p>
 
-<p>
+<div class="movie-card__actions">
+
+    <form
+        method="post"
+        action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
+    >
+        <button type="submit">
+            {% if movie["favorite"] %}
+                ⭐ Favorite
+            {% else %}
+                ☆ Favorite
+            {% endif %}
+        </button>
+    </form>
+
     <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
         ✏ Edit
     </a>
-</p>
 
-<form
-    method="post"
-    action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
->
-    <button type="submit">
-        {% if movie["favorite"] %}
-            ⭐ Favorite
-        {% else %}
-            ☆ Favorite
-        {% endif %}
-    </button>
-</form>
+    <form
+        method="post"
+        action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+    >
+        <button type="submit">
+            🗑 Delete
+        </button>
+    </form>
 
-<form
-    method="post"
-    action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
->
-    <button type="submit">
-        🗑 Delete
-    </button>
-</form>
+</div>
 
 </article>

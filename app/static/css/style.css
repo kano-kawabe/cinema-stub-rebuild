@@ -63,3 +63,42 @@ body {
     font-size: 14px;
     font-weight: 700;
 }
+
+.start-card ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.start-card li {
+    margin: 0 0 24px;
+}
+
+.start-card li:last-child {
+    margin-bottom: 0;
+}
+
+.start-card article {
+    padding: 28px 24px;
+    background: #fffdf8;
+    border: 1px solid rgba(37, 37, 37, 0.18);
+    border-left: 2px dashed rgba(37, 37, 37, 0.28);
+    border-radius: 10px;
+    transform: rotate(-0.5deg);
+}
+
+.movie-card__actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.movie-card__actions form {
+    margin: 0;
+}
+
+.movie-card__actions a {
+    text-decoration: none;
+}
