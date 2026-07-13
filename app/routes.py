@@ -7,6 +7,7 @@ from app.services import (
     get_watch_list,
     save_movie,
     update_movie,
+    save_watch_movie,
 )
 
 main = Blueprint("main", __name__)
@@ -78,8 +79,20 @@ def collection():
         movies=movies,
     )
 
-@main.route("/watch-list")
+@main.route("/watch-list", methods=("GET", "POST"))
 def watch_list():
+    if request.method == "POST":
+        title = request.form["title"].strip()
+
+        if not title:
+            flash("映画名を入力してください。", "error")
+        else:
+            save_watch_movie(title)
+
+            flash("Watch Listへ追加しました。", "success")
+
+            return redirect(url_for("main.watch_list"))
+
     movies = get_watch_list()
 
     return render_template(

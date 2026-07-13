@@ -159,3 +159,20 @@ def get_watch_list():
     ).fetchall()
 
     db.commit()
+
+def save_watch_movie(title):
+    """Watch Listへ映画を追加する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        INSERT INTO watch_list (
+            title
+        )
+        VALUES (?)
+        """,
+        (title,),
+    )
+
+    db.commit()
