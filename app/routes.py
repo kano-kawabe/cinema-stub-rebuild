@@ -23,7 +23,7 @@ def create_barcode(ticket_number):
 
     barcode = []
 
-    for _ in range(32):
+    for _ in range(46):
         value = generator.random()
 
         if value < 0.18:
