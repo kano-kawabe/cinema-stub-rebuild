@@ -7,26 +7,32 @@
     </div>
 
     <div class="movie-card__header-text">
+
         <p class="movie-card__admit">
             ADMIT ONE
         </p>
+
+        <div class="movie-card__header-content">
+
+            <h3 class="movie-card__title">
+                {{ movie["title"] }}
+            </h3>
+
+            <p class="movie-card__date">
+                {{ movie["watch_date"] }}
+            </p>
+
+            <p class="movie-card__rating">
+                {% for star in range(movie["rating"]) %}
+                    ★
+                {% endfor %}
+            </p>
+
+        </div>
+
     </div>
 
 </div>
-
-    <h3 class="movie-card__title">
-    {{ movie["title"] }}
-    </h3>
-
-    <p class="movie-card__date">
-    {{ movie["watch_date"] }}
-    </p>
-
-    <p class="movie-card__rating">
-    {% for star in range(movie["rating"]) %}
-        ★
-    {% endfor %}
-    </p>
 
     {% if movie["memory"] %}
     <div class="movie-card__memory">
