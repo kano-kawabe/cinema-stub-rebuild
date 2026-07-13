@@ -22,3 +22,9 @@ if (issueButton) {
         }, 800);
     });
 }
+
+document.querySelectorAll(".watch-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        console.log("🍿 Popcorn!");
+    });
+});

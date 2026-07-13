@@ -61,11 +61,11 @@ Watch List
     <div class="watch-card__actions">
 
         <a
-            class="watch-card__watched"
-            href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
-        >
-            観た！
-        </a>
+    class="watch-card__watched watch-button"
+    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
+>
+    観た！
+</a>
 
         <form
             method="post"
