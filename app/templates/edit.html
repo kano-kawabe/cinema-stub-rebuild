@@ -16,33 +16,83 @@ Edit Movie
         Edit Movie
     </h1>
 
-    <p>
-        No. {{ movie["ticket_number"] }}
-    </p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div>
+                {% for category, message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
 
-    <h2>
-        {{ movie["title"] }}
-    </h2>
+    <form method="post">
+        <div>
+            <label for="title">
+                映画名
+            </label>
 
-    <p>
-        鑑賞日：{{ movie["watch_date"] }}
-    </p>
+            <input
+                id="title"
+                name="title"
+                type="text"
+                value="{{ request.form.get('title', movie['title']) }}"
+                required
+            >
+        </div>
 
-    <p>
-        評価：
-        {% for star in range(movie["rating"]) %}
-            ★
-        {% endfor %}
-    </p>
+        <div>
+            <label for="watch_date">
+                鑑賞日
+            </label>
 
-    {% if movie["memory"] %}
-        <p>
-            {{ movie["memory"] }}
-        </p>
-    {% endif %}
+            <input
+                id="watch_date"
+                name="watch_date"
+                type="date"
+                value="{{ request.form.get('watch_date', movie['watch_date']) }}"
+                required
+            >
+        </div>
 
-    <p>
-        Seat {{ movie["seat"] }}
-    </p>
+        <div>
+            <label for="rating">
+                評価
+            </label>
+
+            <select
+                id="rating"
+                name="rating"
+                required
+            >
+                {% for number in range(1, 6) %}
+                    <option
+                        value="{{ number }}"
+                        {% if request.form.get('rating', movie['rating']|string) == number|string %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ number }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="memory">
+                思い出
+            </label>
+
+            <textarea
+                id="memory"
+                name="memory"
+                rows="5"
+            >{{ request.form.get('memory', movie['memory'] or '') }}</textarea>
+        </div>
+
+        <button type="submit">
+            更新する
+        </button>
+    </form>
 </section>
 {% endblock %}

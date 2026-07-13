@@ -117,3 +117,29 @@ def get_movie_by_id(movie_id):
         """,
         (movie_id,),
     ).fetchone()
+
+def update_movie(movie_id, title, watch_date, rating, memory):
+    """指定された映画の内容を更新する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        UPDATE movies
+        SET
+            title = ?,
+            watch_date = ?,
+            rating = ?,
+            memory = ?
+        WHERE id = ?
+        """,
+        (
+            title,
+            watch_date,
+            rating,
+            memory,
+            movie_id,
+        ),
+    )
+
+    db.commit()

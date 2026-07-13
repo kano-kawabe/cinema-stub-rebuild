@@ -84,7 +84,7 @@ def delete_movie(movie_id):
 
     return redirect(url_for("main.collection"))
 
-@main.route("/movies/<int:movie_id>/edit")
+@main.route("/movies/<int:movie_id>/edit", methods=("GET", "POST"))
 def edit_movie(movie_id):
     movie = get_movie_by_id(movie_id)
 
@@ -92,7 +92,42 @@ def edit_movie(movie_id):
         flash("映画が見つかりませんでした。", "error")
         return redirect(url_for("main.collection"))
 
+    if request.method == "POST":
+        title = request.form["title"].strip()
+        watch_date = request.form["watch_date"]
+        rating = request.form["rating"]
+        memory = request.form["memory"].strip()
+
+        error = validate_movie_form(
+            title=title,
+            watch_date=watch_date,
+            rating=rating,
+        )
+
+        if error is not None:
+            flash(error, "error")
+        else:
+            update_movie(
+                movie_id=movie_id,
+                title=title,
+                watch_date=watch_date,
+                rating=int(rating),
+                memory=memory,
+            )
+
+            flash("映画を更新しました。", "success")
+
+            return redirect(url_for("main.collection"))
+
     return render_template(
         "edit.html",
         movie=movie,
     )
+
+from app.services import (
+    delete_movie_by_id,
+    get_movie_by_id,
+    get_movies,
+    save_movie,
+    update_movie,
+)
