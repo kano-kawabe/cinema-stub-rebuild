@@ -28,51 +28,41 @@
         >
     </div>
 
-    <div class="movie-form__group">
-        <label for="rating">
-            RATING
-        </label>
+<div class="movie-form__group">
+    <label for="rating">
+        RATING
+    </label>
 
-        <div class="movie-form__rating-preview">
-    <button type="button" class="rating-star">☆</button>
-    <button type="button" class="rating-star">☆</button>
-    <button type="button" class="rating-star">☆</button>
-    <button type="button" class="rating-star">☆</button>
-    <button type="button" class="rating-star">☆</button>
+    <select
+        id="rating"
+        name="rating"
+        required
+    >
+        {% if not movie %}
+        <option value="">
+            選択してください
+        </option>
+        {% endif %}
+
+        {% for number in range(1, 6) %}
+            <option
+                value="{{ number }}"
+                {% if request.form.get('rating', movie.rating|string if movie else '') == number|string %}
+                    selected
+                {% endif %}
+            >
+                {{ number }}
+            </option>
+        {% endfor %}
+    </select>
 </div>
 
-<select
-    id="rating"
+<input
+    type="hidden"
+    id="rating-value"
     name="rating"
-    required
+    value="{{ request.form.get('rating', movie.rating if movie else '') }}"
 >
-    ...
-</select>
-        
-
-        <select
-            id="rating"
-            name="rating"
-            required
-        >
-            {% if not movie %}
-            <option value="">
-                選択してください
-            </option>
-            {% endif %}
-
-            {% for number in range(1, 6) %}
-                <option
-                    value="{{ number }}"
-                    {% if request.form.get('rating', movie.rating|string if movie else '') == number|string %}
-                        selected
-                    {% endif %}
-                >
-                    {{ number }}
-                </option>
-            {% endfor %}
-        </select>
-    </div>
 
     <div class="movie-form__group">
         <label for="memory">
