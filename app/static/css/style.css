@@ -1527,3 +1527,99 @@ body {
 .watch-card__actions form {
     margin: 0;
 }
+
+.about-section {
+    margin-top: 48px;
+}
+
+.about-section h2 {
+    margin-bottom: 18px;
+}
+
+/* =========================
+   Sticky Note
+========================= */
+
+.director-note {
+    margin-top: 24px;
+}
+
+.sticky-note {
+    font-family: "Caveat", cursive;
+    position: relative;
+
+    width: min(100%, 340px);
+    min-height: 54px;
+
+    margin: 0 auto;
+    padding: 10px 18px;
+
+    color: #3f2e33;
+    background: #e7c2cc;
+
+    border-radius: 2px;
+
+    text-align: left;
+
+    box-shadow:
+        0 8px 14px rgba(0, 0, 0, 0.10),
+        4px 6px 8px rgba(0, 0, 0, 0.06);
+
+    transform:
+        rotate(-1.5deg)
+        perspective(500px)
+        rotateX(-2deg);
+
+    transform-origin: top center;
+
+    font-family:
+        "Segoe Print",
+        "Bradley Hand",
+        "Comic Sans MS",
+        cursive;
+}
+
+.sticky-note::after {
+    content: "";
+
+    position: absolute;
+    right: 14px;
+    bottom: -7px;
+
+    width: 70px;
+    height: 12px;
+
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+
+    filter: blur(6px);
+
+    transform: rotate(-4deg);
+
+    z-index: -1;
+}
+
+.sticky-note__title {
+    margin: 0 0 5px;
+
+    color: #9a5668;
+
+    font-family:
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.sticky-note p:not(.sticky-note__title) {
+    margin: 0;
+
+    font-size: 24px;
+
+    line-height: 1.2;
+
+    font-weight: 500;
+}

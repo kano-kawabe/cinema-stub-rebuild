@@ -298,3 +298,7 @@ def edit_movie(movie_id):
         "edit.html",
         movie=movie,
     )
+
+@main.route("/about")
+def about():
+    return render_template("about.html")
