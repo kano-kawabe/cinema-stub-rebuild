@@ -56,14 +56,26 @@ Watch List
 
     <div class="watch-card__poster">
 
+    {% if movie["poster_path"] %}
+
+        <img
+            class="watch-card__poster-image"
+            src="https://image.tmdb.org/t/p/w342{{ movie['poster_path'] }}"
+            alt="{{ movie['title'] }}"
+        >
+
+    {% else %}
+
         <div class="watch-card__poster-placeholder">
             NO POSTER
         </div>
 
-    </div>
+    {% endif %}
+
+</div>
 
     <div class="watch-card__content">
-        
+
         <p class="movie-card__admit">
     COMING SOON
 </p>

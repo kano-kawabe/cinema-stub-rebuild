@@ -218,6 +218,7 @@ def get_watch_list():
         SELECT
             id,
             title,
+            poster_path,
             created_at
         FROM watch_list
         ORDER BY id DESC
