@@ -166,6 +166,7 @@ def watch_list():
             save_watch_movie(
                 title=title,
                 poster_path=poster_path,
+                release_date=release_date,
             )
 
             flash("Watch Listへ追加しました。", "success")

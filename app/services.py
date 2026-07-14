@@ -129,6 +129,7 @@ def get_movies():
             ticket_number,
             seat,
             poster_path,
+            release_date,
             created_at
         FROM movies
         ORDER BY id DESC
@@ -152,6 +153,7 @@ def search_movies(keyword):
             ticket_number,
             seat,
             poster_path,
+            release_date,
             created_at
         FROM movies
         WHERE title LIKE ?
@@ -192,6 +194,7 @@ def get_movie_by_id(movie_id):
             ticket_number,
             seat,
             poster_path,
+            release_date,
             created_at
         FROM movies
         WHERE id = ?
@@ -235,6 +238,7 @@ def get_watch_list():
             id,
             title,
             poster_path,
+            release_date,
             created_at
         FROM watch_list
         ORDER BY id DESC
@@ -252,6 +256,7 @@ def get_watch_movie_by_id(movie_id):
             id,
             title,
             poster_path,
+            release_date,
             created_at
         FROM watch_list
         WHERE id = ?
@@ -293,7 +298,11 @@ def toggle_favorite(movie_id):
 
     db.commit()
 
-def save_watch_movie(title, poster_path=None):
+def save_watch_movie(
+    title,
+    poster_path=None,
+    release_date=None,
+):
     """Watch Listへ映画を追加する。"""
 
     db = get_db()
@@ -301,14 +310,16 @@ def save_watch_movie(title, poster_path=None):
     db.execute(
         """
         INSERT INTO watch_list (
-            title,
-            poster_path
-        )
-        VALUES (?, ?)
+        title,
+        poster_path,
+        release_date
+    )
+    VALUES (?, ?, ?)
         """,
         (
             title,
             poster_path,
+            release_date,
         ),
     )
 

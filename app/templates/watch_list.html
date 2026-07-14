@@ -93,6 +93,12 @@ Watch List
             {{ movie["title"] }}
         </p>
 
+        {% if movie.release_date %}
+<p class="watch-card__release-year">
+    {{ movie.release_date[:4] }}
+</p>
+{% endif %}
+
         <a
     class="watch-card__watched watch-button"
     href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
