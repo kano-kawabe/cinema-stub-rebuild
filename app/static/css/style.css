@@ -452,8 +452,8 @@ body {
 }
 
 .watch-card__poster-placeholder {
-    width: 100px;
-    height: 148px;
+    width: 112px;
+    height: 166px;
 
     display: flex;
     align-items: center;
@@ -472,8 +472,8 @@ body {
 }
 
 .watch-card__poster-image {
-    width: 100px;
-    height: 148px;
+    width: 112px;
+    height: 166px;
 
     display: block;
     flex-shrink: 0;
@@ -495,14 +495,14 @@ body {
     align-items: center;
     height: 100%;
     
-    gap: 16px;
+    gap: 10px;
     padding-top: 10px;
 }
 
 .watch-card__delete-form {
     position: absolute;
 
-    top: 0;
+    top: -5px;
     right: 0;
 
     margin: 0;
@@ -528,17 +528,7 @@ body {
     -webkit-line-clamp: 2;
 }
 
-.watch-card__title::after {
-    content: "";
 
-    display: block;
-
-    width: 56px;
-
-    margin: 14px auto 0;
-
-    border-bottom: 1px dashed rgba(95, 86, 74, 0.35);
-}
 
 
 
@@ -567,16 +557,28 @@ body {
     border: 1px solid #8f3f46;
     box-shadow: 0 4px 10px rgba(143, 63, 70, 0.2);
 
-    margin-top: 18px;
+    margin-top: 8px;
 }
 
 .watch-card__delete {
-    color: var(--color-text);
-    background: transparent;
-    border: 1px solid rgba(37, 37, 37, 0.3);
-
-    width: 36px;
+    width: auto;
     padding: 0;
+
+    color: #7d7467;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    opacity: .65;
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease,
+        color .2s ease;
 }
 
 .watch-card__watched:hover,
@@ -590,7 +592,10 @@ body {
 }
 
 .watch-card__delete:hover {
-    background: rgba(0, 0, 0, 0.04);
+    color: #8f3f46;
+    opacity: 1;
+    background: transparent;
+    transform: translateY(-1px);
 }
 
 .watch-list {
