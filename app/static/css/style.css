@@ -501,15 +501,6 @@ body {
     padding-top: 10px;
 }
 
-.watch-card__delete-form {
-    position: absolute;
-
-    top: -5px;
-    right: 0;
-
-    margin: 0;
-}
-
 .watch-card__title {
     min-height: auto;
 
@@ -569,24 +560,35 @@ body {
 }
 
 .watch-card__delete {
-    width: auto;
-    padding: 0;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 16px;
 
-    color: #7d7467;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8f3f46;
     background: transparent;
-    border: none;
-    box-shadow: none;
 
-    font-size: 16px;
+    border: 1px solid rgba(143, 63, 70, 0.35);
+    border-radius: 6px;
+
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.04em;
 
     cursor: pointer;
-
-    opacity: .65;
+    opacity: 0.8;
+    box-shadow: none;
 
     transition:
-        opacity .2s ease,
-        transform .2s ease,
-        color .2s ease;
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .watch-card__watched:hover,
@@ -600,9 +602,10 @@ body {
 }
 
 .watch-card__delete:hover {
-    color: #8f3f46;
+    color: #7f353d;
+    background: rgba(143, 63, 70, 0.06);
+    border-color: rgba(143, 63, 70, 0.55);
     opacity: 1;
-    background: transparent;
     transform: translateY(-1px);
 }
 
@@ -1506,4 +1509,21 @@ body {
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.28em;
+}
+
+/* =========================
+   Watch List actions
+========================= */
+
+.watch-card__actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 2px;
+}
+
+.watch-card__actions form {
+    margin: 0;
 }

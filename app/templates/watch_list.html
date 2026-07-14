@@ -99,27 +99,30 @@ Watch List
 </p>
 {% endif %}
 
-        <a
-    class="watch-card__watched watch-button"
-    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
->
-    Issue Ticket
-</a>
+       <div class="watch-card__actions">
 
-<form
-    class="watch-card__delete-form"
-    method="post"
-    action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
->
-    <button
-        type="submit"
-        class="watch-card__delete"
-        aria-label="Delete"
-        title="Delete"
+    <a
+        class="watch-card__watched watch-button"
+        href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
     >
-        🗑
-    </button>
-</form>
+        Issue Ticket
+    </a>
+
+    <form
+        method="post"
+        action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+    >
+        <button
+    type="submit"
+    class="watch-card__delete"
+    aria-label="Remove from Watch List"
+    title="Remove from Watch List"
+>
+    Remove
+</button>
+    </form>
+
+</div>
 
     </div>
 
