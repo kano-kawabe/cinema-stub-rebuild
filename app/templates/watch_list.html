@@ -8,16 +8,21 @@ Watch List
 
 <section class="start-card">
 
-<p>
-    
-</p>
+<header class="collection-header">
 
-    <h1>
+    <p class="collection-header__eyebrow">
+        COMING ATTRACTIONS
+    </p>
+
+    <h1 class="collection-header__title">
         Watch List
     </h1>
-    <p class="page-description">
-    Movies waiting to become tickets.
-</p>
+
+    <p class="collection-header__description">
+        Movies waiting to become tickets.
+    </p>
+
+</header>
 
     <form method="post" class="movie-form">
 
@@ -88,28 +93,27 @@ Watch List
             {{ movie["title"] }}
         </p>
 
-        <div class="watch-card__actions">
+        <a
+    class="watch-card__watched watch-button"
+    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
+>
+    Issue Ticket
+</a>
 
-            <a
-                class="watch-card__watched watch-button"
-                href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
-            >
-                Issue Ticket
-            </a>
-
-            <form
-                method="post"
-                action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
-            >
-                <button
-                    type="submit"
-                    class="watch-card__delete"
-                >
-                    Delete
-                </button>
-            </form>
-
-        </div>
+<form
+    class="watch-card__delete-form"
+    method="post"
+    action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+>
+    <button
+        type="submit"
+        class="watch-card__delete"
+        aria-label="Delete"
+        title="Delete"
+    >
+        🗑
+    </button>
+</form>
 
     </div>
 
