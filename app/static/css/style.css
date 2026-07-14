@@ -1887,3 +1887,152 @@ body {
     stroke-width: 2;
     opacity: 0.55;
 }
+/* =========================
+   Film Strip
+========================= */
+
+.credit-card--version {
+    position: relative;
+    overflow: visible;
+}
+
+.film-strip {
+    position: absolute;
+
+    top: -8px;
+    left: -22px;
+
+    width: 120px;
+    height: 28px;
+
+    background: #4a4038;
+
+    border-radius: 2px;
+
+    transform: rotate(-8deg);
+
+    z-index: -1;
+
+    opacity: .92;
+}
+
+.film-strip::before,
+.film-strip::after {
+    content: "";
+
+    position: absolute;
+
+    left: 8px;
+    right: 8px;
+
+    height: 4px;
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            #efe7d7 0 5px,
+            transparent 5px 12px
+        );
+}
+
+.film-strip::before {
+    top: 3px;
+}
+
+.film-strip::after {
+    bottom: 3px;
+}
+
+/* =========================
+   Laptop + TMDB Sticker
+========================= */
+/*
+.laptop-card {
+    width: 180px;
+
+    margin: 30px auto 10px;
+
+    transform: rotate(-2deg);
+}
+
+.laptop-card__screen {
+
+    height: 108px;
+
+    background: #3d3d42;
+
+    border: 6px solid #7d7d83;
+    border-radius: 8px 8px 3px 3px;
+
+    position: relative;
+
+    box-shadow:
+        0 6px 14px rgba(0,0,0,.12);
+}
+
+.laptop-card__base {
+
+    width: 210px;
+    height: 12px;
+
+    margin-left: -15px;
+
+    background: #bdbdbf;
+
+    border-radius: 0 0 12px 12px;
+}*/
+
+/* =========================
+   Closed Laptop
+========================= */
+
+.laptop-card {
+    width: 230px;
+
+    margin: 32px auto 12px;
+
+    transform: rotate(-7deg);
+}
+
+.laptop-lid {
+    position: relative;
+
+    width: 230px;
+    height: 145px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #6a6a72,
+            #4d4d53
+        );
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 14px 22px rgba(0, 0, 0, 0.18);
+}
+
+.tmdb-sticker {
+
+    display: inline-block;
+
+    margin-top: 22px;
+    margin-left: 95px;
+
+    padding: 3px 10px;
+
+    background: #00b3a4;
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    border-radius: 999px;
+
+    transform: rotate(-13deg);
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,.12);
+}
