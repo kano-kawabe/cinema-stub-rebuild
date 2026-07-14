@@ -1,6 +1,14 @@
 import random
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import (
+    Blueprint,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+    current_app,
+)
 
 from datetime import datetime
 
@@ -16,6 +24,7 @@ from app.services import (
     get_watch_movie_by_id,
     toggle_favorite,
     search_movies, 
+    search_tmdb_movie,
 )
 
 def create_barcode(ticket_number):
@@ -36,6 +45,7 @@ def create_barcode(ticket_number):
     return barcode
 
 main = Blueprint("main", __name__)
+
 
 @main.route("/", methods=("GET", "POST"))
 def index():
@@ -126,7 +136,20 @@ def watch_list():
         if not title:
             flash("映画名を入力してください。", "error")
         else:
-            save_watch_movie(title)
+            movie = search_tmdb_movie(
+                title=title,
+                token=current_app.config["TMDB_TOKEN"],
+            )
+
+            poster_path = None
+
+            if movie is not None:
+                poster_path = movie["poster_path"]
+
+            save_watch_movie(
+                title=title,
+                poster_path=poster_path,
+            )
 
             flash("Watch Listへ追加しました。", "success")
 

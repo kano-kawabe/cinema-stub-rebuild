@@ -1,9 +1,48 @@
 import random
 
+import requests
+
 from app.db import get_db
 
 
 SEAT_ROWS = "ABCDEFGHIJK"
+TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
+def search_tmdb_movie(title, token):
+    """TMDBから映画を検索し、最初の1件を返す。"""
+
+    if not title or not token:
+        return None
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+
+    params = {
+        "query": title,
+        "language": "ja-JP",
+    }
+
+    response = requests.get(
+        TMDB_SEARCH_URL,
+        headers=headers,
+        params=params,
+        timeout=10,
+    )
+
+    response.raise_for_status()
+
+    results = response.json().get("results", [])
+
+    if not results:
+        return None
+
+    movie = results[0]
+
+    return {
+        "title": movie.get("title", title),
+        "poster_path": movie.get("poster_path"),
+    }
 
 
 def create_seat():
@@ -236,7 +275,7 @@ def toggle_favorite(movie_id):
 
     db.commit()
 
-def save_watch_movie(title):
+def save_watch_movie(title, poster_path=None):
     """Watch Listへ映画を追加する。"""
 
     db = get_db()
@@ -244,11 +283,15 @@ def save_watch_movie(title):
     db.execute(
         """
         INSERT INTO watch_list (
-            title
+            title,
+            poster_path
         )
-        VALUES (?)
+        VALUES (?, ?)
         """,
-        (title,),
+        (
+            title,
+            poster_path,
+        ),
     )
 
     db.commit()

@@ -1,9 +1,13 @@
 import os
 
+from dotenv import load_dotenv
+
 from flask import Flask
 
 
 def create_app():
+    load_dotenv()
+    
     app = Flask(
         __name__,
         instance_relative_config=True,
@@ -11,6 +15,7 @@ def create_app():
 
     app.config.from_mapping(
         SECRET_KEY="development-key",
+        TMDB_TOKEN=os.getenv("TMDB_TOKEN"),
         DATABASE=os.path.join(
             app.instance_path,
             "cinema_stub.db",
