@@ -61,6 +61,19 @@ def index():
             rating=rating,
         )
 
+        movie = search_tmdb_movie(
+            title=title,
+            token=current_app.config["TMDB_TOKEN"],
+        )
+
+        poster_path = None
+        release_date = None
+
+
+        if movie is not None:
+            poster_path = movie["poster_path"]
+            release_date = movie["release_date"]
+
         if error is not None:
             flash(error, "error")
         else:
@@ -69,6 +82,8 @@ def index():
                 watch_date=watch_date,
                 rating=int(rating),
                 memory=memory,
+                poster_path=poster_path,
+                release_date=release_date,
             )
 
             flash("映画を保存しました。", "success")
@@ -142,9 +157,11 @@ def watch_list():
             )
 
             poster_path = None
+            release_date = None
 
             if movie is not None:
                 poster_path = movie["poster_path"]
+                release_date = movie["release_date"]
 
             save_watch_movie(
                 title=title,
@@ -202,6 +219,7 @@ def watch_to_collection(movie_id):
                 rating=int(rating),
                 memory=memory,
                 poster_path=movie["poster_path"],
+                release_date=movie["release_date"],
             )
 
             delete_watch_movie_by_id(movie_id)

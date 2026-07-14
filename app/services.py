@@ -40,9 +40,10 @@ def search_tmdb_movie(title, token):
     movie = results[0]
 
     return {
-        "title": movie.get("title", title),
-        "poster_path": movie.get("poster_path"),
-    }
+    "title": movie.get("title", title),
+    "poster_path": movie.get("poster_path"),
+    "release_date": movie.get("release_date"),
+}
 
 
 def create_seat():
@@ -66,6 +67,8 @@ def save_movie(
     rating,
     memory,
     poster_path=None,
+    release_date=None,
+
 ):
     """入力された映画をデータベースへ保存する。"""
 
@@ -82,28 +85,30 @@ def save_movie(
     seat = create_seat()
 
     db.execute(
-        """
-        INSERT INTO movies (
-            title,
-            watch_date,
-            rating,
-            memory,
-            ticket_number,
-            seat,
-            poster_path
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            title,
-            watch_date,
-            rating,
-            memory,
-            ticket_number,
-            seat,
-            poster_path,
-        ),
+    """
+    INSERT INTO movies (
+        title,
+        watch_date,
+        rating,
+        memory,
+        ticket_number,
+        seat,
+        poster_path,
+        release_date
     )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    (
+        title,
+        watch_date,
+        rating,
+        memory,
+        ticket_number,
+        seat,
+        poster_path,
+        release_date,
+    ),
+)
 
     db.commit()
 
