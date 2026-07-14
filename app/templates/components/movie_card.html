@@ -20,6 +20,40 @@
 
     <div class="movie-card__header-text">
 
+        <div class="movie-card__actions">
+
+    <form
+        method="post"
+        action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
+    >
+        <button
+    type="submit"
+    class="movie-card__favorite-button favorite-button{% if movie['favorite'] %} movie-card__favorite-button--active{% endif %}"
+>
+    {% if movie["favorite"] %}
+        ⭐ 
+    {% else %}
+        ☆ 
+    {% endif %}
+</button>
+
+    </form>
+
+    <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
+        ✏ 
+    </a>
+
+    <form
+        method="post"
+        action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+    >
+        <button type="submit">
+            🗑 
+        </button>
+    </form>
+
+</div>
+
         <p class="movie-card__admit">
             ADMIT ONE
         </p>
@@ -27,8 +61,8 @@
         <div class="movie-card__header-content">
 
             <h3 class="movie-card__title">
-                {{ movie["title"] }}
-            </h3>
+    {{ movie["title"] }}
+</h3>
 
             <p class="movie-card__date">
                 {{ movie["watch_date"] }}
@@ -89,36 +123,3 @@
 
 </article>
 
-<div class="movie-card__actions">
-
-    <form
-        method="post"
-        action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
-    >
-        <button
-    type="submit"
-    class="movie-card__favorite-button favorite-button{% if movie['favorite'] %} movie-card__favorite-button--active{% endif %}"
->
-    {% if movie["favorite"] %}
-        ⭐ Favorite
-    {% else %}
-        ☆ Favorite
-    {% endif %}
-</button>
-
-    </form>
-
-    <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
-        ✏ Edit
-    </a>
-
-    <form
-        method="post"
-        action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
-    >
-        <button type="submit">
-            🗑 Delete
-        </button>
-    </form>
-
-</div>

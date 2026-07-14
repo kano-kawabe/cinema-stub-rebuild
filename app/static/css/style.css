@@ -101,11 +101,18 @@ body {
 }
 
 .movie-card__actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 12px;
-    margin-top: 14px;
+    gap: 10px;
+
+    margin: 0;
+
+    font-size: 0.85rem;
+    opacity: 0.65;
 }
 
 .movie-card__actions form {
@@ -1169,8 +1176,12 @@ body {
 
 .start-card--collection .movie-card__rating {
     margin-bottom: 10px;
+
     text-align: center;
 
+    font-size: 30px;
+    letter-spacing: 0.1em;
+    line-height: 1;
 }
 
 .start-card--collection .movie-card__memory {
@@ -1189,14 +1200,14 @@ body {
 
 
 .start-card--collection .movie-card__stub {
-    margin-top: 14px;
-    padding-top: 18px;
+    margin-top: 18px;
+    padding-top: 20px;
 
     border-top: 1px dashed rgba(95, 86, 74, 0.45);
 }
 
 .start-card--collection .movie-card__barcode {
-    height: 42px;
+    height: 48px;
 
     display: flex;
     align-items: stretch;
@@ -1234,30 +1245,29 @@ body {
 
 .start-card--collection .movie-card__stub-details {
     display: flex;
-    align-items: center;.start-card--collection .movie-card__title {
-    margin-bottom: 10px;
-    text-align: left;
-}
-
+    align-items: center;
     justify-content: flex-start;
     gap: 24px;
 
-    margin-top: 7px;
+    margin-top: 10px;
 
     color: #756d62;
 
     font-family: "Courier New", monospace;
-    font-size: 10px;
-    letter-spacing: 0.02em;
+    font-size: 11px;
+    letter-spacing: 0.03em;
 }
+
+
 /* =========================
    Collection Poster Layout
 ========================= */
 
 .movie-card__header {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: stretch;
+    gap: 18px;
 
     margin-bottom: 20px;
 }
@@ -1265,8 +1275,8 @@ body {
 .movie-card__poster-placeholder {
     flex-shrink: 0;
 
-    width: 120px;
-    height: 178px;
+    width: 140px;
+    height: 210px;
 
     display: flex;
     align-items: center;
@@ -1289,7 +1299,6 @@ body {
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
 }
 
@@ -1337,3 +1346,92 @@ body {
 
     flex-shrink: 0;
 }
+
+.watch-list__input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+}
+
+.watch-list__input-row input {
+    flex: 1;
+    height: 42px;
+}
+
+.watch-list__add-button {
+    position: static;
+
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    max-width: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+
+    color: #ffffff;
+    background: #8f3f46;
+
+    border: none;
+    border-radius: 50%;
+
+    font: inherit;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(143, 63, 70, 0.22);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.watch-list__add-button::before,
+.watch-list__add-button::after {
+    content: none;
+}
+
+.watch-list__add-button:hover {
+    transform: translateY(-2px);
+}
+
+.movie-form button.watch-list__add-button {
+    position: static;
+
+    flex: 0 0 42px;
+    width: 42px;
+    max-width: none;
+    height: 42px;
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+
+    border-radius: 50%;
+
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.movie-form button.watch-list__add-button::before,
+.movie-form button.watch-list__add-button::after {
+    content: none;
+}
+

@@ -27,22 +27,26 @@ Watch List
             MOVIE
         </label>
 
-        <input
-            id="title"
-            type="text"
-            name="title"
-            placeholder="映画タイトルを入力"
-            required
-        >
+        <div class="watch-list__input-row">
 
-    </div>
+    <input
+        id="title"
+        type="text"
+        name="title"
+        placeholder="映画タイトルを入力"
+        required
+    >
 
     <button
         type="submit"
-        class="movie-form__submit"
+        class="watch-list__add-button"
     >
-        Watch Listに追加
+        ＋
     </button>
+
+</div>
+
+    </div>
 
 </form>
 
@@ -90,7 +94,7 @@ Watch List
                 class="watch-card__watched watch-button"
                 href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
             >
-                観た！
+                Issue Ticket
             </a>
 
             <form
@@ -101,7 +105,7 @@ Watch List
                     type="submit"
                     class="watch-card__delete"
                 >
-                    削除
+                    Delete
                 </button>
             </form>
 
