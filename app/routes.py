@@ -194,6 +194,7 @@ def watch_to_collection(movie_id):
     movie = {
         "title": watch_movie["title"],
         "poster_path": watch_movie["poster_path"],
+        "release_date": watch_movie["release_date"],
         "watch_date": "",
         "rating": "",
         "memory": "",
