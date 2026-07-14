@@ -2,9 +2,21 @@
 
     <div class="movie-card__header">
 
+    {% if movie["poster_path"] %}
+
+    <img
+        class="movie-card__poster-image"
+        src="https://image.tmdb.org/t/p/w342{{ movie['poster_path'] }}"
+        alt="{{ movie['title'] }}"
+    >
+
+{% else %}
+
     <div class="movie-card__poster-placeholder">
         NO POSTER
     </div>
+
+{% endif %}
 
     <div class="movie-card__header-text">
 

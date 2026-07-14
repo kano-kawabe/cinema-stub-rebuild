@@ -175,6 +175,7 @@ def watch_to_collection(movie_id):
 
     movie = {
         "title": watch_movie["title"],
+        "poster_path": watch_movie["poster_path"],
         "watch_date": "",
         "rating": "",
         "memory": "",
@@ -200,6 +201,7 @@ def watch_to_collection(movie_id):
                 watch_date=watch_date,
                 rating=int(rating),
                 memory=memory,
+                poster_path=movie["poster_path"],
             )
 
             delete_watch_movie_by_id(movie_id)

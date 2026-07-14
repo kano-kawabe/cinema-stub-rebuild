@@ -453,6 +453,19 @@ body {
     letter-spacing: .08em;
 }
 
+.watch-card__poster-image {
+    width: 100px;
+    height: 148px;
+
+    display: block;
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+}
+
 .watch-card__content {
     flex: 1;
 
@@ -482,6 +495,18 @@ body {
 
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+}
+
+.watch-card__title::after {
+    content: "";
+
+    display: block;
+
+    width: 56px;
+
+    margin: 14px auto 0;
+
+    border-bottom: 1px dashed rgba(95, 86, 74, 0.35);
 }
 
 .watch-card__actions {
@@ -1298,4 +1323,17 @@ body {
 .start-card--collection .movie-card__memory--full p:last-child {
     max-width: 100%;
     line-height: 1.65;
+}
+
+.movie-card__poster-image {
+    width: 140px;
+    height: 210px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+
+    flex-shrink: 0;
 }

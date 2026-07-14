@@ -60,7 +60,13 @@ def create_ticket_number(movie_id):
     return f"{movie_id:06d}"
 
 
-def save_movie(title, watch_date, rating, memory):
+def save_movie(
+    title,
+    watch_date,
+    rating,
+    memory,
+    poster_path=None,
+):
     """入力された映画をデータベースへ保存する。"""
 
     db = get_db()
@@ -83,9 +89,10 @@ def save_movie(title, watch_date, rating, memory):
             rating,
             memory,
             ticket_number,
-            seat
+            seat,
+            poster_path
         )
-        VALUES (?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
         """,
         (
             title,
@@ -94,6 +101,7 @@ def save_movie(title, watch_date, rating, memory):
             memory,
             ticket_number,
             seat,
+            poster_path,
         ),
     )
 
@@ -115,6 +123,7 @@ def get_movies():
             favorite,
             ticket_number,
             seat,
+            poster_path,
             created_at
         FROM movies
         ORDER BY id DESC
@@ -137,6 +146,7 @@ def search_movies(keyword):
             favorite,
             ticket_number,
             seat,
+            poster_path,
             created_at
         FROM movies
         WHERE title LIKE ?
@@ -176,6 +186,7 @@ def get_movie_by_id(movie_id):
             favorite,
             ticket_number,
             seat,
+            poster_path,
             created_at
         FROM movies
         WHERE id = ?
@@ -235,6 +246,7 @@ def get_watch_movie_by_id(movie_id):
         SELECT
             id,
             title,
+            poster_path,
             created_at
         FROM watch_list
         WHERE id = ?
