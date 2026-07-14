@@ -20,5 +20,6 @@ CREATE TABLE movies (
 CREATE TABLE watch_list (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
+    poster_path TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
