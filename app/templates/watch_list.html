@@ -54,30 +54,46 @@ Watch List
 
     <li class="watch-card">
 
-    <p class="watch-card__title">
-        {{ movie["title"] }}
-    </p>
+    <div class="watch-card__poster">
 
-    <div class="watch-card__actions">
+        <div class="watch-card__poster-placeholder">
+            NO POSTER
+        </div>
 
-        <a
-    class="watch-card__watched watch-button"
-    href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
->
-    観た！
-</a>
+    </div>
 
-        <form
-            method="post"
-            action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
-        >
-            <button
-                type="submit"
-                class="watch-card__delete"
+    <div class="watch-card__content">
+        
+        <p class="movie-card__admit">
+    COMING SOON
+</p>
+
+        <p class="watch-card__title">
+            {{ movie["title"] }}
+        </p>
+
+        <div class="watch-card__actions">
+
+            <a
+                class="watch-card__watched watch-button"
+                href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
             >
-                削除
-            </button>
-        </form>
+                観た！
+            </a>
+
+            <form
+                method="post"
+                action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+            >
+                <button
+                    type="submit"
+                    class="watch-card__delete"
+                >
+                    削除
+                </button>
+            </form>
+
+        </div>
 
     </div>
 
