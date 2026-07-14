@@ -424,7 +424,7 @@ body {
 
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 22px;
 
     width: min(100%, 520px);
 
@@ -542,15 +542,15 @@ body {
 
 .watch-card__watched,
 .watch-card__delete {
-    min-height: 34px;
-    padding: 7px 14px;
+    min-height: 38px;
+    padding: 8px 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
     border-radius: 6px;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -1478,4 +1478,32 @@ body {
 
 .start-card .collection-header {
     margin-bottom: 1.8rem;
+}
+
+/* =========================
+   Watch List spacing polish
+========================= */
+
+.watch-card {
+    padding-top: 26px;
+    padding-bottom: 26px;
+}
+
+.watch-card__content {
+    gap: 12px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+/* =========================
+   Watch List coming soon label
+========================= */
+
+.watch-card .movie-card__admit {
+    margin-bottom: -2px;
+
+    color: #8b8174;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
 }
