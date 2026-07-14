@@ -245,7 +245,7 @@ body {
     background: #fffaf2;
     border: 1px solid rgba(37, 37, 37, 0.18);
     border-radius: 999px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
     font-size: 0.9rem;
     text-decoration: none;
     transition:
@@ -283,7 +283,7 @@ body {
 
     cursor: pointer;
 
-    box-shadow: 0 5px 12px rgba(143, 63, 70, 0.22);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
 
     transition:
         transform 0.2s ease,
@@ -555,7 +555,7 @@ body {
     color: #ffffff;
     background: #8f3f46;
     border: 1px solid #8f3f46;
-    box-shadow: 0 4px 10px rgba(143, 63, 70, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
 
     margin-top: 8px;
 }
