@@ -1784,3 +1784,340 @@ body {
 
     color: #5f5348;
 }
+
+/* ==========================
+   About - Laptop Stickers
+========================== */
+
+.laptop-sticker {
+    position: absolute;
+
+    padding: 5px 12px;
+
+    border-radius: 999px;
+
+    background: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,.12);
+}
+
+.laptop-sticker--python{
+
+    top:72px;
+    left:46px;
+
+    padding:6px 14px;
+
+    border-radius:999px;
+
+    background:#3776ab;
+    color:#fff;
+
+    transform:rotate(-10deg);
+
+    font-size:12px;
+    font-weight:700;
+}
+
+.laptop-sticker--github {
+
+    top: 120px;
+    left: 46px;
+
+    padding: 8px 16px;
+
+    background: #ffffff;
+    color: #2f2f2f;
+
+    border-radius: 10px;
+
+    transform: rotate(6deg);
+
+    box-shadow:
+        0 6px 14px rgba(0,0,0,.16);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.laptop-sticker--tmdb{
+
+    bottom:38px;
+    right:34px;
+
+    transform:rotate(-12deg);
+
+    background:#01d277;
+    color:#fff;
+
+    font-size:12px;
+}
+
+.laptop-sticker--github::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    right:0;
+
+    width:14px;
+    height:14px;
+
+    background:#ececec;
+
+    clip-path:polygon(0 0,100% 0,100% 100%);
+
+    box-shadow:
+        -1px 1px 2px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   About - Sticky Note
+========================== */
+
+.desk-sticky-note {
+    position: absolute;
+    z-index: 4;
+
+    right: 18px;
+    bottom: 26px;
+
+    width: 126px;
+    min-height: 88px;
+    padding: 18px 16px 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f7d9df 0%,
+            #f1c8d1 100%
+        );
+
+    color: #65524f;
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 8px 14px rgba(69, 50, 42, 0.18);
+
+    transform: rotate(5deg);
+}
+
+.desk-sticky-note::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 20px;
+    height: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.12) 50%,
+            #dfafb9 51%
+        );
+}
+
+.desk-sticky-note__label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.desk-sticky-note p {
+    margin: 0;
+
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+    line-height: 1.15;
+    text-align: center;
+}
+
+/* ==========================
+   About - Pen
+========================== */
+
+.desk-pen{
+
+    position:absolute;
+    z-index:3;
+
+    left:140px;
+    bottom:42px;
+
+    width:170px;
+    height:10px;
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6f5645 0%,
+            #8a6b57 40%,
+            #6b5140 100%
+        );
+
+    transform:rotate(18deg);
+
+    box-shadow:
+        0 5px 10px rgba(0,0,0,.16);
+}
+
+.desk-pen::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-10px;
+    top:1px;
+
+    border-top:4px solid transparent;
+    border-bottom:4px solid transparent;
+    border-right:12px solid #d5c4b3;
+}
+
+.desk-pen::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-8px;
+    top:0;
+
+    width:12px;
+    height:10px;
+
+    border-radius:0 999px 999px 0;
+
+    background:#d1b06a;
+}
+
+.desk-pen__clip{
+
+    position:absolute;
+
+    right:30px;
+    top:-4px;
+
+    width:24px;
+    height:2px;
+
+    background:#d7d7d7;
+
+    transform:rotate(20deg);
+}
+
+/* ==========================
+   About - Paper Clip
+========================== */
+
+.notebook-paperclip{
+
+    position:absolute;
+
+    top: -2px;
+    right: 24px;
+
+    z-index: 7;
+
+    width:22px;
+    height:42px;
+
+    border:3px solid #c9a45d;
+    border-radius:12px;
+
+    transform:rotate(18deg);
+
+    opacity:.95;
+}
+
+.notebook-paperclip::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:4px;
+    left:4px;
+
+    width:8px;
+    height:24px;
+
+    border:3px solid #c9a45d;
+    border-radius:10px;
+}
+
+/* ==========================
+   About - Mini Ticket
+========================== */
+
+.notebook-ticket{
+
+    position:absolute;
+
+    top: -12px;
+    right: 42px;
+
+    z-index: 7;
+
+    width: 110px;
+    height: 52px;
+
+    background:#f8f2e8;
+
+    border:1px solid #dccfbc;
+    border-radius:8px;
+
+    transform:rotate(-8deg);
+
+    box-shadow:
+        0 5px 10px rgba(0,0,0,.12);
+
+    overflow:hidden;
+}
+
+.notebook-ticket__title{
+
+    display:block;
+
+    margin-top:8px;
+
+    text-align:center;
+
+    font-size:8px;
+
+    letter-spacing:2px;
+
+    color:#6f5f4d;
+}
+
+.notebook-ticket__line{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:8px;
+
+    border-top:1px dashed #ccbca8;
+}
