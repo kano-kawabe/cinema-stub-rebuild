@@ -6,193 +6,48 @@ About
 
 {% block content %}
 
-<section class="start-card about-page">
+<section class="start-card start-card--about">
 
-    <section class="about-section">
+    <header class="about-header">
 
-    <h2>Cinema Stub</h2>
+        <p class="about-header__eyebrow">
+            MOVIE LOVER'S DESK
+        </p>
 
-    <p>
-        Cinema Stub is a personal movie journal inspired by
-        the excitement of collecting cinema ticket stubs.
-    </p>
+        <h1 class="about-header__title">
+            About Cinema Stub
+        </h1>
 
-    <p>
-        Today, many movie tickets exist only on our phones.
-        Convenient, but something feels missing.
-    </p>
+        <p class="about-header__description">
+            A little corner where movie memories come together.
+        </p>
 
-    <p>
-        Cinema Stub was created to preserve not only
-        the movies we watched,
-        but also the excitement of walking into a theater,
-        holding a ticket,
-        and remembering how we felt that day.
-    </p>
+    </header>
 
-</section>
+    <div class="page-nav">
 
-    <section class="about-section">
-        <h2>Director's Note</h2>
+        <a
+            class="page-nav__link"
+            href="{{ url_for('main.index') }}"
+        >
+            Issue Ticket
+        </a>
 
-        <div class="director-note">
-            <div class="sticky-note">
-                <p>
-                    Collect ticket stubs. 
-                </p>
-            </div>
-        </div>
-    </section>
+        <a
+            class="page-nav__link"
+            href="{{ url_for('main.collection') }}"
+        >
+            Collection
+        </a>
 
-<div class="movie-todo-wrapper">
-    <div class="masking-tape"></div>
-    <div class="movie-todo">
-
-    <p class="movie-todo__title">
-        MOVIE TODO
-    </p>
-
-    <label class="movie-todo__item">
-        <input type="checkbox" checked disabled>
-        <span>Keep ticket stubs</span>
-    </label>
-
-    <label class="movie-todo__item">
-        <input type="checkbox" checked disabled>
-        <span>Write one memory</span>
-    </label>
-
-    <label class="movie-todo__item">
-        <input type="checkbox" disabled>
-        <span>Watch the next movie</span>
-    </label>
+        <a
+            class="page-nav__link"
+            href="{{ url_for('main.watch_list') }}"
+        >
+            Watch List
+        </a>
 
     </div>
-</div>
-    <section class="about-section">
-        <h2>Credits</h2>
-
-        <div class="credit-card credit-card--version">
-            <div class="film-strip film-strip--top"></div>
-
-<div class="film-strip film-strip--bottom"></div>
-<!--
-    <div class="hanamaru" aria-hidden="true">
-        <span class="hanamaru__center">◎</span>git commit -m "feat: redesign About page as a movie lover's desk"
-    </div>-->
-
-    <svg
-    class="hanamaru-svg"
-    viewBox="0 0 100 100"
-    aria-hidden="true"
->
-    <path
-        d="
-            M50 18
-            C58 7, 70 10, 69 24
-            C84 17, 91 29, 79 39
-            C95 43, 92 57, 78 60
-            C87 74, 75 82, 64 72
-            C61 91, 45 91, 43 73
-            C30 84, 18 74, 27 61
-            C9 58, 9 42, 25 39
-            C14 27, 25 16, 37 25
-            C37 10, 51 8, 50 18
-        "
-    />
-
-    <path
-        d="
-            M38 42
-            C42 34, 58 33, 64 42
-            C70 52, 63 66, 50 67
-            C37 68, 29 56, 35 45
-        "
-    />
-
-    <path
-        d="
-            M41 44
-            C46 38, 58 39, 61 47
-            C64 55, 58 62, 50 62
-            C41 62, 35 54, 41 44
-        "
-    />
-</svg>
-
-    <p class="credit-card__label">
-        CURRENT RELEASE
-    </p>
-
-    <p class="credit-card__value">
-        Version 1.0
-    </p>
-
-</div>
-        <div class="credit-card credit-card--tech">
-
-    <p class="credit-card__label">
-        BUILT WITH
-    </p>
-
-    <p class="credit-card__value">
-        Python / Flask / SQLite
-    </p>
-
-    <p class="credit-card__detail">
-        HTML / CSS / JavaScript
-    </p>
-
-</div>
-        <div class="developer-id">
-
-    <div class="developer-id__hole"></div>
-
-    <div class="developer-id__photo">
-        🎬
-    </div>
-
-    <div class="developer-id__info">
-
-        <p class="developer-id__role">
-            DEVELOPER
-        </p>
-
-        <p class="developer-id__name">
-            バブち
-        </p>
-
-        <p class="developer-id__project">
-            Cinema Stub
-        </p>
-
-        <p class="developer-id__github">
-            GitHub
-        </p>
-
-        <p class="developer-id__number">
-            ID : 000001
-        </p>
-
-    </div>
-
-</div>
-        <div class="laptop-card">
-
-    <div class="laptop-lid">
-
-        <div class="tmdb-sticker">
-            TMDB
-        </div>
-
-    </div>
-
-</div>
-    </section>
-
-    <footer class="about-footer">
-        Created by バブち🌝
-    </footer>
 
 </section>
 
