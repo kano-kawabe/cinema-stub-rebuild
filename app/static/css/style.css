@@ -1543,3 +1543,244 @@ body {
 .start-card--about {
     max-width: 1100px;
 }
+
+/* ==========================
+   About - Desk Stage
+========================== */
+
+.desk-stage {
+    position: relative;
+
+    min-height: 520px;
+    margin-top: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+
+/* ==========================
+   About - Ring Notebook
+========================== */
+
+.ring-notebook {
+    left: 26px;
+    top: -14px;
+    
+    position: relative;
+
+    width: min(72%, 520px);
+    min-height: 430px;
+
+    transform: rotate(-2deg);
+
+    filter: drop-shadow(
+        0 16px 18px rgba(55, 43, 30, 0.2)
+    );
+}
+
+.ring-notebook__page {
+    min-height: 430px;
+
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.24),
+            rgba(255, 255, 255, 0)
+        ),
+        #fffdf7;
+
+    border: 1px solid #ddd2c2;
+    border-radius: 7px 14px 14px 7px;
+
+    box-shadow:
+        inset 22px 0 28px rgba(100, 83, 62, 0.06),
+        inset 0 0 24px rgba(151, 123, 91, 0.04);
+}
+
+
+/* ==========================
+   About - Notebook Rings
+========================== */
+
+.ring-notebook__rings {
+    position: absolute;
+    z-index: 2;
+
+    top: 38px;
+    bottom: 38px;
+    left: -12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ring-notebook__rings span {
+    width: 28px;
+    height: 9px;
+
+    border: 3px solid #77736d;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+
+    background: transparent;
+
+    box-shadow:
+        0 2px 2px rgba(0, 0, 0, 0.12);
+}
+/* ==========================
+   About - Closed Laptop
+========================== */
+
+.desk-laptop {
+    position: absolute;
+    z-index: 0;
+
+    top: 105px;
+    left: 50%;
+
+    width: min(96%, 700px);
+    height: 340px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #686970 0%,
+            #505158 58%,
+            #3d3e44 100%
+        );
+
+    border: 1px solid #3a3b40;
+    border-radius: 22px 22px 16px 16px;
+
+    box-shadow:
+        0 22px 30px rgba(45, 35, 28, 0.25),
+        inset 0 2px 2px rgba(255, 255, 255, 0.16);
+
+    transform:
+        translateX(-50%)
+        rotate(-0.8deg)
+        perspective(700px)
+        rotateX(3deg);
+
+    overflow: hidden;
+}
+
+.desk-laptop::after {
+    content: "";
+
+    position: absolute;
+
+    left: 7%;
+    right: 7%;
+    bottom: 0;
+
+    height: 12px;
+
+    background: rgba(35, 36, 40, 0.34);
+
+    border-radius: 50% 50% 12px 12px;
+}
+
+.desk-laptop__logo {
+    display: none;
+}
+
+/* ==========================
+   About - Notebook Content
+========================== */
+
+.notebook-content {
+    padding: 44px 38px 36px 48px;
+
+    color: #29241f;
+}
+
+.notebook-content__eyebrow {
+    margin: 0 0 10px;
+
+    color: #a26c42;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.notebook-content__title {
+    margin: 0;
+
+    font-size: 28px;
+    line-height: 1.1;
+
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+.notebook-content__lead {
+    margin: 10px 0 24px;
+
+    color: #9a8069;
+
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.notebook-content__section {
+    padding-top: 22px;
+
+    border-top: 1px dashed #cfc2b0;
+}
+
+.notebook-content__heading {
+    margin: 0 0 14px;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.notebook-content__section p {
+    margin: 0 0 14px;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.notebook-content__footer {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 22px;
+
+    margin-top: 30px;
+    padding-top: 24px;
+
+    border-top: 1px dashed #cfc2b0;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.notebook-content__footer p {
+    margin: 4px 0 0;
+}
+
+.notebook-content__label {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #a26c42;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.notebook-content__note {
+    margin: 0;
+
+    font-family: "Caveat", cursive;
+    font-size: 17px;
+    line-height: 1.7;
+
+    color: #5f5348;
+}
