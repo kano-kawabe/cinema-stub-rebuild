@@ -723,7 +723,7 @@ body {
     right: 5px;
     top: 14px;
 
-    transform: rotate(18deg);
+    transform: rotate(-28deg);
 }
 
 .popcorn-effect__puff--4 {
@@ -1957,8 +1957,8 @@ body {
     position:absolute;
     z-index:3;
 
-    left:140px;
-    bottom:42px;
+    left: 170px;
+    bottom: 62px;
 
     width:170px;
     height:10px;
@@ -1973,7 +1973,7 @@ body {
             #6b5140 100%
         );
 
-    transform:rotate(18deg);
+    transform:rotate(25deg);
 
     box-shadow:
         0 5px 10px rgba(0,0,0,.16);
@@ -2120,4 +2120,95 @@ body {
     height:8px;
 
     border-top:1px dashed #ccbca8;
+}
+
+/* ==========================
+   About - Coffee
+========================== */
+
+.desk-coffee{
+
+    position:absolute;
+
+    left:56px;
+    bottom:34px;
+
+    width: 108px;
+    height: 108px;
+
+    border-radius:50%;
+
+    background:#f7f3ec;
+
+    border:6px solid #e5ddd1;
+
+    box-shadow:
+        0 10px 18px rgba(0,0,0,.18);
+}
+
+.desk-coffee::after{
+
+    content:"";
+
+    position:absolute;
+
+    right: -20px;
+    top: 28px;
+
+    width: 24px;
+    height: 36px;
+
+    border: 6px solid #e5ddd1;
+
+    border-left:none;
+
+    border-radius:0 18px 18px 0;
+}
+
+.desk-coffee__surface{
+
+    position:absolute;
+
+    inset: 13px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle at 45% 40%,
+            #8c6148 0%,
+            #6b4836 70%
+        );
+
+    overflow:hidden;
+}
+
+.desk-coffee__surface::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.10);
+
+    transform:scale(.82,.70);
+}
+
+.desk-coffee__surface::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:24px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.08);
+
+    transform:scale(.95,.72);
 }
