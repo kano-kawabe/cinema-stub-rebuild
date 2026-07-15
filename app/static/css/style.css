@@ -1565,7 +1565,7 @@ body {
 ========================== */
 
 .ring-notebook {
-    left: 26px;
+    left: 44px;
     top: -14px;
     
     position: relative;
@@ -1805,43 +1805,57 @@ body {
         0 4px 10px rgba(0,0,0,.12);
 }
 
-.laptop-sticker--python{
+.laptop-sticker--python {
 
-    top:72px;
-    left:46px;
+    top: 50px;
+    left: 2px;
 
-    padding:6px 14px;
+    padding: 8px 18px;
 
-    border-radius:999px;
+    border-radius: 999px;
 
-    background:#3776ab;
-    color:#fff;
+    background:
+        linear-gradient(
+            135deg,
+            #4d8fd0 0%,
+            #3776ab 100%
+        );
 
-    transform:rotate(-10deg);
+    color: #ffffff;
 
-    font-size:12px;
-    font-weight:700;
+    border: 2px solid rgba(255,255,255,.28);
+
+    transform: rotate(-12deg);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .03em;
+
+    box-shadow:
+        0 8px 16px rgba(0,0,0,.18),
+        inset 0 1px 2px rgba(255,255,255,.25);
 }
 
 .laptop-sticker--github {
 
-    top: 120px;
-    left: 46px;
+    top: 132px;
+    left: 18px;
 
-    padding: 8px 16px;
+    padding: 10px 18px;
 
     background: #ffffff;
     color: #2f2f2f;
 
+    border: 1px solid #e6e6e6;
     border-radius: 10px;
 
-    transform: rotate(6deg);
-
-    box-shadow:
-        0 6px 14px rgba(0,0,0,.16);
+    transform: rotate(7deg);
 
     font-size: 13px;
     font-weight: 700;
+
+    box-shadow:
+        0 8px 16px rgba(0,0,0,.16);
 }
 
 .laptop-sticker--tmdb{
@@ -1857,26 +1871,6 @@ body {
     font-size:12px;
 }
 
-.laptop-sticker--github::after{
-
-    content:"";
-
-    position:absolute;
-
-    top:0;
-    right:0;
-
-    width:14px;
-    height:14px;
-
-    background:#ececec;
-
-    clip-path:polygon(0 0,100% 0,100% 100%);
-
-    box-shadow:
-        -1px 1px 2px rgba(0,0,0,.15);
-}
-
 /* ==========================
    About - Sticky Note
 ========================== */
@@ -1885,8 +1879,8 @@ body {
     position: absolute;
     z-index: 4;
 
-    right: 18px;
-    bottom: 26px;
+    right: 10px;
+    bottom: 15px;
 
     width: 126px;
     min-height: 88px;
@@ -1906,7 +1900,7 @@ body {
     box-shadow:
         0 8px 14px rgba(69, 50, 42, 0.18);
 
-    transform: rotate(5deg);
+    transform: rotate(7deg);
 }
 
 .desk-sticky-note::after {
@@ -2033,7 +2027,7 @@ body {
 
     position:absolute;
 
-    top: -2px;
+    top: -13px;
     right: 24px;
 
     z-index: 7;
@@ -2073,8 +2067,8 @@ body {
 
     position:absolute;
 
-    top: -12px;
-    right: 42px;
+    top: -10px;
+    right: 25px;
 
     z-index: 7;
 
@@ -2086,7 +2080,7 @@ body {
     border:1px solid #dccfbc;
     border-radius:8px;
 
-    transform:rotate(-8deg);
+    transform: rotate(5deg);
 
     box-shadow:
         0 5px 10px rgba(0,0,0,.12);
@@ -2129,6 +2123,7 @@ body {
 .desk-coffee{
 
     position:absolute;
+    z-index: 1;
 
     left:56px;
     bottom:34px;
@@ -2146,28 +2141,10 @@ body {
         0 10px 18px rgba(0,0,0,.18);
 }
 
-.desk-coffee::after{
-
-    content:"";
-
-    position:absolute;
-
-    right: -20px;
-    top: 28px;
-
-    width: 24px;
-    height: 36px;
-
-    border: 6px solid #e5ddd1;
-
-    border-left:none;
-
-    border-radius:0 18px 18px 0;
-}
-
 .desk-coffee__surface{
 
     position:absolute;
+    z-index: 2;
 
     inset: 13px;
 
