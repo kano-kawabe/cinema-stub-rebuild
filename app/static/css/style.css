@@ -2121,12 +2121,11 @@ body {
 ========================== */
 
 .desk-coffee{
+    position: absolute;
+    z-index: 3;
 
-    position:absolute;
-    z-index: 1;
-
-    left:56px;
-    bottom:34px;
+    left: 34px;
+    bottom: 18px;
 
     width: 108px;
     height: 108px;
@@ -2134,12 +2133,36 @@ body {
     border-radius:50%;
 
     background:#f7f3ec;
-
     border:6px solid #e5ddd1;
 
     box-shadow:
         0 10px 18px rgba(0,0,0,.18);
 }
+
+.desk-coaster {
+    position: absolute;
+    z-index: 2;
+
+    left: 28px;
+    bottom: 12px;
+
+    width: 122px;
+    height: 122px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #d8c5a8 0%,
+            #cdb493 75%,
+            #b89b74 100%
+        );
+
+    box-shadow:
+        0 8px 16px rgba(0,0,0,.12);
+}
+
 
 .desk-coffee__surface{
 
