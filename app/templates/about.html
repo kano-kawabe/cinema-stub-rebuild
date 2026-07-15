@@ -1,5 +1,18 @@
 {% extends "base.html" %}
-
+<style>
+    .start-card--about {
+        border: 3px solid #5c4a3d !important;
+        box-shadow: 10px 10px 0px #5c4a3d !important;
+        
+        /* ここで余白を絞ります */
+        padding-top: 32px !important;
+        padding-bottom: 32px !important;
+        
+        /* 高さを内容に合わせる */
+        height: auto !important;
+        min-height: auto !important;
+    }
+</style>
 {% block title %}
 About
 {% endblock %}
@@ -156,7 +169,10 @@ About
     </article>
 
     <div class="desk-pen" aria-hidden="true">
+    <span class="desk-pen__tip"></span>
+    <span class="desk-pen__nib"></span>
     <span class="desk-pen__clip"></span>
+    <span class="desk-pen__knock"></span>
 </div>
 
 </div>
@@ -164,7 +180,9 @@ About
 <div class="desk-coaster" aria-hidden="true"></div>
 
 <div class="desk-coffee" aria-hidden="true">
-    <div class="desk-coffee__surface"></div>
+    <div class="desk-coffee__surface">
+    <span class="desk-coffee__heart" aria-hidden="true"></span>
+</div>
 </div>
 
 </section>

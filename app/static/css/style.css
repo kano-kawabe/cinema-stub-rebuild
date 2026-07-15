@@ -3,6 +3,13 @@
     --color-paper: #f8f2e8;
     --color-text: #252525;
     --color-accent: #a64d50;
+    /* ここに枠線用の色を追加 */
+    --color-outline: #5c4a3d; 
+}
+
+/* 使うときはこうする */
+.desk-coffee__surface {
+    border: 2px solid var(--color-outline);
 }
 
 * {
@@ -34,6 +41,7 @@ body {
     text-align: center;
     background: var(--color-paper);
     border-radius: 14px;
+
 }
 
 .start-card__label {
@@ -1581,23 +1589,33 @@ body {
 }
 
 .ring-notebook__page {
-    min-height: 430px;
+    height: 430px;
 
     background:
-        linear-gradient(
-            rgba(255, 255, 255, 0.24),
-            rgba(255, 255, 255, 0)
-        ),
-        #fffdf7;
+    radial-gradient(
+        circle at 18% 22%,
+        rgba(255, 255, 255, 0.5) 0,
+        rgba(255, 255, 255, 0) 26%
+    ),
+    radial-gradient(
+        circle at 82% 68%,
+        rgba(181, 153, 115, 0.05) 0,
+        rgba(181, 153, 115, 0) 32%
+    ),
+    repeating-linear-gradient(
+        0deg,
+        rgba(120, 96, 70, 0.018) 0,
+        rgba(120, 96, 70, 0.018) 1px,
+        transparent 1px,
+        transparent 4px
+    ),
+    #fffdf7;
 
     border: 1px solid #ddd2c2;
     border-radius: 7px 14px 14px 7px;
 
-    box-shadow:
-        inset 22px 0 28px rgba(100, 83, 62, 0.06),
-        inset 0 0 24px rgba(151, 123, 91, 0.04);
+    box-shadow: none;
 }
-
 
 /* ==========================
    About - Notebook Rings
@@ -1901,6 +1919,11 @@ body {
         0 8px 14px rgba(69, 50, 42, 0.18);
 
     transform: rotate(7deg);
+
+    /* 既存の記述に追加 */
+    border: 2px solid var(--color-outline);
+    /* 付箋の影もパキッとさせる */
+    box-shadow: 4px 4px 0px var(--color-outline);
 }
 
 .desk-sticky-note::after {
@@ -1946,117 +1969,224 @@ body {
    About - Pen
 ========================== */
 
-.desk-pen{
-
-    position:absolute;
-    z-index:3;
+.desk-pen {
+    position: absolute;
+    z-index: 3;
 
     left: 170px;
     bottom: 62px;
 
-    width:170px;
-    height:10px;
+    width: 170px;
+    height: 10px;
 
-    border-radius:999px;
+    border: 1px solid rgba(68, 47, 36, 0.34);
+    border-radius: 999px;
+
+    /* もし background でグラデーションを使っていたら */
+    background-color: #a64d50; /* ペンの色 */
+    border: 2px solid var(--color-outline);
+    /* これでペンの複雑な反射が消えて、ベタ塗りのアニメっぽさが出ます */
+
+    box-shadow:
+        0 6px 10px rgba(0, 0, 0, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -2px 2px rgba(54, 36, 27, 0.3);
+
+    transform: rotate(25deg);
+}
+
+/* 金属の円すい部分 */
+.desk-pen__tip {
+    position: absolute;
+
+    left: -13px;
+    top: 50%;
+
+    width: 13px;
+    height: 8px;
 
     background:
         linear-gradient(
-            90deg,
-            #6f5645 0%,
-            #8a6b57 40%,
-            #6b5140 100%
+            180deg,
+            #f1f0ec 0%,
+            #aaa8a2 48%,
+            #deddd8 72%,
+            #86847f 100%
         );
 
-    transform:rotate(25deg);
+    clip-path: polygon(
+        0 50%,
+        100% 0,
+        100% 100%
+    );
+
+    transform: translateY(-50%);
+
+    filter: drop-shadow(
+        0 1px 1px rgba(38, 34, 30, 0.22)
+    );
+}
+
+/* 書く部分の小さな芯 */
+.desk-pen__nib {
+    position: absolute;
+
+    left: -16px;
+    top: 50%;
+
+    width: 4px;
+    height: 2px;
+
+    border-radius: 2px 0 0 2px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #74736f 0%,
+            #2f2f2d 100%
+        );
+
+    transform: translateY(-50%);
+}
+
+/* シルバーのクリップ */
+.desk-pen__clip {
+    position: absolute;
+
+    right: 27px;
+    top: -6px;
+
+    width: 29px;
+    height: 3px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fafafa 0%,
+            #bababa 48%,
+            #777777 100%
+        );
 
     box-shadow:
-        0 5px 10px rgba(0,0,0,.16);
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    transform: rotate(14deg);
+    transform-origin: right center;
 }
 
-.desk-pen::before{
+.desk-pen__clip::after {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
+    right: -1px;
+    top: 1px;
 
-    left:-10px;
-    top:1px;
+    width: 6px;
+    height: 7px;
 
-    border-top:4px solid transparent;
-    border-bottom:4px solid transparent;
-    border-right:12px solid #d5c4b3;
+    border-right: 2px solid #8d8d8d;
+    border-bottom: 2px solid #8d8d8d;
+    border-radius: 0 0 4px 0;
+
+    transform: rotate(-8deg);
 }
 
-.desk-pen::after{
+/* 後ろのノック部分 */
+.desk-pen__knock {
+    position: absolute;
 
-    content:"";
+    right: -9px;
+    top: 50%;
 
-    position:absolute;
+    width: 10px;
+    height: 8px;
 
-    right:-8px;
-    top:0;
+    border-left: 1px solid rgba(96, 69, 29, 0.38);
+    border-radius: 0 4px 4px 0;
 
-    width:12px;
-    height:10px;
+    background:
+        linear-gradient(
+            180deg,
+            #f0d58e 0%,
+            #c39a4c 48%,
+            #8f682d 100%
+        );
 
-    border-radius:0 999px 999px 0;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        1px 1px 2px rgba(45, 32, 20, 0.18);
 
-    background:#d1b06a;
-}
-
-.desk-pen__clip{
-
-    position:absolute;
-
-    right:30px;
-    top:-4px;
-
-    width:24px;
-    height:2px;
-
-    background:#d7d7d7;
-
-    transform:rotate(20deg);
+    transform: translateY(-50%);
 }
 
 /* ==========================
    About - Paper Clip
 ========================== */
 
-.notebook-paperclip{
-
-    position:absolute;
+.notebook-paperclip {
+    position: absolute;
+    z-index: 8;
 
     top: -13px;
     right: 24px;
 
-    z-index: 7;
+    width: 22px;
+    height: 42px;
 
-    width:22px;
-    height:42px;
+    border: 3px solid #b78e43;
+    border-radius: 12px;
 
-    border:3px solid #c9a45d;
-    border-radius:12px;
+    background: transparent;
 
-    transform:rotate(18deg);
+    box-shadow:
+        inset 1px 0 0 rgba(255, 255, 255, 0.75),
+        inset -1px 0 0 rgba(99, 68, 24, 0.28),
+        1px 2px 2px rgba(69, 48, 23, 0.24);
 
-    opacity:.95;
+    transform: rotate(18deg);
 }
 
-.notebook-paperclip::before{
+.notebook-paperclip::before {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
+    top: 4px;
+    left: 4px;
 
-    top:4px;
-    left:4px;
+    width: 8px;
+    height: 24px;
 
-    width:8px;
-    height:24px;
+    border: 3px solid #bf964b;
+    border-radius: 10px;
 
-    border:3px solid #c9a45d;
-    border-radius:10px;
+    box-shadow:
+        inset 1px 0 0 rgba(255, 255, 255, 0.8),
+        inset -1px 0 0 rgba(91, 61, 22, 0.22);
+}
+
+.notebook-paperclip::after {
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 3px;
+    height: 28px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 248, 217, 0.45);
+
+    transform: rotate(-2deg);
+
+    pointer-events: none;
 }
 
 /* ==========================
@@ -2067,32 +2197,56 @@ body {
 
     position:absolute;
 
-    top: -10px;
-    right: 25px;
+    top: -12px;
+    right: 18px;
 
     z-index: 7;
 
-    width: 110px;
-    height: 52px;
-
-    background:#f8f2e8;
+    width: 126px;
+    height: 60px;
 
     border:1px solid #dccfbc;
     border-radius:8px;
 
     transform: rotate(5deg);
 
+    background:
+    linear-gradient(
+        180deg,
+        #fcf8f1 0%,
+        #f6eee2 100%
+    );
+
     box-shadow:
-        0 5px 10px rgba(0,0,0,.12);
+    0 5px 10px rgba(0,0,0,.12),
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -1px 0 rgba(199,182,154,.45);
 
     overflow:hidden;
+    
+}
+
+.notebook-ticket::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    box-shadow:
+        0 8px 14px rgba(0, 0, 0, 0.10),
+        0 2px 3px rgba(0, 0, 0, 0.05);
+
+    pointer-events: none;
 }
 
 .notebook-ticket__title{
 
     display:block;
 
-    margin-top:8px;
+    margin-top:11px;
 
     text-align:center;
 
@@ -2100,7 +2254,7 @@ body {
 
     letter-spacing:2px;
 
-    color:#6f5f4d;
+    color:#8a7a67;
 }
 
 .notebook-ticket__line{
@@ -2109,11 +2263,11 @@ body {
 
     left:0;
     right:0;
-    bottom:0;
+    bottom: 10px;
 
     height:8px;
 
-    border-top:1px dashed #ccbca8;
+    border-top: 1px dashed #d8cab7;
 }
 
 /* ==========================
@@ -2136,7 +2290,25 @@ body {
     border:6px solid #e5ddd1;
 
     box-shadow:
-        0 10px 18px rgba(0,0,0,.18);
+        0 12px 22px rgba(0,0,0,.18),
+        inset 0 3px 3px rgba(255,255,255,.75),
+        inset 0 -4px 6px rgba(180,160,135,.28);
+}
+
+.desk-coffee::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 6px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(255,255,255,.72);
+
+    opacity: .65;
+
+    pointer-events: none;
 }
 
 .desk-coaster {
@@ -2164,23 +2336,57 @@ body {
 }
 
 
-.desk-coffee__surface{
-
-    position:absolute;
+.desk-coffee__surface {
+    
+    position: absolute;
     z-index: 2;
-
     inset: 13px;
+    border-radius: 50%;
+    /* 複雑なグラデーションを消して、濃い茶色の単色にする */
+    background-color: #704b39; 
+    overflow: hidden;
+    /* (他の設定はそのまま) */
+    border: 2px solid var(--color-outline); /* さっき追加した色を使う */}
 
-    border-radius:50%;
+.desk-coffee__heart {
+    position: absolute;
 
-    background:
-        radial-gradient(
-            circle at 45% 40%,
-            #8c6148 0%,
-            #6b4836 70%
-        );
+    left: 50%;
+    top: 43%;
 
-    overflow:hidden;
+    width: 16px;
+    height: 14px;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-45deg);
+
+    opacity: .22;
+}
+
+.desk-coffee__heart::before,
+.desk-coffee__heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 16px;
+
+    border-radius: 999px 999px 0 0;
+
+    background: rgba(244, 233, 214, .95);
+}
+
+.desk-coffee__heart::before {
+    left: 5px;
+}
+
+.desk-coffee__heart::after {
+    top: -5px;
+    left: 0;
+
+    transform: rotate(90deg);
 }
 
 .desk-coffee__surface::before{
@@ -2189,11 +2395,11 @@ body {
 
     position:absolute;
 
-    inset:12px;
+    inset:14px;
 
     border-radius:50%;
 
-    border:2px solid rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.12);
 
     transform:scale(.82,.70);
 }
@@ -2208,7 +2414,7 @@ body {
 
     border-radius:50%;
 
-    border:2px solid rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.04);
 
     transform:scale(.95,.72);
 }
