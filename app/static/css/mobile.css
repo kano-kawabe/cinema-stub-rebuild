@@ -1,0 +1,25 @@
+.site-main {
+    min-height: 100svh;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.start-card {
+    width: 100%;
+    min-height: 100svh;
+    margin: 0;
+    border-radius: 0;
+}
+
+.page-nav {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.page-nav__link {
+    min-width: 0;
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+}
