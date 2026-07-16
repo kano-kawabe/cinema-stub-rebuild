@@ -92,10 +92,90 @@
     min-height: 48px;
 }
 
+/* 懲りずに日付の高さ */
+.movie-form,
+.movie-form__group {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.movie-form__group input[type="date"] {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
 /* ========================================
    Collection
 ======================================== */
+.start-card--collection .movie-card__header {
+    display: grid;
+    grid-template-columns: 140px 120px;
+    justify-content: center;
+    gap: 14px;
+}
 
+.start-card--collection .movie-card__header-text {
+    min-width: 0;
+}
+
+.start-card--collection .movie-card__title {
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.start-card--collection .movie-card__rating {
+    font-size: 20px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+/* 上部の空白 */
+.start-card--collection {
+    padding-top: 15px;
+}
+
+/* Collection Header */
+.start-card--collection .collection-header {
+    margin-bottom: 22px;
+}
+
+.start-card--collection .collection-header__eyebrow {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+}
+
+.start-card--collection .collection-header__title {
+    margin: 0;
+
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+.start-card--collection .collection-header__description {
+    margin-top: 8px;
+    margin-bottom: 0;
+
+    font-size: 13px;
+}
+/* 余白 */
+.start-card--collection .page-nav {
+    margin-bottom: 16px;
+}
+
+.start-card--collection .collection-search {
+    margin-top: 0;
+}
 
 /* ========================================
    Watch List
