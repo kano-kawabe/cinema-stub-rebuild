@@ -23,3 +23,66 @@
     padding: 0.65rem 1rem;
     white-space: nowrap;
 }
+
+/* ========================================
+   Issue Ticket
+======================================== */
+.movie-form__group input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.movie-form button[type="submit"] {
+    width: 82%;
+    max-width: none;
+}
+
+.start-card {
+    padding-top: 38px;
+    padding-bottom: 24px;
+}
+
+.page-nav {
+    margin-top: 2px;
+    margin-bottom: 16px;
+}
+
+.movie-form__group {
+    margin-bottom: 14px;
+}
+
+.movie-form__group textarea {
+    min-height: 92px;
+}
+
+.movie-form button[type="submit"] {
+    margin-top: 12px;
+}
+
+.movie-form button[type="submit"] {
+    font-size: 1rem;
+}
+
+/* お星さまの配置 */
+.movie-form__rating-preview {
+    justify-content: center;
+}
+/* タイトルの下 */
+.start-card__description {
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   Collection
+======================================== */
+
+
+/* ========================================
+   Watch List
+======================================== */
+
+
+/* ========================================
+   About
+======================================== */
