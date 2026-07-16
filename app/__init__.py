@@ -1,13 +1,12 @@
 import os
 
 from dotenv import load_dotenv
-
 from flask import Flask
 
 
 def create_app():
     load_dotenv()
-    
+
     app = Flask(
         __name__,
         instance_relative_config=True,
@@ -27,7 +26,7 @@ def create_app():
         exist_ok=True,
     )
 
-        from app import db
+    from app import db
 
     db.init_app(app)
 
