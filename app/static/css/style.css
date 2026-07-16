@@ -94,7 +94,7 @@ body {
 .start-card article {
     padding: 28px 24px;
     background: #fffdf8;
-    border: 1px solid rgba(37, 37, 37, 0.18);
+    border: 2px solid rgba(37, 37, 37, 0.18);
     border-radius: 10px;
     transform: rotate(-0.5deg);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
@@ -1582,9 +1582,9 @@ body {
     min-height: 430px;
 
     transform: rotate(-2deg);
-
+    
     filter: drop-shadow(
-        0 16px 18px rgba(55, 43, 30, 0.2)
+        6px 6px 0 rgba(101, 82, 79, 0.12)
     );
 }
 
@@ -1638,14 +1638,14 @@ body {
     width: 28px;
     height: 9px;
 
-    border: 3px solid #77736d;
+    border: 3px solid #6f6256;
     border-right: none;
     border-radius: 8px 0 0 8px;
 
     background: transparent;
 
     box-shadow:
-        0 2px 2px rgba(0, 0, 0, 0.12);
+        2px 2px 0 rgba(101, 82, 79, 0.10);
 }
 /* ==========================
    About - Closed Laptop
@@ -1669,12 +1669,11 @@ body {
             #3d3e44 100%
         );
 
-    border: 1px solid #3a3b40;
+    border: 2px solid #5F4E3C;
     border-radius: 22px 22px 16px 16px;
 
     box-shadow:
-        0 22px 30px rgba(45, 35, 28, 0.25),
-        inset 0 2px 2px rgba(255, 255, 255, 0.16);
+    6px 6px 0 rgba(101, 82, 79, 0.12);
 
     transform:
         translateX(-50%)
@@ -1685,7 +1684,7 @@ body {
     overflow: hidden;
 }
 
-.desk-laptop::after {
+/* .desk-laptop::after { 
     content: "";
 
     position: absolute;
@@ -1699,7 +1698,7 @@ body {
     background: rgba(35, 36, 40, 0.34);
 
     border-radius: 50% 50% 12px 12px;
-}
+}*/
 
 .desk-laptop__logo {
     display: none;
@@ -1710,7 +1709,7 @@ body {
 ========================== */
 
 .notebook-content {
-    padding: 44px 38px 36px 48px;
+    padding: 24px 38px 40px 48px;
 
     color: #29241f;
 }
@@ -1735,7 +1734,7 @@ body {
 }
 
 .notebook-content__lead {
-    margin: 10px 0 24px;
+    margin: 8px 0 18px;
 
     color: #9a8069;
 
@@ -1769,8 +1768,8 @@ body {
     grid-template-columns: 90px 1fr;
     gap: 22px;
 
-    margin-top: 30px;
-    padding-top: 24px;
+    margin-top: 20px;
+    padding-top: 18px;
 
     border-top: 1px dashed #cfc2b0;
 
@@ -1785,7 +1784,7 @@ body {
 .notebook-content__label {
     display: block;
 
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 
     color: #a26c42;
 
@@ -1916,14 +1915,15 @@ body {
     border-radius: 2px;
 
     box-shadow:
-        0 8px 14px rgba(69, 50, 42, 0.18);
+        6px 6px 0 rgba(101, 82, 79, 0.12);
 
     transform: rotate(7deg);
 
     /* 既存の記述に追加 */
     border: 2px solid var(--color-outline);
     /* 付箋の影もパキッとさせる */
-    box-shadow: 4px 4px 0px var(--color-outline);
+    box-shadow:
+    6px 6px 0 rgba(101, 82, 79, 0.12);
 }
 
 .desk-sticky-note::after {
@@ -2022,9 +2022,6 @@ body {
 
     transform: translateY(-50%);
 
-    filter: drop-shadow(
-        0 1px 1px rgba(38, 34, 30, 0.22)
-    );
 }
 
 /* 書く部分の小さな芯 */
@@ -2069,9 +2066,7 @@ body {
             #777777 100%
         );
 
-    box-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    border: 2px solid var(--color-outline);
 
     transform: rotate(14deg);
     transform-origin: right center;
@@ -2205,7 +2200,7 @@ body {
     width: 126px;
     height: 60px;
 
-    border:1px solid #dccfbc;
+    border: 2px solid #5F4E3C;
     border-radius:8px;
 
     transform: rotate(5deg);
@@ -2287,7 +2282,7 @@ body {
     border-radius:50%;
 
     background:#f7f3ec;
-    border:6px solid #e5ddd1;
+    border:2px solid #5F4E3C;
 
     box-shadow:
         0 12px 22px rgba(0,0,0,.18),
@@ -2330,6 +2325,8 @@ body {
             #cdb493 75%,
             #b89b74 100%
         );
+    
+    border: 2px solid #9b8a78;
 
     box-shadow:
         0 8px 16px rgba(0,0,0,.12);
@@ -2418,3 +2415,86 @@ body {
 
     transform:scale(.95,.72);
 }
+
+.tmdb-logo {
+    position: absolute;
+
+    left: 18px;
+    bottom: 38px;
+    right: auto;
+
+    width: 72px;
+    height: auto;
+
+    display: block;
+
+    transform: rotate(-10deg);
+}
+
+/* ==========================
+   About Header
+========================== */
+
+.about-header {
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+
+.about-header__eyebrow {
+    margin-bottom: .4rem;
+
+    color: #9d8d72;
+
+    font-size: .8rem;
+    letter-spacing: .25rem;
+
+    text-transform: uppercase;
+}
+
+.about-header__title {
+    margin: 0;
+
+    color: #1f1f1f;
+
+    font-size: 2.2rem;
+
+    letter-spacing: .08rem;
+}
+
+.about-header__description {
+    margin-top: .6rem;
+    margin-bottom: 0;
+
+    color: #c8bca9;
+
+    font-size: .95rem;
+
+    font-style: italic;
+}
+
+.about-header + .page-nav {
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+}
+
+.notebook-content__tmdb {
+    margin: 4px 0 0;
+
+    color: #29241f;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.tmdb-link {
+    color: inherit;
+    text-decoration: none;
+
+    transition: opacity 0.2s ease;
+}
+
+.tmdb-link:hover {
+    opacity: 0.7;
+}
+
+

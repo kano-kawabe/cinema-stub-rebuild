@@ -1,41 +1,19 @@
-# Cinema Stub
+# 🎬 Cinema Stub
 
-映画館の半券をコレクションするように、
-鑑賞した映画と思い出を記録するWebアプリです。
+A movie collection app inspired by cinema ticket stubs.
 
-## Concept
+Instead of writing long reviews, Cinema Stub lets you collect movie memories one ticket at a time.
 
-映画の情報を集めるアプリではなく、
-映画館で過ごした思い出を半券としてコレクションするアプリです。
+---
 
-## Tech Stack
+## ✨ Features
 
-- Python
-- Flask
-- SQLite
-- HTML
-- CSS
-- JavaScript
-
-## Status
-
-Currently under development.
-
-## Database Design
-
-### movies
-
-- id
-- title
-- watch_date
-- rating
-- memory
-- poster_path
-- ticket_number
-- seat
-- created_at
-
-### watch_list
+- 🎟 Issue your own movie ticket
+- 🎬 Build your personal collection
+- 🍿 Keep a Watch List
+- ⭐ Mark favorites
+- 📝 Save a short memory for each movie
+- 🎞 Movie posters powered by TMDB
 
 - id
 - title

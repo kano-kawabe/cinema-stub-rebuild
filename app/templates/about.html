@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-<style>
+<!-- <style> -->
     .start-card--about {
         border: 3px solid #5c4a3d !important;
         box-shadow: 10px 10px 0px #5c4a3d !important;
@@ -12,7 +12,7 @@
         height: auto !important;
         min-height: auto !important;
     }
-</style>
+<!-- </style> -->
 {% block title %}
 About
 {% endblock %}
@@ -73,9 +73,10 @@ About
         🐙 GitHub
     </div>
 
-    <div class="laptop-sticker laptop-sticker--tmdb">
-        TMDB
-    </div>
+    <img
+    src="{{ url_for('static', filename='images/tmdb-logo.svg') }}"
+    alt="TMDB"
+    class="tmdb-logo">
 
 </div>
     <article class="ring-notebook">
@@ -129,24 +130,46 @@ About
         <div class="notebook-content__footer">
 
             <div>
-                <span class="notebook-content__label">
-                    VERSION
-                </span>
+    <span class="notebook-content__label">
+        VERSION
+    </span>
 
-                <strong>1.0</strong>
-            </div>
+    <p>
+        1.0<br>
+        <span class="notebook-content__label">
+    MOVIE DATA
+</span>
+
+<p class="notebook-content__tmdb">
+    <a
+        href="https://www.themoviedb.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tmdb-link">
+        TMDB
+    </a>
+</p>
+    </p>
+</div>
 
             <div>
-                <span class="notebook-content__label">
-                    BUILT WITH
-                </span>
+    <span class="notebook-content__label">
+        BUILT WITH
+    </span>
 
-                <p>
-                    Python / Flask / SQLite<br>
-                    HTML / CSS / JavaScript
-                </p>
+    <p>
+        Python / Flask / SQLite<br>
+        HTML / CSS / JavaScript
+    </p>
+<!--  
+    <span class="notebook-content__label" style="margin-top:12px;">
+        MOVIE DATA
+    </span>
 
-            </div>
+    <p>
+        TMDB
+    </p>-->
+</div>
 
         </div>
 
@@ -184,6 +207,8 @@ About
     <span class="desk-coffee__heart" aria-hidden="true"></span>
 </div>
 </div>
+
+
 
 </section>
 
