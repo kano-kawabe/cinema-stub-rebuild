@@ -22,18 +22,16 @@ Choose a Movie
         </p>
     </header>
 
-    <div class="page-nav">
-        <a
-            class="page-nav__link"
-            href="{{ url_for('main.index') }}"
-        >
-            Back
-        </a>
-    </div>
+    <a
+    class="movie-candidates__back"
+    href="{{ url_for('main.index') }}"
+>
+    ← Back
+</a>
 
     {% if movies %}
 
-        <ul class="movie-candidate-list">
+        <ul class="movie-candidate-list{% if movies|length == 1 %} movie-candidate-list--single{% endif %}">
 
             {% for movie in movies %}
 
@@ -106,11 +104,11 @@ Choose a Movie
                             >
 
                             <button
-                                class="movie-candidate__select"
-                                type="submit"
-                            >
-                                Issue This Ticket
-                            </button>
+    class="movie-candidate__select"
+    type="submit"
+>
+    Pick This One
+</button>
                         </form>
 
                     </div>
@@ -120,6 +118,18 @@ Choose a Movie
             {% endfor %}
 
         </ul>
+
+        <div class="movie-candidate-indicator">
+
+    {% for movie in movies %}
+
+        <span
+            class="movie-candidate-indicator__dot{% if loop.first %} is-active{% endif %}"
+        ></span>
+
+    {% endfor %}
+
+</div>
 
     {% else %}
 

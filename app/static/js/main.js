@@ -152,3 +152,87 @@ document.querySelectorAll(".toast-message").forEach((toast) => {
         }, 300);
     }, 2200);
 });
+
+// =========================
+// Movie Candidate Indicator
+// =========================
+
+const candidateList = document.querySelector(".movie-candidate-list");
+
+if (candidateList) {
+
+    const cards = candidateList.querySelectorAll(".movie-candidate");
+    const dots = document.querySelectorAll(".movie-candidate-indicator__dot");
+
+    const updateIndicator = () => {
+
+        const listCenter =
+            candidateList.scrollLeft + candidateList.clientWidth / 2;
+
+        let activeIndex = 0;
+        let shortestDistance = Infinity;
+
+        cards.forEach((card, index) => {
+
+            const cardCenter =
+                card.offsetLeft + card.offsetWidth / 2;
+
+            const distance = Math.abs(cardCenter - listCenter);
+
+            if (distance < shortestDistance) {
+                shortestDistance = distance;
+                activeIndex = index;
+            }
+
+        });
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle("is-active", index === activeIndex);
+        });
+
+    };
+
+    candidateList.addEventListener("scroll", updateIndicator);
+
+    updateIndicator();
+
+}
+
+// =========================
+// Movie Candidate Selection
+// =========================
+
+const candidateForms = document.querySelectorAll(
+    ".movie-candidate__select"
+);
+
+candidateForms.forEach((button) => {
+    const form = button.closest("form");
+
+    if (!form) {
+        return;
+    }
+
+    form.addEventListener("submit", (event) => {
+        if (form.dataset.submitting === "true") {
+            event.preventDefault();
+            return;
+        }
+
+        event.preventDefault();
+
+        const card = button.closest(".movie-candidate");
+
+        form.dataset.submitting = "true";
+        button.textContent = "SELECTED";
+        button.disabled = true;
+
+        if (card) {
+            card.classList.add("is-selected");
+        }
+
+        window.setTimeout(() => {
+            form.submit();
+        }, 650);
+    });
+});
