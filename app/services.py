@@ -45,6 +45,47 @@ def search_tmdb_movie(title, token):
     "release_date": movie.get("release_date"),
 }
 
+def search_tmdb_movies(title, token):
+    """TMDBから映画候補を最大5件取得する。"""
+
+    if not title or not token:
+        return []
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+
+    params = {
+        "query": title,
+        "language": "ja-JP",
+    }
+
+    response = requests.get(
+        TMDB_SEARCH_URL,
+        headers=headers,
+        params=params,
+        timeout=10,
+    )
+
+    response.raise_for_status()
+
+    results = response.json().get("results", [])
+
+    movies = []
+
+    for movie in results[:5]:
+        movies.append(
+            {
+                "title": movie.get("title"),
+                "poster_path": movie.get("poster_path"),
+                "release_date": movie.get("release_date"),
+                "tmdb_id": movie.get("id"),
+            }
+        )
+
+    return movies
+
 
 def create_seat():
     """映画館の座席番号をランダムに作る。"""

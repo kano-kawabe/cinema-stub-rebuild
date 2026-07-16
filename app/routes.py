@@ -25,6 +25,7 @@ from app.services import (
     toggle_favorite,
     search_movies, 
     search_tmdb_movie,
+    search_tmdb_movies,
 )
 
 def create_barcode(ticket_number):
@@ -46,7 +47,6 @@ def create_barcode(ticket_number):
 
 main = Blueprint("main", __name__)
 
-
 @main.route("/", methods=("GET", "POST"))
 def index():
     if request.method == "POST":
@@ -61,34 +61,23 @@ def index():
             rating=rating,
         )
 
-        movie = search_tmdb_movie(
-            title=title,
-            token=current_app.config["TMDB_TOKEN"],
-        )
-
-        poster_path = None
-        release_date = None
-
-
-        if movie is not None:
-            poster_path = movie["poster_path"]
-            release_date = movie["release_date"]
-
         if error is not None:
             flash(error, "error")
         else:
-            save_movie(
+            movies = search_tmdb_movies(
                 title=title,
-                watch_date=watch_date,
-                rating=int(rating),
-                memory=memory,
-                poster_path=poster_path,
-                release_date=release_date,
+                token=current_app.config["TMDB_TOKEN"],
             )
 
-            flash("映画を保存しました。", "success")
-
-            return redirect(url_for("main.collection"))
+            return render_template(
+                "movie_candidates.html",
+                movies=movies,
+                form_data={
+                    "watch_date": watch_date,
+                    "rating": rating,
+                    "memory": memory,
+                },
+            )
 
     movies = get_movies()
     today = datetime.now()
@@ -98,6 +87,38 @@ def index():
         movies=movies,
         today=today,
     )
+
+@main.route("/movies/from-candidate", methods=("POST",))
+def create_movie_from_candidate():
+    title = request.form["title"].strip()
+    poster_path = request.form.get("poster_path", "").strip() or None
+    release_date = request.form.get("release_date", "").strip() or None
+    watch_date = request.form["watch_date"]
+    rating = request.form["rating"]
+    memory = request.form["memory"].strip()
+
+    error = validate_movie_form(
+        title=title,
+        watch_date=watch_date,
+        rating=rating,
+    )
+
+    if error is not None:
+        flash(error, "error")
+        return redirect(url_for("main.index"))
+
+    save_movie(
+        title=title,
+        watch_date=watch_date,
+        rating=int(rating),
+        memory=memory,
+        poster_path=poster_path,
+        release_date=release_date,
+    )
+
+    flash("映画を保存しました。", "success")
+
+    return redirect(url_for("main.collection"))
 
 def validate_movie_form(title, watch_date, rating):
     """映画登録フォームの入力内容を確認する。"""
