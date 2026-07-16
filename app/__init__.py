@@ -27,9 +27,24 @@ def create_app():
         exist_ok=True,
     )
 
-    from app import db
+        from app import db
 
     db.init_app(app)
+
+    with app.app_context():
+        database = db.get_db()
+
+        movies_table = database.execute(
+            """
+            SELECT name
+            FROM sqlite_master
+            WHERE type = 'table'
+              AND name = 'movies'
+            """
+        ).fetchone()
+
+        if movies_table is None:
+            db.init_db()
 
     from app.routes import main
 
