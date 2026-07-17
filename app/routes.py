@@ -8,6 +8,7 @@ from flask import (
     request,
     url_for,
     current_app,
+    jsonify,
 )
 
 from datetime import datetime
@@ -46,6 +47,20 @@ def create_barcode(ticket_number):
     return barcode
 
 main = Blueprint("main", __name__)
+
+@main.route("/movies/autocomplete")
+def autocomplete_movies():
+    keyword = request.args.get("q", "").strip()
+
+    if len(keyword) < 2:
+        return jsonify([])
+
+    movies = search_tmdb_movies(
+        title=keyword,
+        token=current_app.config["TMDB_TOKEN"],
+    )
+
+    return jsonify(movies[:8])
 
 @main.route("/", methods=("GET", "POST"))
 def index():

@@ -236,3 +236,24 @@ candidateForms.forEach((button) => {
         }, 650);
     });
 });
+
+const titleInput = document.getElementById("title");
+const autocompleteResults = document.getElementById("autocomplete-results");
+
+if (titleInput && autocompleteResults) {
+
+    titleInput.addEventListener("input", async () => {
+
+        const keyword = titleInput.value.trim();
+
+        if (keyword.length < 2) {
+            autocompleteResults.style.display = "none";
+            autocompleteResults.innerHTML = "";
+            return;
+        }
+
+        console.log("検索:", keyword);
+
+    });
+
+}

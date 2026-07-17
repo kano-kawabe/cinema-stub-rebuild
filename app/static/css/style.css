@@ -343,6 +343,31 @@ body {
     gap: 8px;
     margin-bottom: 20px;
 }
+/* ７・１７追加 */
+.autocomplete-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #f8f2e8;
+    border: 2px solid #222;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.autocomplete-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.autocomplete-item:hover {
+    background: #efe6d5;
+}
 
 .movie-form__group label {
     font-size: 12px;
