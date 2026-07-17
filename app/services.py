@@ -1,6 +1,10 @@
 import random
 
+from concurrent.futures import ThreadPoolExecutor
+
 import requests
+
+import re
 
 from app.db import get_db
 
@@ -101,6 +105,19 @@ def get_tmdb_runtime(movie_id, token):
 
     return movie.get("runtime")
 
+def normalize_movie_title(title):
+    """検索用に映画タイトルを正規化する。"""
+
+    if not title:
+        return ""
+
+    title = title.lower()
+
+    # 記号・空白を削除
+    title = re.sub(r"[・･\-\‐\-\–\—:：\s]", "", title)
+
+    return title
+
 def search_tmdb_movies(title, token):
     """TMDBから映画候補を最大5件取得する。"""
 
@@ -128,23 +145,30 @@ def search_tmdb_movies(title, token):
 
     results = response.json().get("results", [])
 
+    normalized_query = normalize_movie_title(title)
+
     genre_map = get_tmdb_genres(token)
+
+    selected_movies = results[:5]
+
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        runtimes = list(
+            executor.map(
+                lambda movie: get_tmdb_runtime(movie.get("id"), token),
+                selected_movies,
+            )
+        )
 
     movies = []
 
-    for movie in results[:5]:
-        runtime = get_tmdb_runtime(
-            movie.get("id"),
-            token,
-        )
-
+    for movie, runtime in zip(selected_movies, runtimes):
         movies.append(
             {
                 "title": movie.get("title"),
                 "poster_path": movie.get("poster_path"),
                 "release_date": movie.get("release_date"),
                 "tmdb_id": movie.get("id"),
-                "genre": genre_map.get(movie.get("genre_ids", [None])[0]),
+                "genre": genre_map.get(movie["genre_ids"][0]) if movie.get("genre_ids") else None,
                 "runtime": runtime,
             }
         )
