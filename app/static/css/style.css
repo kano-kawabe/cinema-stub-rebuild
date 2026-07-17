@@ -2890,13 +2890,31 @@ body {
 /* TMDB表記 */
 
 .notebook-content__tmdb-notice {
-    margin-top: 18px;
+    margin: 10px auto 16px;
+
+    max-width: 240px;
 
     color: #7b7368;
 
-    text-align: center;
+    text-align: left;
+
     font-size: 11px;
-    line-height: 1.4;
+    line-height: 1.45;
+
+    letter-spacing: 0.01em;
+}
+
+.notebook-content__tmdb-notice strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #5a544c;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
 }
 
 .notebook-content__tmdb-notice strong {
@@ -2904,4 +2922,17 @@ body {
     margin-bottom: 2px;
 
     font-weight: 700;
+}
+
+/* 微調整 */
+
+.notebook-content__footer {
+    margin-top: 10px;
+}
+
+.notebook-content__footer p {
+    margin-top: 4px;
+    margin-bottom: 0;
+
+    line-height: 1.35;
 }
