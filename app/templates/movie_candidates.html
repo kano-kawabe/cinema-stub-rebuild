@@ -56,12 +56,12 @@ Choose a Movie
                         </h2>
 
                         <p class="movie-candidate__year">
-                            {% if movie["release_date"] %}
-                                {{ movie["release_date"][:4] }}
-                            {% else %}
-                                Release year unknown
-                            {% endif %}
-                        </p>
+    {% if movie["release_date"] %}
+        {{ (movie["release_date"][:7]) | replace("-", ".") }}
+    {% else %}
+        Release date unknown
+    {% endif %}
+</p>
 
                         <form
                             method="post"

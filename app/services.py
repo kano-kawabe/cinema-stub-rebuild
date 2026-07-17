@@ -75,6 +75,7 @@ def search_tmdb_movies(title, token):
     movies = []
 
     for movie in results[:5]:
+        print("TMDB release_date:", repr(movie.get("release_date")))
         movies.append(
             {
                 "title": movie.get("title"),
