@@ -254,6 +254,35 @@ if (titleInput && autocompleteResults) {
 
         console.log("検索:", keyword);
 
+        const response = await fetch(
+        `/movies/autocomplete?q=${encodeURIComponent(keyword)}`
+        );
+
+        const movies = await response.json();
+
+        autocompleteResults.innerHTML = "";
+
+        movies.forEach((movie) => {
+            const item = document.createElement("div");
+
+            item.className = "autocomplete-item";
+            item.textContent = movie.title;
+
+            item.addEventListener("click", () => {
+            titleInput.value = movie.title;
+            autocompleteResults.innerHTML = "";
+            autocompleteResults.style.display = "none";
+            });
+
+            autocompleteResults.appendChild(item);
+        });
+
+        if (movies.length > 0) {
+            autocompleteResults.style.display = "block";
+        } else {
+            autocompleteResults.style.display = "none";
+        }
+
     });
 
 }

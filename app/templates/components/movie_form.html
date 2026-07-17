@@ -13,9 +13,10 @@
             value="{{ request.form.get('title', movie.title if movie else '') }}"
             required
         >
+            <div id="autocomplete-results" class="autocomplete-results"></div>
+
     </div>
 
-    <div id="autocomplete-results" class="autocomplete-results"></div>
 
     <div class="movie-form__group">
         <label for="watch_date">
