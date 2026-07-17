@@ -2533,7 +2533,7 @@ body {
     display: flex;
     gap: 16px;
 
-    margin: 24px 0 0;
+    margin: 0px 0 0;
     padding: 0 0 16px;
 
     overflow-x: auto;
@@ -2543,14 +2543,20 @@ body {
 
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
+
+    padding-inline: 0;
 }
 
 .start-card .movie-candidate {
     flex: 0 0 min(68vw, 220px);
+    width: min(68vw, 220px);
+    min-width: min(68vw, 220px);
+    max-width: min(68vw, 220px);
 
     margin: 0;
-    padding: 16px;
+    padding: 0 16px 16px;
 
+    box-sizing: border-box;
     scroll-snap-align: center;
 }
 
@@ -2578,6 +2584,13 @@ body {
 .movie-candidate-list--single {
     justify-content: center;
 }
+
+.movie-candidate-list::before,
+.movie-candidate-list::after {
+    content: "";
+    flex: 0 0 calc((100% - min(68vw, 220px)) / 2);
+}
+
 /* シンプルなボタン */
 .movie-candidates__back {
     display: block;

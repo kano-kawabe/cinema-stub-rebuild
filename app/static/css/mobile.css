@@ -185,3 +185,41 @@
 /* ========================================
    About
 ======================================== */
+
+/* ========================================
+   Choose a Movie
+======================================== */
+
+.start-card--candidates {
+    padding-top: 15px;
+}
+
+.start-card--candidates .collection-header {
+    margin-bottom: 18px;
+}
+
+.start-card--candidates .collection-header__eyebrow {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+}
+
+.start-card--candidates .collection-header__title {
+    margin: 0;
+
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+.start-card--candidates .collection-header__description {
+    margin-top: 8px;
+    margin-bottom: 0;
+
+    font-size: 13px;
+}
+
+.start-card--candidates .movie-candidates__back {
+    margin-bottom: 0px;
+}
