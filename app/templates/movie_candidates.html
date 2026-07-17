@@ -61,6 +61,14 @@ Choose a Movie
     {% else %}
         Release date unknown
     {% endif %}
+
+    {% if movie["genre"] %}
+        ・ {{ movie["genre"] }}
+    {% endif %}
+
+    {% if movie["runtime"] %}
+        ・ {{ movie["runtime"] }}m
+    {% endif %}
 </p>
 
                         <form

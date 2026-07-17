@@ -7,6 +7,9 @@ from app.db import get_db
 
 SEAT_ROWS = "ABCDEFGHIJK"
 TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
+TMDB_GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
+TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie"
+
 def search_tmdb_movie(title, token):
     """TMDBから映画を検索し、最初の1件を返す。"""
 
@@ -45,6 +48,59 @@ def search_tmdb_movie(title, token):
     "release_date": movie.get("release_date"),
 }
 
+def get_tmdb_genres(token):
+    """TMDBのジャンル一覧を取得する。"""
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+
+    params = {
+        "language": "ja-JP",
+    }
+
+    response = requests.get(
+        TMDB_GENRE_URL,
+        headers=headers,
+        params=params,
+        timeout=10,
+    )
+
+    response.raise_for_status()
+
+    genres = response.json().get("genres", [])
+
+    return {
+        genre["id"]: genre["name"]
+        for genre in genres
+    }
+
+def get_tmdb_runtime(movie_id, token):
+    """TMDBから上映時間を取得する。"""
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+
+    params = {
+        "language": "ja-JP",
+    }
+
+    response = requests.get(
+        f"{TMDB_MOVIE_URL}/{movie_id}",
+        headers=headers,
+        params=params,
+        timeout=10,
+    )
+
+    response.raise_for_status()
+
+    movie = response.json()
+
+    return movie.get("runtime")
+
 def search_tmdb_movies(title, token):
     """TMDBから映画候補を最大5件取得する。"""
 
@@ -72,16 +128,24 @@ def search_tmdb_movies(title, token):
 
     results = response.json().get("results", [])
 
+    genre_map = get_tmdb_genres(token)
+
     movies = []
 
     for movie in results[:5]:
-        print("TMDB release_date:", repr(movie.get("release_date")))
+        runtime = get_tmdb_runtime(
+            movie.get("id"),
+            token,
+        )
+
         movies.append(
             {
                 "title": movie.get("title"),
                 "poster_path": movie.get("poster_path"),
                 "release_date": movie.get("release_date"),
                 "tmdb_id": movie.get("id"),
+                "genre": genre_map.get(movie.get("genre_ids", [None])[0]),
+                "runtime": runtime,
             }
         )
 
