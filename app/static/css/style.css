@@ -2887,3 +2887,21 @@ body {
     border-bottom: 0;
 }
 
+/* TMDB表記 */
+
+.notebook-content__tmdb-notice {
+    margin-top: 18px;
+
+    color: #7b7368;
+
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.notebook-content__tmdb-notice strong {
+    display: block;
+    margin-bottom: 2px;
+
+    font-weight: 700;
+}
