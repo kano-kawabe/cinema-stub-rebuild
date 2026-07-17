@@ -238,7 +238,10 @@ candidateForms.forEach((button) => {
 });
 
 const titleInput = document.getElementById("title");
-const autocompleteResults = document.getElementById("autocomplete-results");
+
+const autocompleteResults =
+    document.getElementById("autocomplete-results") ||
+    document.getElementById("watch-autocomplete-results");
 
 if (titleInput && autocompleteResults) {
 
@@ -252,10 +255,8 @@ if (titleInput && autocompleteResults) {
             return;
         }
 
-        console.log("検索:", keyword);
-
         const response = await fetch(
-        `/movies/autocomplete?q=${encodeURIComponent(keyword)}`
+            `/movies/autocomplete?q=${encodeURIComponent(keyword)}`
         );
 
         const movies = await response.json();
@@ -263,25 +264,24 @@ if (titleInput && autocompleteResults) {
         autocompleteResults.innerHTML = "";
 
         movies.forEach((movie) => {
+
             const item = document.createElement("div");
 
             item.className = "autocomplete-item";
             item.textContent = movie.title;
 
             item.addEventListener("click", () => {
-            titleInput.value = movie.title;
-            autocompleteResults.innerHTML = "";
-            autocompleteResults.style.display = "none";
+                titleInput.value = movie.title;
+                autocompleteResults.innerHTML = "";
+                autocompleteResults.style.display = "none";
             });
 
             autocompleteResults.appendChild(item);
+
         });
 
-        if (movies.length > 0) {
-            autocompleteResults.style.display = "block";
-        } else {
-            autocompleteResults.style.display = "none";
-        }
+        autocompleteResults.style.display =
+            movies.length > 0 ? "block" : "none";
 
     });
 
