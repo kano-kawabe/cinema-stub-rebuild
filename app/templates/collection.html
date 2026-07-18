@@ -49,6 +49,12 @@ My Collection
             {% endfor %}
         </ul>
 
+        <div class="collection-indicator" aria-label="半券の位置">
+    {% for movie in movies %}
+        <span class="collection-indicator__dot"></span>
+    {% endfor %}
+</div>
+
     {% else %}
 
         <p>

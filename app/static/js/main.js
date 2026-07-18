@@ -341,3 +341,59 @@ if (titleInput && autocompleteResults) {
     });
 
 }
+
+// =========================
+// Collection Indicator
+// =========================
+
+const collectionList = document.querySelector(
+    ".start-card--collection ul"
+);
+
+if (collectionList) {
+
+    const cards = collectionList.querySelectorAll("li");
+    const dots = document.querySelectorAll(
+        ".collection-indicator__dot"
+    );
+
+    const updateCollectionIndicator = () => {
+
+        const listCenter =
+            collectionList.scrollLeft + collectionList.clientWidth / 2;
+
+        let activeIndex = 0;
+        let shortestDistance = Infinity;
+
+        cards.forEach((card, index) => {
+
+            const cardCenter =
+                card.offsetLeft + card.offsetWidth / 2;
+
+            const distance =
+                Math.abs(cardCenter - listCenter);
+
+            if (distance < shortestDistance) {
+                shortestDistance = distance;
+                activeIndex = index;
+            }
+
+        });
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "is-active",
+                index === activeIndex
+            );
+        });
+
+    };
+
+    collectionList.addEventListener(
+        "scroll",
+        updateCollectionIndicator
+    );
+
+    updateCollectionIndicator();
+
+}
