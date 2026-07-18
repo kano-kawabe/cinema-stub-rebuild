@@ -1006,7 +1006,7 @@ body {
 ========================= */
 
 .collection-header {
-    margin-bottom: 2rem;
+    margin-bottom: 1.2rem;
 
     text-align: center;
 }
@@ -1033,7 +1033,7 @@ body {
 }
 
 .collection-header__description {
-    margin-top: .6rem;
+    margin-top: .25rem;
 
     color: #c8bca9;
 

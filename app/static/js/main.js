@@ -243,11 +243,23 @@ const autocompleteResults =
     document.getElementById("autocomplete-results") ||
     document.getElementById("watch-autocomplete-results");
 
+let autocompleteController = null;
+
+const normalizeMovieTitle = (text) => {
+    return String(text || "")
+        .replace(/[・\s]/g, "")
+        .toLowerCase();
+};
+
 if (titleInput && autocompleteResults) {
 
     titleInput.addEventListener("input", async () => {
 
         const keyword = titleInput.value.trim();
+
+        if (autocompleteController) {
+            autocompleteController.abort();
+        }
 
         if (keyword.length < 2) {
             autocompleteResults.style.display = "none";
@@ -255,33 +267,76 @@ if (titleInput && autocompleteResults) {
             return;
         }
 
-        const response = await fetch(
-            `/movies/autocomplete?q=${encodeURIComponent(keyword)}`
-        );
+        autocompleteController = new AbortController();
 
-        const movies = await response.json();
+        try {
+            const response = await fetch(
+                `/movies/autocomplete?q=${encodeURIComponent(keyword)}`,
+                {
+                    signal: autocompleteController.signal
+                }
+            );
 
-        autocompleteResults.innerHTML = "";
+            if (!response.ok) {
+                throw new Error("映画候補を取得できませんでした。");
+            }
 
-        movies.forEach((movie) => {
+            const movies = await response.json();
 
-            const item = document.createElement("div");
+            const currentKeyword = titleInput.value.trim();
 
-            item.className = "autocomplete-item";
-            item.textContent = movie.title;
+            if (currentKeyword !== keyword) {
+                return;
+            }
 
-            item.addEventListener("click", () => {
-                titleInput.value = movie.title;
-                autocompleteResults.innerHTML = "";
-                autocompleteResults.style.display = "none";
+            const normalizedKeyword =
+                normalizeMovieTitle(currentKeyword);
+
+            const filteredMovies = movies.filter((movie) => {
+                const title =
+                    normalizeMovieTitle(movie.title);
+
+                const originalTitle =
+                    normalizeMovieTitle(movie.original_title);
+
+                return (
+                    title.includes(normalizedKeyword) ||
+                    originalTitle.includes(normalizedKeyword)
+                );
             });
 
-            autocompleteResults.appendChild(item);
+            autocompleteResults.innerHTML = "";
 
-        });
+            filteredMovies.forEach((movie) => {
 
-        autocompleteResults.style.display =
-            movies.length > 0 ? "block" : "none";
+                const item = document.createElement("div");
+
+                item.className = "autocomplete-item";
+                item.textContent = movie.title;
+
+                item.addEventListener("click", () => {
+                    titleInput.value = movie.title;
+                    autocompleteResults.innerHTML = "";
+                    autocompleteResults.style.display = "none";
+                });
+
+                autocompleteResults.appendChild(item);
+
+            });
+
+            autocompleteResults.style.display =
+                filteredMovies.length > 0 ? "block" : "none";
+
+        } catch (error) {
+            if (error.name === "AbortError") {
+                return;
+            }
+
+            console.error(error);
+
+            autocompleteResults.innerHTML = "";
+            autocompleteResults.style.display = "none";
+        }
 
     });
 

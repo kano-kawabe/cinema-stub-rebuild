@@ -149,6 +149,18 @@ def search_tmdb_movies(title, token):
 
     genre_map = get_tmdb_genres(token)
 
+    results.sort(
+        key=lambda movie: (
+            not normalize_movie_title(
+                movie.get("title", "")
+            ).startswith(normalized_query),
+            not normalize_movie_title(
+                movie.get("original_title", "")
+            ).startswith(normalized_query),
+            -movie.get("popularity", 0),
+        )
+    )
+
     selected_movies = results[:5]
 
     with ThreadPoolExecutor(max_workers=5) as executor:
@@ -165,10 +177,16 @@ def search_tmdb_movies(title, token):
         movies.append(
             {
                 "title": movie.get("title"),
+                "original_title": movie.get("original_title"),
                 "poster_path": movie.get("poster_path"),
                 "release_date": movie.get("release_date"),
                 "tmdb_id": movie.get("id"),
-                "genre": genre_map.get(movie["genre_ids"][0]) if movie.get("genre_ids") else None,
+                "popularity": movie.get("popularity", 0),
+                "genre": (
+                    genre_map.get(movie["genre_ids"][0])
+                    if movie.get("genre_ids")
+                    else None
+                ),
                 "runtime": runtime,
             }
         )
