@@ -1283,8 +1283,8 @@ body {
 
 
 .start-card--collection .movie-card__stub {
-    margin-top: 18px;
-    padding-top: 20px;
+    margin-top: 12px;
+    padding-top: 14px;
 
     border-top: 1px dashed rgba(95, 86, 74, 0.45);
 }
@@ -1410,8 +1410,8 @@ body {
     margin-top: 8px;
 }
 .start-card--collection .movie-card__memory--full {
-    margin-top: 12px;
-    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-bottom: 4px;
 }
 
 .start-card--collection .movie-card__memory--full p:last-child {
