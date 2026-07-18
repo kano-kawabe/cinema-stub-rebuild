@@ -478,19 +478,20 @@ body {
 
     list-style: none;
 
-    background: #fdfbf6;
-    border: 1px solid #e4ddd0;
-    border-radius: 12px;
+    background: #fffdf8;
+    border: 2px solid rgba(37, 37, 37, 0.18);
+    border-radius: 10px;
 
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
+    transform: rotate(-0.5deg); 
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
 }
 
 .watch-card:hover {
-    transform: translateY(-4px);
+    transform: rotate(-0.5deg) translateY(-4px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.13);
 }
 
@@ -1448,8 +1449,8 @@ body {
 .watch-list__add-button {
     position: static;
 
-    flex: 0 0 42px;
-    width: 42px;
+    flex: 0 0 72px;
+    width: 72px;
     height: 42px;
     min-height: 42px;
     max-width: none;
@@ -1459,19 +1460,20 @@ body {
     justify-content: center;
 
     margin: 0;
-    padding: 0;
+    padding: 0 16px;
 
     color: #ffffff;
     background: #8f3f46;
 
     border: none;
-    border-radius: 50%;
+    border-radius: 999px;
 
     font: inherit;
-    font-size: 24px;
-    font-weight: 400;
+    font-size: 13px;
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 
     cursor: pointer;
 

@@ -48,9 +48,8 @@
     max-width: none;
 }
 
-.start-card {
-    padding-top: 38px;
-    padding-bottom: 24px;
+.start-card:not(.start-card--collection):not(.start-card--candidates) {
+    padding-top: 16px;
 }
 
 .page-nav {
@@ -215,7 +214,8 @@
     scroll-snap-align: center;
 }
 
-.start-card--collection .page-nav a {
+.start-card--collection .page-nav a,
+.start-card:not(.start-card--collection):not(.start-card--candidates) .page-nav a {
     min-height: auto;
     padding: 4px 8px;
 
@@ -254,6 +254,131 @@
 /* ========================================
    Watch List
 ======================================== */
+.start-card:not(.start-card--collection):not(.start-card--candidates) .collection-header {
+    margin-bottom: 8px;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates) .movie-form {
+    margin-top: 0;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+
+    scroll-snap-type: x mandatory;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list .watch-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    scroll-snap-align: center;
+}
+
+.start-card .watch-card__title {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 18px;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    -webkit-line-clamp: 3;
+}
+
+.start-card .watch-card__content {
+    min-width: 0;
+}
+
+/* ヘッダー */
+
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.collection-header {
+    margin-bottom: 8px;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.collection-header__eyebrow {
+    margin-bottom: 8px;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.collection-header__title {
+    margin: 0;
+
+    font-size: 1.7rem;
+    line-height: 1.05;
+}
+
+/* Watch List 検索欄 */
+.collection-header + .movie-form {
+    margin: 4px auto 6px;
+}
+
+.collection-header + .movie-form .movie-form__group {
+    margin-bottom: 0;
+}
+
+.watch-list__input-row {
+    align-items: center;
+    gap: 6px;
+}
+
+.watch-list__input-row input {
+    height: 38px;
+
+    padding: 0.45rem 0.9rem;
+
+    border: 2px solid #d7c9b3;
+    border-radius: 999px;
+
+    background: #fffdf8;
+
+    font-size: 14px;
+}
+
+.movie-form button.watch-list__add-button {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 42px;
+    min-height: 42px;
+
+    padding: 0 16px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    border-radius: 999px;
+}
+
+.watch-list__input-row {
+    align-items: center;
+}
+
+.movie-form button.watch-list__add-button {
+    margin: 0;
+    align-self: center;
+}
+
 
 
 /* ========================================
