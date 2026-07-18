@@ -5,8 +5,8 @@ Cinema Stub
 {% endblock %}
 
 {% block content %}
-<section class="start-card">
-    <p class="start-card__label">
+<section class="start-card start-card--issue">
+        <p class="start-card__label">
         ISSUE A TICKET
     </p>
 
@@ -65,7 +65,7 @@ Cinema Stub
     {% endwith %}
 
 {% set movie = None %}
-{% set button_text = "発券する" %}
+{% set button_text = "ISSUE TICKET" %}
 
 {% include "components/movie_form.html" %}
 

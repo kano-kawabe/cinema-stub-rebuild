@@ -9,7 +9,7 @@
             id="title"
             name="title"
             type="text"
-            placeholder="映画タイトルを入力"
+            placeholder="🔍 Search for a movie..."
             value="{{ request.form.get('title', movie.title if movie else '') }}"
             required
         >
@@ -81,7 +81,7 @@
             id="memory"
             name="memory"
             rows="5"
-            placeholder="あの日の思い出をひとこと..."
+            placeholder="A scene, a feeling, a memory..."
         >{{ request.form.get('memory', movie.memory if movie else '') }}</textarea>
     </div>
 
@@ -89,9 +89,9 @@
     type="submit"
     class="movie-form__submit"
 
-    {% if button_text == "発券する" %}
-        data-issue-submit
-    {% endif %}
+    {% if button_text == "ISSUE TICKET" %}
+    data-issue-submit
+{% endif %}
 
     {% if button_text == "更新する" %}
         data-edit-submit

@@ -469,12 +469,12 @@ body {
 
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 14px;
 
     width: min(100%, 520px);
 
     margin: 20px auto;
-    padding: 22px;
+    padding: 14px;
 
     list-style: none;
 
@@ -520,8 +520,8 @@ body {
 }
 
 .watch-card__poster-image {
-    width: 112px;
-    height: 166px;
+    width: 92px;
+    height: 136px;
 
     display: block;
     flex-shrink: 0;
@@ -579,15 +579,15 @@ body {
 
 .watch-card__watched,
 .watch-card__delete {
-    min-height: 38px;
-    padding: 8px 18px;
+    min-height: 34px;
+    padding: 6px 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
     border-radius: 6px;
     font: inherit;
-    font-size: 14px;
+    font-size: 12px;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -601,15 +601,12 @@ body {
     background: #8f3f46;
     border: 1px solid #8f3f46;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+    white-space: nowrap;
 
     margin-top: 8px;
 }
 
 .watch-card__delete {
-    height: 38px;
-    min-height: 38px;
-    padding: 0 16px;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -620,14 +617,12 @@ body {
     border: 1px solid rgba(143, 63, 70, 0.35);
     border-radius: 6px;
 
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: 0.04em;
 
     cursor: pointer;
-    opacity: 0.8;
+    opacity: 1;
     box-shadow: none;
 
     transition:
@@ -660,6 +655,21 @@ body {
     margin: 24px 0;
     padding: 0;
     list-style: none;
+}
+
+.watch-list__page {
+    width: 100%;
+
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    gap: 16px;
+}
+
+.watch-list__page .watch-card {
+    width: 100%;
+    height: 100%;
+
+    margin: 0 auto;
 }
 
 .start-card .watch-card {

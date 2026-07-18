@@ -11,10 +11,10 @@ if (issueButton) {
         event.preventDefault();
 
         issueButton.disabled = true;
-        issueButton.textContent = "発券中...";
+        issueButton.textContent = "ISSUING...";
 
         window.setTimeout(() => {
-            issueButton.textContent = "発券しました！";
+            issueButton.textContent = "TICKET ISSUED!";
 
             window.setTimeout(() => {
                 issueForm.submit();
@@ -395,5 +395,59 @@ if (collectionList) {
     );
 
     updateCollectionIndicator();
+
+}
+
+// =========================
+// Wacth_list Indicator
+// =========================
+
+const watchList = document.querySelector(".watch-list");
+
+if (watchList) {
+
+    const pages = watchList.querySelectorAll(".watch-list__page");
+    const dots = document.querySelectorAll(
+        ".collection-indicator__dot"
+    );
+
+    const updateWatchListIndicator = () => {
+
+        const listCenter =
+            watchList.scrollLeft + watchList.clientWidth / 2;
+
+        let activeIndex = 0;
+        let shortestDistance = Infinity;
+
+        pages.forEach((page, index) => {
+
+            const pageCenter =
+                page.offsetLeft + page.offsetWidth / 2;
+
+            const distance =
+                Math.abs(pageCenter - listCenter);
+
+            if (distance < shortestDistance) {
+                shortestDistance = distance;
+                activeIndex = index;
+            }
+
+        });
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "is-active",
+                index === activeIndex
+            );
+        });
+
+    };
+
+    watchList.addEventListener(
+        "scroll",
+        updateWatchListIndicator
+    );
+
+    updateWatchListIndicator();
 
 }

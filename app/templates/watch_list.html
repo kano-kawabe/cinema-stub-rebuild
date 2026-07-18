@@ -53,80 +53,104 @@ Watch List
 
         {% if movies %}
 
-    <ul class="watch-list">
+    <div class="watch-list">
 
     {% for movie in movies %}
 
-    <li class="watch-card">
+        {% if loop.index0 is divisibleby 2 %}
+        <div class="watch-list__page">
+        {% endif %}
 
-    <div class="watch-card__poster">
+            <article class="watch-card">
 
-    {% if movie["poster_path"] %}
+                <div class="watch-card__poster">
 
-        <img
-            class="watch-card__poster-image"
-            src="https://image.tmdb.org/t/p/w342{{ movie['poster_path'] }}"
-            alt="{{ movie['title'] }}"
-        >
+                    {% if movie["poster_path"] %}
 
-    {% else %}
+                        <img
+                            class="watch-card__poster-image"
+                            src="https://image.tmdb.org/t/p/w342{{ movie['poster_path'] }}"
+                            alt="{{ movie['title'] }}"
+                        >
 
-        <div class="watch-card__poster-placeholder">
-            NO POSTER
+                    {% else %}
+
+                        <div class="watch-card__poster-placeholder">
+                            NO POSTER
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="watch-card__content">
+
+                    <p class="movie-card__admit">
+                        COMING SOON
+                    </p>
+
+                    <p class="watch-card__title">
+                        {{ movie["title"] }}
+                    </p>
+
+                    {% if movie.release_date %}
+                        <p class="watch-card__release-year">
+                            {{ movie.release_date[:7].replace("-", ".") }}
+                        </p>
+                    {% endif %}
+
+                    <div class="watch-card__actions">
+
+                        <a
+                            class="watch-card__watched watch-button"
+                            href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
+                        >
+                            Issue Ticket
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+                        >
+                            <button
+                                type="submit"
+                                class="watch-card__delete"
+                                aria-label="Remove from Watch List"
+                                title="Remove from Watch List"
+                            >
+                                Remove
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% if loop.index is divisibleby 2 or loop.last %}
         </div>
+        {% endif %}
 
-    {% endif %}
+        
 
-</div>
+    {% endfor %}
 
-    <div class="watch-card__content">
-
-        <p class="movie-card__admit">
-    COMING SOON
-</p>
-
-        <p class="watch-card__title">
-            {{ movie["title"] }}
-        </p>
-
-        {% if movie.release_date %}
-<p class="watch-card__release-year">
-    {{ movie.release_date[:4] }}
-</p>
-{% endif %}
-
-       <div class="watch-card__actions">
-
-    <a
-        class="watch-card__watched watch-button"
-        href="{{ url_for('main.watch_to_collection', movie_id=movie['id']) }}"
-    >
-        Issue Ticket
-    </a>
-
-    <form
-        method="post"
-        action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
-    >
-        <button
-    type="submit"
-    class="watch-card__delete"
-    aria-label="Remove from Watch List"
-    title="Remove from Watch List"
->
-    Remove
-</button>
-    </form>
+    
 
 </div>
 
-    </div>
+<div class="collection-indicator" aria-label="ページ位置">
 
-</li>
+    {% for movie in movies %}
 
-{% endfor %}
+        {% if loop.index0 is divisibleby 2 %}
+            <span class="collection-indicator__dot"></span>
+        {% endif %}
 
-    </ul>
+    {% endfor %}
+
+</div>
 
 {% else %}
 

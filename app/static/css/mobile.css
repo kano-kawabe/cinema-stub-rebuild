@@ -27,6 +27,18 @@
 /* ========================================
    Issue Ticket
 ======================================== */
+
+.start-card--issue .page-nav {
+    justify-content: center;
+}
+
+/* 入力欄の枠 */
+.start-card--issue .movie-form__group input[type="text"],
+.start-card--issue .movie-form__group input[type="date"],
+.start-card--issue .movie-form__group textarea {
+    border: 2px solid #d7c9b3;
+}
+
 .movie-form__group input[type="date"] {
     display: block;
 
@@ -108,6 +120,11 @@
 
     -webkit-appearance: none;
     appearance: none;
+    
+}
+
+.start-card--issue .ticket-stamp {
+    display: none;
 }
 
 /* ========================================
@@ -441,4 +458,17 @@
 
 .start-card--candidates .movie-candidates__back {
     margin-bottom: 0px;
+}
+
+.start-card.start-card--issue .page-nav a.page-nav__link {
+    min-height: 30px;
+    padding: 6px 12px;
+
+    color: #756b60;
+    background: #fffdf8;
+
+    border: 1px solid #d7c9b3;
+    border-radius: 999px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
 }
