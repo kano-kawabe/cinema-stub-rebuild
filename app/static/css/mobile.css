@@ -276,21 +276,41 @@
     scroll-snap-type: x mandatory;
 }
 
-.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list .watch-card {
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list__page {
     flex: 0 0 100%;
     width: 100%;
-    max-width: none;
+    min-width: 0;
 
-    margin: 0;
+    display: flex;
+    flex-direction: column;
 
     scroll-snap-align: center;
+}
+
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list .watch-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+/* ポスター指定 */
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.watch-card__poster-image {
+    width: 112px;
+    height: 166px;
+}
+
+/* 下部余白 */
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.collection-indicator {
+    margin-top: 16px;
+    margin-bottom: 16px;
 }
 
 .start-card .watch-card__title {
     width: 100%;
     max-width: 100%;
 
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.3;
 
     overflow-wrap: anywhere;
