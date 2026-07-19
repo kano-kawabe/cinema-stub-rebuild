@@ -332,6 +332,12 @@
     max-width: none;
     margin: 0;
 }
+
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.watch-list__page--single .watch-card {
+    height: auto;
+}
+
 /* ポスター指定 */
 .start-card:not(.start-card--collection):not(.start-card--candidates)
 .watch-card__poster-image {

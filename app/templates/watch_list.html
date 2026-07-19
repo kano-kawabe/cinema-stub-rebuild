@@ -58,8 +58,7 @@ Watch List
     {% for movie in movies %}
 
         {% if loop.index0 is divisibleby 2 %}
-        <div class="watch-list__page">
-        {% endif %}
+<div class="watch-list__page{% if loop.last %} watch-list__page--single{% endif %}">        {% endif %}
 
             <article class="watch-card">
 
