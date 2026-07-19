@@ -51,14 +51,54 @@
    Issue Ticket
 ======================================== */
 
+.start-card--issue .start-card__label {
+    margin-bottom: 8px;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+}
+
+.start-card--issue .start-card__title {
+    margin: 0;
+
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.start-card--issue .start-card__description {
+    margin-top: 6px;
+    margin-bottom: 18px;
+
+    font-size: 13px;
+}
+
 .start-card--issue .page-nav {
     justify-content: center;
 }
 
+.start-card--issue .start-card__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.start-card--issue .start-card__label::before,
+.start-card--issue .start-card__label::after {
+    content: "";
+
+    width: 20px;
+    height: 1px;
+
+    background: rgba(139, 115, 85, 0.45);
+}
+
 /* 入力欄の枠 */
-.start-card--issue .movie-form__group input[type="text"],
-.start-card--issue .movie-form__group input[type="date"],
-.start-card--issue .movie-form__group textarea {
+.movie-form__group input[type="text"],
+.movie-form__group input[type="date"],
+.movie-form__group textarea {
     border: 2px solid #d7c9b3;
 }
 
@@ -84,12 +124,16 @@
 }
 
 .start-card:not(.start-card--collection):not(.start-card--candidates) {
-    padding-top: 16px;
+    padding-top: 28px;
 }
 
 .page-nav {
     margin-top: 2px;
     margin-bottom: 16px;
+}
+
+.page-nav--bottom {
+    justify-content: center;
 }
 
 .movie-form__group {
@@ -101,7 +145,7 @@
 }
 
 .movie-form button[type="submit"] {
-    margin-top: 12px;
+    margin-top: 24px;
 }
 
 .movie-form button[type="submit"] {
@@ -186,7 +230,7 @@
 
 /* 上部の空白 */
 .start-card--collection {
-    padding-top: 15px;
+    padding-top: 28px;
 }
 
 /* Collection Header */
@@ -222,7 +266,7 @@
 }
 
 .start-card--collection .collection-search {
-    margin: 0 0 6px;
+    margin: 0 0 16px;
 }
 
 .start-card--collection .collection-search__input {
@@ -274,21 +318,24 @@
     align-items: center;
     gap: 8px;
 
-    margin: 6px 0 2px;
-
+    margin: 16px 0;
 }
 
 .collection-indicator__dot {
     width: 8px;
     height: 8px;
 
-    border-radius: 50%;
+    border-radius: 999px;
 
-    background: #d6c8b5;
+    background: #d4c7b6;
+
+    transition: all 0.25s ease;
 }
 
 .collection-indicator__dot.is-active {
-    background: #9a7428;
+    width: 24px;
+
+    background: #9c7b2f;
 }
 
 /* ========================================
@@ -298,7 +345,7 @@
     margin-bottom: 8px;
 }
 
-.start-card:not(.start-card--collection):not(.start-card--candidates) .movie-form {
+.movie-form--watch-list {
     margin-top: 0;
 }
 
@@ -392,12 +439,17 @@
     line-height: 1.05;
 }
 
-/* Watch List 検索欄 */
-.collection-header + .movie-form {
-    margin: 4px auto 6px;
+/* Watch List 余白 */
+
+.collection-header + .movie-form:not(.movie-form--watch-list) {
+    margin-top: 24px;
 }
 
-.collection-header + .movie-form .movie-form__group {
+.collection-header + .movie-form--watch-list {
+    margin: 4px auto 16px;
+}
+
+.collection-header + .movie-form--watch-list .movie-form__group {
     margin-bottom: 0;
 }
 
@@ -452,7 +504,7 @@
 ======================================== */
 
 .start-card--about {
-    padding-top: 15px;
+    padding-top: 28px;
 }
 
 .start-card--about .about-header {
@@ -597,7 +649,7 @@
 ======================================== */
 
 .start-card--candidates {
-    padding-top: 15px;
+    padding-top: 28px;
 }
 
 .start-card--candidates .collection-header {
@@ -631,8 +683,9 @@
 }
 
 .start-card.start-card--issue .page-nav a.page-nav__link {
-    min-height: 30px;
-    padding: 6px 12px;
+    min-height: 34px;
+    padding: 7px 14px;
+    font-size: 13px;
 
     color: #756b60;
     background: #fffdf8;

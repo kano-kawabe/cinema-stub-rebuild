@@ -24,18 +24,14 @@ Issue from Watch List
 
 </header>
 
-<div class="page-nav">
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.watch_list') }}"
-    >
-        🍿 Watch List
-    </a>
-
-</div>
-
 {% set button_text = "ISSUE TICKET" %}
     {% include "components/movie_form.html" %}
+
+<a
+    class="movie-form__back"
+    href="{{ url_for('main.watch_list') }}"
+>
+    ← Watch List
+</a>
 </section>
 {% endblock %}

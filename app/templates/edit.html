@@ -23,19 +23,15 @@ Edit Movie
 
 </header>
 
-<div class="page-nav">
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.collection') }}"
-    >
-        ← My Collection
-    </a>
-
-</div>
-
 {% set button_text = "UPDATE TICKET" %}
 {% include "components/movie_form.html" %}
+
+<a
+    class="movie-form__back"
+    href="{{ url_for('main.collection') }}"
+>
+    ← My Collection
+</a>
 
 </section>
 {% endblock %}
