@@ -131,7 +131,7 @@ def create_movie_from_candidate():
         release_date=release_date,
     )
 
-    flash("映画を保存しました。", "success")
+    flash("Added to Collection.", "success")
 
     return redirect(url_for("main.collection"))
 
@@ -139,7 +139,7 @@ def validate_movie_form(title, watch_date, rating):
     """映画登録フォームの入力内容を確認する。"""
 
     if not title:
-        return "映画名を入力してください。"
+        return "Enter a movie title."
 
     if not watch_date:
         return "鑑賞日を入力してください。"
@@ -185,7 +185,7 @@ def watch_list():
         title = request.form["title"].strip()
 
         if not title:
-            flash("映画名を入力してください。", "error")
+            flash("Enter a movie title.", "error")
         else:
             movie = search_tmdb_movie(
                 title=title,
@@ -205,7 +205,7 @@ def watch_list():
                 release_date=release_date,
             )
 
-            flash("Watch Listへ追加しました。", "success")
+            flash("Added to Watch List.", "success")
 
             return redirect(url_for("main.watch_list"))
 
@@ -224,7 +224,7 @@ def watch_to_collection(movie_id):
     watch_movie = get_watch_movie_by_id(movie_id)
 
     if watch_movie is None:
-        flash("Watch Listの映画が見つかりませんでした。", "error")
+        flash("Movie not found in Watch List.", "error")
         return redirect(url_for("main.watch_list"))
 
     movie = {
@@ -262,7 +262,7 @@ def watch_to_collection(movie_id):
 
             delete_watch_movie_by_id(movie_id)
 
-            flash("映画をCollectionへ保存しました。", "success")
+            flash("Added to Collection.", "success")
 
             return redirect(url_for("main.collection"))
 
@@ -275,7 +275,7 @@ def watch_to_collection(movie_id):
 def delete_movie(movie_id):
     delete_movie_by_id(movie_id)
 
-    flash("映画を削除しました。", "success")
+    flash("Removed from Collection.", "success")
 
     return redirect(url_for("main.collection"))
 
@@ -283,7 +283,7 @@ def delete_movie(movie_id):
 def toggle_movie_favorite(movie_id):
     toggle_favorite(movie_id)
 
-    flash("お気に入りを更新しました。", "success")
+    flash("Favorite updated.", "success")
 
     return redirect(url_for("main.collection"))
 
@@ -291,7 +291,7 @@ def toggle_movie_favorite(movie_id):
 def delete_watch_list_movie(movie_id):
     delete_watch_movie_by_id(movie_id)
 
-    flash("Watch Listから削除しました。", "success")
+    flash("Removed from Watch List.", "success")
 
     return redirect(url_for("main.watch_list"))
 
@@ -300,7 +300,7 @@ def edit_movie(movie_id):
     movie = get_movie_by_id(movie_id)
 
     if movie is None:
-        flash("映画が見つかりませんでした。", "error")
+        flash("Movie not found.", "error")
         return redirect(url_for("main.collection"))
 
     if request.method == "POST":
@@ -326,7 +326,7 @@ def edit_movie(movie_id):
                 memory=memory,
             )
 
-            flash("映画を更新しました。", "success")
+            flash("Ticket updated.", "success")
 
             return redirect(url_for("main.collection"))
 

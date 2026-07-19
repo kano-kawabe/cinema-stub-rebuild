@@ -24,6 +24,29 @@
     white-space: nowrap;
 }
 
+.toast-container {
+    top: 12px;
+    right: 12px;
+
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.toast-message {
+    min-width: 0;
+    max-width: 220px;
+
+    padding: 10px 14px;
+
+    border-left-width: 4px;
+    border-radius: 10px;
+
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+
+    font-size: 12px;
+    line-height: 1.35;
+}
+
 /* ========================================
    Issue Ticket
 ======================================== */
@@ -572,29 +595,29 @@
 }
 
 .start-card--candidates .collection-header {
-    margin-bottom: 18px;
+    margin-bottom: 8px;
 }
 
 .start-card--candidates .collection-header__eyebrow {
     margin-bottom: 8px;
 
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 500;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.22em;
 }
 
 .start-card--candidates .collection-header__title {
     margin: 0;
 
-    font-size: 2.2rem;
-    line-height: 1.1;
+    font-size: 1.7rem;
+    line-height: 1.05;
 }
 
 .start-card--candidates .collection-header__description {
-    margin-top: 8px;
+    margin-top: 4px;
     margin-bottom: 0;
 
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .start-card--candidates .movie-candidates__back {
@@ -612,4 +635,15 @@
     border-radius: 999px;
 
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.start-card--candidates .movie-candidate__poster {
+    width: 205px;
+}
+
+.start-card--candidates .movie-candidate__poster {
+    width: 205px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
 }
