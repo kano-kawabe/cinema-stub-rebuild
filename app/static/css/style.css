@@ -580,7 +580,7 @@ body {
 .watch-card__watched,
 .watch-card__delete {
     min-height: 34px;
-    padding: 6px 14px;
+    padding: 6px 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
