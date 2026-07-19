@@ -35,6 +35,31 @@ def init_db():
             schema_file.read().decode("utf-8")
         )
 
+def seed_demo_db():
+    """Add demo data only when both tables are empty."""
+
+    db = get_db()
+
+    movie_count = db.execute(
+        "SELECT COUNT(*) FROM movies"
+    ).fetchone()[0]
+
+    watch_list_count = db.execute(
+        "SELECT COUNT(*) FROM watch_list"
+    ).fetchone()[0]
+
+    if movie_count > 0 or watch_list_count > 0:
+        return False
+
+    with current_app.open_resource("seed_demo.sql") as seed_file:
+        db.executescript(
+            seed_file.read().decode("utf-8")
+        )
+
+    db.commit()
+
+    return True
+
 
 @click.command("init-db")
 def init_db_command():

@@ -1,0 +1,57 @@
+INSERT INTO movies (
+    title,
+    watch_date,
+    rating,
+    memory,
+    favorite,
+    poster_path,
+    release_date,
+    ticket_number,
+    seat
+)
+VALUES
+(
+    'Michael／マイケル',
+    '2026-07-16',
+    5,
+    'とにかく感動😢',
+    1,
+    '/A23qVaLfdpfQlJ9VS1vvP5m5UfS.jpg',
+    '2026-04-22',
+    '000001',
+    'J-16'
+),
+(
+    'スター・ウォーズ／マンダロリアン・アンド・グローグー',
+    '2026-06-30',
+    5,
+    'グローグーがとってもキュート',
+    0,
+    '/lEWbAFmzqjSoanvbnAZWz995Ms9.jpg',
+    '2026-05-20',
+    '000056',
+    'K-5'
+);
+
+
+INSERT INTO watch_list (
+    title,
+    poster_path,
+    release_date
+)
+VALUES
+(
+    'オデュッセイア',
+    '/oe40oI7aulGLkoNDEZWxyeIQGZq.jpg',
+    '2026-07-15'
+),
+(
+    '災愛',
+    '/vJIRyV24YoZcF79EdmddbX6MlQP.jpg',
+    '2026-05-13'
+),
+(
+    'スパイダーマン：ブランド・ニュー・デイ',
+    '/yyB2VJEW3an2xCdcYCPQhn9QERR.jpg',
+    '2026-07-29'
+);

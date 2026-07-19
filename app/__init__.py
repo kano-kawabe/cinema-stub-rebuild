@@ -15,6 +15,7 @@ def create_app():
     app.config.from_mapping(
         SECRET_KEY=os.getenv("SECRET_KEY"),
         TMDB_TOKEN=os.getenv("TMDB_TOKEN"),
+        DEMO_MODE=os.getenv("DEMO_MODE", "false").lower() == "true",
         DATABASE=os.path.join(
             app.instance_path,
             "cinema_stub.db",
@@ -44,6 +45,9 @@ def create_app():
 
         if movies_table is None:
             db.init_db()
+        
+        if app.config["DEMO_MODE"]:
+            db.seed_demo_db()
 
     from app.routes import main
 
