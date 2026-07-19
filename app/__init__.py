@@ -13,7 +13,7 @@ def create_app():
     )
 
     app.config.from_mapping(
-        SECRET_KEY="development-key",
+        SECRET_KEY=os.getenv("SECRET_KEY"),
         TMDB_TOKEN=os.getenv("TMDB_TOKEN"),
         DATABASE=os.path.join(
             app.instance_path,
