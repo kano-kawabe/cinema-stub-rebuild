@@ -81,6 +81,7 @@
             id="memory"
             name="memory"
             rows="5"
+            maxlength="30"
             placeholder="A scene, a feeling, a memory..."
         >{{ request.form.get('memory', movie.memory if movie else '') }}</textarea>
     </div>
