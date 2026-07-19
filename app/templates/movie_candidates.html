@@ -18,13 +18,18 @@ Choose a Movie
         </h1>
 
         <p class="collection-header__description">
-            Select the movie you watched.
-        </p>
+    {% if candidate_mode == "watch_list" %}
+        Select a movie to add.
+    {% else %}
+        Select the movie you watched.
+    {% endif %}
+</p>
+
     </header>
 
     <a
     class="movie-candidates__back"
-    href="{{ url_for('main.index') }}"
+    href="{{ url_for('main.watch_list') if candidate_mode == 'watch_list' else url_for('main.index') }}"
 >
     ← Back
 </a>
@@ -73,7 +78,7 @@ Choose a Movie
 
                         <form
                             method="post"
-                            action="{{ url_for('main.create_movie_from_candidate') }}"
+                            action="{{ url_for('main.create_watch_movie_from_candidate') if candidate_mode == 'watch_list' else url_for('main.create_movie_from_candidate') }}"
                         >
                             <input
                                 type="hidden"

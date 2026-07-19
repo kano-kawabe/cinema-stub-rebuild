@@ -25,7 +25,6 @@ from app.services import (
     get_watch_movie_by_id,
     toggle_favorite,
     search_movies, 
-    search_tmdb_movie,
     search_tmdb_movies,
 )
 
@@ -187,27 +186,21 @@ def watch_list():
         if not title:
             flash("Enter a movie title.", "error")
         else:
-            movie = search_tmdb_movie(
+            movies = search_tmdb_movies(
                 title=title,
                 token=current_app.config["TMDB_TOKEN"],
             )
 
-            poster_path = None
-            release_date = None
-
-            if movie is not None:
-                poster_path = movie["poster_path"]
-                release_date = movie["release_date"]
-
-            save_watch_movie(
-                title=title,
-                poster_path=poster_path,
-                release_date=release_date,
+            return render_template(
+                "movie_candidates.html",
+                movies=movies,
+                candidate_mode="watch_list",
+                form_data={
+                    "watch_date": "",
+                    "rating": "",
+                    "memory": "",
+                },
             )
-
-            flash("Added to Watch List.", "success")
-
-            return redirect(url_for("main.watch_list"))
 
     movies = get_watch_list()
 
@@ -215,6 +208,26 @@ def watch_list():
         "watch_list.html",
         movies=movies,
     )
+
+@main.route("/watch-list/from-candidate", methods=("POST",))
+def create_watch_movie_from_candidate():
+    title = request.form["title"].strip()
+    poster_path = request.form.get("poster_path", "").strip() or None
+    release_date = request.form.get("release_date", "").strip() or None
+
+    if not title:
+        flash("Enter a movie title.", "error")
+        return redirect(url_for("main.watch_list"))
+
+    save_watch_movie(
+        title=title,
+        poster_path=poster_path,
+        release_date=release_date,
+    )
+
+    flash("Added to Watch List.", "success")
+
+    return redirect(url_for("main.watch_list"))
 
 @main.route(
     "/watch-list/<int:movie_id>/watched",
