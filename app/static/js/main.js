@@ -247,8 +247,9 @@ let autocompleteController = null;
 
 const normalizeMovieTitle = (text) => {
     return String(text || "")
-        .replace(/[・\s]/g, "")
-        .toLowerCase();
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[・･:：\s\-‐‑‒–—―]/g, "");
 };
 
 if (titleInput && autocompleteResults) {

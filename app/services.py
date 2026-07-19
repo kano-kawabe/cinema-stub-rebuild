@@ -6,6 +6,8 @@ import requests
 
 import re
 
+import unicodedata
+
 from app.db import get_db
 
 
@@ -111,12 +113,16 @@ def normalize_movie_title(title):
     if not title:
         return ""
 
-    title = title.lower()
+    normalized_title = unicodedata.normalize(
+        "NFKC",
+        title,
+    ).casefold()
 
-    # 記号・空白を削除
-    title = re.sub(r"[・･\-\‐\-\–\—:：\s]", "", title)
-
-    return title
+    return re.sub(
+        r"[・･:：\s\-‐‑‒–—―]",
+        "",
+        normalized_title,
+    )
 
 def search_tmdb_movies(title, token):
     """TMDBから映画候補を最大5件取得する。"""
@@ -146,6 +152,64 @@ def search_tmdb_movies(title, token):
     results = response.json().get("results", [])
 
     normalized_query = normalize_movie_title(title)
+
+    def matches_query(movie):
+        localized_title = normalize_movie_title(
+            movie.get("title", "")
+        )
+        original_title = normalize_movie_title(
+            movie.get("original_title", "")
+        )
+
+        return (
+            normalized_query in localized_title
+            or normalized_query in original_title
+        )
+
+    matching_results = [
+        movie
+        for movie in results
+        if matches_query(movie)
+    ]
+
+    # 完全な検索語で見つからない場合は、
+    # 冒頭の文字で広めに検索してから正規化タイトルで絞り込む
+    if not matching_results and len(normalized_query) >= 2:
+        fallback_params = {
+            "query": normalized_query[:2],
+            "language": "ja-JP",
+        }
+
+        fallback_response = requests.get(
+            TMDB_SEARCH_URL,
+            headers=headers,
+            params=fallback_params,
+            timeout=10,
+        )
+
+        fallback_response.raise_for_status()
+
+        fallback_results = fallback_response.json().get(
+            "results",
+            [],
+        )
+
+        combined_results = results + fallback_results
+        unique_results = {}
+
+        for movie in combined_results:
+            movie_id = movie.get("id")
+
+            if movie_id is not None:
+                unique_results[movie_id] = movie
+
+        matching_results = [
+            movie
+            for movie in unique_results.values()
+            if matches_query(movie)
+        ]
+
+    results = matching_results
 
     genre_map = get_tmdb_genres(token)
 
@@ -285,30 +349,21 @@ def get_movies():
     ).fetchall()
 
 def search_movies(keyword):
-    """映画タイトルにキーワードを含む映画を取得する。"""
+    """正規化した映画タイトルから登録済み映画を検索する。"""
 
-    db = get_db()
+    normalized_keyword = normalize_movie_title(keyword)
 
-    return db.execute(
-        """
-        SELECT
-            id,
-            title,
-            watch_date,
-            rating,
-            memory,
-            favorite,
-            ticket_number,
-            seat,
-            poster_path,
-            release_date,
-            created_at
-        FROM movies
-        WHERE title LIKE ?
-        ORDER BY id DESC
-        """,
-        (f"%{keyword}%",),
-    ).fetchall()
+    if not normalized_keyword:
+        return []
+
+    movies = get_movies()
+
+    return [
+        movie
+        for movie in movies
+        if normalized_keyword
+        in normalize_movie_title(movie["title"])
+    ]
 
 def delete_movie_by_id(movie_id):
     """指定されたIDの映画をデータベースから削除する。"""
