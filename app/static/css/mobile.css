@@ -352,7 +352,13 @@
 .start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
     display: flex;
     flex-wrap: nowrap;
+    
     overflow-x: auto;
+    overflow-y: hidden;
+
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    
     gap: 20px;
 
     padding: 0;
