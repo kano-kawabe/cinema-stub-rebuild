@@ -1937,6 +1937,10 @@ body {
     font-size:12px;
 }
 
+.notebook-content__tmdb-logo-mobile {
+    display: none;
+}
+
 /* ==========================
    About - Sticky Note
 ========================== */
