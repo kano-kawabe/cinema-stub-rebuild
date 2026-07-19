@@ -159,23 +159,45 @@ def validate_movie_form(title, watch_date, rating):
 @main.route("/collection")
 def collection():
     keyword = request.args.get("keyword", "").strip()
+    page = request.args.get("page", 1, type=int)
 
     if keyword:
         movie_rows = search_movies(keyword)
     else:
         movie_rows = get_movies()
 
+    per_page = 5
+    total_movies = len(movie_rows)
+    total_pages = max(
+        1,
+        (total_movies + per_page - 1) // per_page,
+    )
+
+    page = max(1, min(page, total_pages))
+
+    start_index = (page - 1) * per_page
+    end_index = start_index + per_page
+
+    page_movie_rows = movie_rows[
+        start_index:end_index
+    ]
+
     movies = []
 
-    for movie_row in movie_rows:
+    for movie_row in page_movie_rows:
         movie = dict(movie_row)
-        movie["barcode"] = create_barcode(movie["ticket_number"])
+        movie["barcode"] = create_barcode(
+            movie["ticket_number"]
+        )
         movies.append(movie)
 
     return render_template(
         "collection.html",
         movies=movies,
         keyword=keyword,
+        page=page,
+        total_pages=total_pages,
+        total_movies=total_movies,
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))

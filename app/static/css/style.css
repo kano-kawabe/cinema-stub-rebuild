@@ -1156,6 +1156,61 @@ body {
 }
 
 /* =========================
+   Collection Navi 
+========================= */
+
+.collection-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 0 0 16px;
+}
+
+.collection-pagination__link {
+    min-width: 68px;
+    padding: 6px 10px;
+
+    color: #756b60;
+    background: #fffdf8;
+
+    border: 1px solid #d7c9b3;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.collection-pagination__link:not(.is-disabled):hover {
+    color: #8f3f46;
+    transform: translateY(-1px);
+}
+
+.collection-pagination__link.is-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.collection-pagination__status {
+    color: #9d8d72;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+/* =========================
    Toast Message
 ========================= */
 

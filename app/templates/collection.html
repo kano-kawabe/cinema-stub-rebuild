@@ -63,6 +63,42 @@ My Collection
 
     {% endif %}
 
+    {% if total_pages > 1 %}
+    <nav
+        class="collection-pagination"
+        aria-label="Collection pages"
+    >
+        {% if page > 1 %}
+            <a
+                class="collection-pagination__link"
+                href="{{ url_for('main.collection', page=page - 1, keyword=keyword) }}"
+            >
+                ← PREV
+            </a>
+        {% else %}
+            <span class="collection-pagination__link is-disabled">
+                ← PREV
+            </span>
+        {% endif %}
+
+        <span class="collection-pagination__status">
+            {{ page }} / {{ total_pages }}
+        </span>
+
+        {% if page < total_pages %}
+            <a
+                class="collection-pagination__link"
+                href="{{ url_for('main.collection', page=page + 1, keyword=keyword) }}"
+            >
+                NEXT →
+            </a>
+        {% else %}
+            <span class="collection-pagination__link is-disabled">
+                NEXT →
+            </span>
+        {% endif %}
+    </nav>
+{% endif %}
 
     <div class="page-nav page-nav--bottom">
 
