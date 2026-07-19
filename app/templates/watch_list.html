@@ -94,7 +94,7 @@ Watch List
 
                     {% if movie.release_date %}
                         <p class="watch-card__release-year">
-                            {{ movie.release_date[:7].replace("-", ".") }}
+                            {{ movie.release_date | replace("-", "/") }}
                         </p>
                     {% endif %}
 

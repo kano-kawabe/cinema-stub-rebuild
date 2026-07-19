@@ -342,6 +342,16 @@ body {
     box-shadow: 0 8px 16px rgba(143, 63, 70, 0.28);
 }
 
+/* Edit - Update Ticket */
+.movie-form button.movie-form__submit[data-edit-submit] {
+    background: #6b5a3a;
+}
+
+.movie-form button.movie-form__submit[data-edit-submit]:hover {
+    background: #594a30;
+    box-shadow: 0 8px 16px rgba(107, 90, 58, 0.28);
+}
+
 .movie-form {
     width: min(100%, 340px);
     margin: 12px auto 0;
@@ -579,23 +589,97 @@ body {
 
 .watch-card__watched,
 .watch-card__delete {
-    min-height: 34px;
-    padding: 6px 10px;
+    position: relative;
+
+    min-height: 30px;
+    padding: 5px 7px 5px 17px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    line-height: 1;
-    border-radius: 6px;
+
+    border-radius: 0 !important;
+    -webkit-appearance: none;
+    appearance: none;
+
     font: inherit;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0;
+    line-height: 1;
     text-decoration: none;
+    white-space: nowrap;
+
     cursor: pointer;
+    overflow: hidden;
+
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         background-color 0.2s ease;
+}
+
+/* 左側の縦ミシン目 */
+.watch-card__watched::before,
+.watch-card__delete::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 10px;
+
+    border-left: 1px dashed;
+}
+
+/* 前の左右切り込みを消す */
+.watch-card__watched::after,
+.watch-card__delete::after {
+    content: none;
+}
+
+/* Issue Ticket */
+.watch-card__watched {
+    margin-top: 8px;
+
+    color: #ffffff;
+    background-color: #8f3f46;
+
+    border: 1px solid #8f3f46;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+.watch-card__watched::before {
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Remove */
+.watch-card__delete {
+    color: #8f3f46;
+    background-color: #fffaf2;
+
+    border: 1px solid #8f3f46;
+    box-shadow: none;
+}
+
+.watch-card__delete::before {
+    border-color: rgba(143, 63, 70, 0.32);
+}
+
+.watch-card__watched:hover,
+.watch-card__delete:hover {
+    transform: translateY(-1px);
+}
+
+.watch-card__watched:hover {
+    background-color: #7f353d;
+    box-shadow: 0 6px 14px rgba(143, 63, 70, 0.26);
+}
+
+.watch-card__delete:hover {
+    color: #7f353d;
+    background-color: #fff5ee;
+    border-color: #7f353d;
 }
 
 .watch-card__watched {

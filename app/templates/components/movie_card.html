@@ -67,7 +67,7 @@
 
 
             <p class="movie-card__date">
-                {{ movie["watch_date"] }}
+                {{ movie["watch_date"] | replace("-", "/") }}
             </p>
 
             <p class="movie-card__rating">

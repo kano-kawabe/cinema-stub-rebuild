@@ -62,7 +62,7 @@ Choose a Movie
 
                         <p class="movie-candidate__year">
     {% if movie["release_date"] %}
-        {{ (movie["release_date"][:7]) | replace("-", ".") }}
+        {{ movie["release_date"] | replace("-", "/") }}
     {% else %}
         Release date unknown
     {% endif %}
