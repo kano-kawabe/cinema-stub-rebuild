@@ -32,10 +32,10 @@ if (editButton) {
         event.preventDefault();
 
         editButton.disabled = true;
-        editButton.textContent = "更新中...";
+        editButton.textContent = "UPDATING...";
 
         window.setTimeout(() => {
-            editButton.textContent = "更新しました！";
+            editButton.textContent = "TICKET UPDATED!";
 
             window.setTimeout(() => {
                 editForm.submit();
