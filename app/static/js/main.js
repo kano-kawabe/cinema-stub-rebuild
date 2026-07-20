@@ -356,38 +356,44 @@ if (titleInput && autocompleteResults) {
 // Collection Indicator
 // =========================
 
+// =========================
+// Collection Indicator
+// =========================
+
 const collectionList = document.querySelector(
     ".start-card--collection ul"
 );
 
 if (collectionList) {
-
     const cards = collectionList.querySelectorAll("li");
     const dots = document.querySelectorAll(
         ".collection-indicator__dot"
     );
 
-    const updateCollectionIndicator = () => {
+    const mobileCollectionQuery = window.matchMedia(
+        "(max-width: 767px)"
+    );
 
+    const updateCollectionIndicator = () => {
         const listCenter =
-            collectionList.scrollLeft + collectionList.clientWidth / 2;
+            collectionList.scrollLeft
+            + collectionList.clientWidth / 2;
 
         let activeIndex = 0;
         let shortestDistance = Infinity;
 
         cards.forEach((card, index) => {
-
             const cardCenter =
                 card.offsetLeft + card.offsetWidth / 2;
 
-            const distance =
-                Math.abs(cardCenter - listCenter);
+            const distance = Math.abs(
+                cardCenter - listCenter
+            );
 
             if (distance < shortestDistance) {
                 shortestDistance = distance;
                 activeIndex = index;
             }
-
         });
 
         dots.forEach((dot, index) => {
@@ -397,6 +403,16 @@ if (collectionList) {
             );
         });
 
+        if (mobileCollectionQuery.matches) {
+            const activeCard = cards[activeIndex];
+
+            if (activeCard) {
+                collectionList.style.height =
+                    `${activeCard.scrollHeight}px`;
+            }
+        } else {
+            collectionList.style.removeProperty("height");
+        }
     };
 
     collectionList.addEventListener(
@@ -404,8 +420,17 @@ if (collectionList) {
         updateCollectionIndicator
     );
 
-    updateCollectionIndicator();
+    window.addEventListener(
+        "resize",
+        updateCollectionIndicator
+    );
 
+    window.addEventListener(
+        "load",
+        updateCollectionIndicator
+    );
+
+    updateCollectionIndicator();
 }
 
 // =========================

@@ -99,7 +99,7 @@
 .movie-form__group input[type="text"],
 .movie-form__group input[type="date"],
 .movie-form__group textarea {
-    border: 2px solid #d7c9b3;
+    border: 2px solid #25211e;
 }
 
 .movie-form__group input[type="date"] {
@@ -287,8 +287,12 @@
 .start-card--collection ul {
     display: flex;
     flex-wrap: nowrap;
+    align-items: flex-start;
+
     overflow-x: auto;
     overflow-y: hidden;
+
+    transition: height 0.2s ease;
 
     touch-action: pan-x;
     -webkit-overflow-scrolling: touch;
@@ -575,7 +579,7 @@
 
     padding: 0.45rem 0.9rem;
 
-    border: 2px solid #d7c9b3;
+    border: 2px solid #25211e;
     border-radius: 999px;
 
     background: #fffdf8;
@@ -873,4 +877,71 @@
     position: static;
 
     margin-right: 7px;
+}
+
+/* =========================
+   Bottom UI Typography
+========================= */
+
+.start-card .page-nav.page-nav--bottom a.page-nav__link {
+    padding: 6px 8px;
+
+    color: #25211e;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.page-nav--bottom .page-nav__divider {
+    color: #b8aa96;
+    font-size: 10px;
+}
+
+/* Collection pagination */
+
+.collection-pagination__link {
+    min-width: 68px;
+    padding: 6px 10px;
+
+    color: #25211e;
+    background: #fffdf8;
+
+    border: 1.5px solid #25211e;
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.collection-pagination__link.is-disabled {
+    opacity: 0.25;
+}
+
+.collection-pagination__status {
+    color: #756b60;
+
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+/* =========================
+   Unified Navigation Type
+========================= */
+
+.start-card.start-card--issue .page-nav a.page-nav__link,
+.start-card.start-card--about .page-nav a.page-nav__link {
+    color: #25211e;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
