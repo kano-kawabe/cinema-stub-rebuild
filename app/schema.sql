@@ -27,14 +27,6 @@ CREATE TABLE watch_list (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE watch_list (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL,
-    poster_path TEXT,
-    release_date TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
 
 CREATE TABLE achievements (
     milestone INTEGER PRIMARY KEY
