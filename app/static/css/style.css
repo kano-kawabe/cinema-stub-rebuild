@@ -231,7 +231,7 @@ body {
 }
 
 .movie-card__favorite-button--active {
-    color: #a33a46;
+    color: #b52f43;
     font-weight: 700;
 }
 
@@ -245,7 +245,7 @@ body {
 }
 
 .movie-card__actions .movie-card__favorite-button--active {
-    color: #a33a46;
+    color: #b52f43;
     font-size: 22px;
 }
 
