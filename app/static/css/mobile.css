@@ -651,6 +651,7 @@
 }
 
 .start-card--about .desk-stage {
+    min-height: 450px;
     margin-top: 20px;
 }
 
@@ -659,6 +660,10 @@
     top: 0;
 
     width: min(98%, 370px);
+}
+
+.start-card--about .ring-notebook__page {
+    height: 405px;
 }
 
 .start-card--about .page-nav {
@@ -702,7 +707,7 @@
 }
 
 .start-card--about .notebook-ticket {
-    top: -16px;
+    top: -6px;
     right: 12px;
 
     width: 110px;
@@ -710,7 +715,7 @@
 }
 
 .start-card--about .notebook-paperclip {
-    top: -22px;
+    top: -12px;
     right: 12px;
 }
 
@@ -730,9 +735,9 @@
 .start-card--about .desk-pen {
     left: auto;
     right: 22px;
-    bottom: 125px;
+    bottom: 55px;
 
-    width: 150px;
+    width: 190px;
     height: 11px;
 
     transform: rotate(-8deg);
@@ -968,4 +973,9 @@
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
+}
+
+.start-card.start-card--about
+.page-nav.page-nav--bottom {
+    margin-top: -56px;
 }

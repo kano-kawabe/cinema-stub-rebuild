@@ -59,11 +59,14 @@ body {
     letter-spacing: 0.02em;
 }
 
-.start-card__description {
-    margin: 8px 0 28px;
-    color: #b8aa96;
-    font-size: 13px;
-    font-style: italic;
+.empty-state-message {
+    color: #756b60;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
 .start-card__status {
@@ -2139,6 +2142,10 @@ body {
     );
 }
 
+.start-card--about .ring-notebook {
+    border-color: rgba(92, 74, 61, 0.55);
+}
+
 .ring-notebook__page {
     height: 430px;
 
@@ -2289,9 +2296,10 @@ body {
 
     color: #9a8069;
 
-    font-size: 14px;
-    font-style: italic;
-    line-height: 1.5;
+    font-family: "Caveat", cursive;
+    font-size: 18px;
+    font-style: normal;
+    line-height: 1.45;
 }
 
 .notebook-content__section {
@@ -2543,9 +2551,7 @@ body {
     /* これでペンの複雑な反射が消えて、ベタ塗りのアニメっぽさが出ます */
 
     box-shadow:
-        0 6px 10px rgba(0, 0, 0, 0.18),
-        inset 0 1px 1px rgba(255, 255, 255, 0.32),
-        inset 0 -2px 2px rgba(54, 36, 27, 0.3);
+        3px 4px 0 rgba(92, 74, 61, 0.16);
 
     transform: rotate(25deg);
 }
@@ -2560,14 +2566,7 @@ body {
     width: 13px;
     height: 8px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #f1f0ec 0%,
-            #aaa8a2 48%,
-            #deddd8 72%,
-            #86847f 100%
-        );
+    background: #b8afa3;
 
     clip-path: polygon(
         0 50%,
@@ -2613,13 +2612,7 @@ body {
 
     border-radius: 999px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #fafafa 0%,
-            #bababa 48%,
-            #777777 100%
-        );
+    background: #b8afa3;
 
     border: 2px solid var(--color-outline);
 
@@ -2658,17 +2651,9 @@ body {
     border-left: 1px solid rgba(96, 69, 29, 0.38);
     border-radius: 0 4px 4px 0;
 
-    background:
-        linear-gradient(
-            180deg,
-            #f0d58e 0%,
-            #c39a4c 48%,
-            #8f682d 100%
-        );
+    background: #c9a45a;
 
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        1px 1px 2px rgba(45, 32, 20, 0.18);
+    box-shadow: none;
 
     transform: translateY(-50%);
 }
@@ -2693,9 +2678,7 @@ body {
     background: transparent;
 
     box-shadow:
-        inset 1px 0 0 rgba(255, 255, 255, 0.75),
-        inset -1px 0 0 rgba(99, 68, 24, 0.28),
-        1px 2px 2px rgba(69, 48, 23, 0.24);
+        2px 2px 0 rgba(92, 74, 61, 0.14);
 
     transform: rotate(18deg);
 }
@@ -2714,29 +2697,7 @@ body {
     border: 3px solid #bf964b;
     border-radius: 10px;
 
-    box-shadow:
-        inset 1px 0 0 rgba(255, 255, 255, 0.8),
-        inset -1px 0 0 rgba(91, 61, 22, 0.22);
-}
-
-.notebook-paperclip::after {
-    content: "";
-
-    position: absolute;
-
-    top: 3px;
-    left: 3px;
-
-    width: 3px;
-    height: 28px;
-
-    border-radius: 999px;
-
-    background: rgba(255, 248, 217, 0.45);
-
-    transform: rotate(-2deg);
-
-    pointer-events: none;
+    box-shadow: none;
 }
 
 /* ==========================
@@ -2774,22 +2735,6 @@ body {
 
     overflow:hidden;
     
-}
-
-.notebook-ticket::before {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    border-radius: inherit;
-
-    box-shadow:
-        0 8px 14px rgba(0, 0, 0, 0.10),
-        0 2px 3px rgba(0, 0, 0, 0.05);
-
-    pointer-events: none;
 }
 
 .notebook-ticket__title{
@@ -3213,8 +3158,8 @@ body {
     content: "SELECTED";
 
     position: absolute;
-    top: 42%;
-    left: 50%;
+    top: 23%;
+    left: 66%;
     z-index: 3;
 
     padding: 8px 14px;
@@ -3441,18 +3386,16 @@ body {
 /* TMDB表記 */
 
 .notebook-content__tmdb-notice {
-    margin: 10px auto 16px;
+    max-width: 260px;
+    margin: 10px auto 0;
 
-    max-width: 240px;
+    color: #8b8174;
 
-    color: #7b7368;
+    text-align: center;
 
-    text-align: left;
-
-    font-size: 11px;
-    line-height: 1.45;
-
-    letter-spacing: 0.01em;
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
 }
 
 .notebook-content__tmdb-notice strong {

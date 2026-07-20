@@ -44,8 +44,8 @@ About
     </div>
 </header>
 
-    <div class="page-nav">
-
+<div class="page-nav">
+    
         <a
             class="page-nav__link"
             href="{{ url_for('main.index') }}"
@@ -109,101 +109,82 @@ About
 
 </div>
     <div class="notebook-paperclip" aria-hidden="true"></div>
-    <div class="notebook-content">
-
-        <h2 class="notebook-content__title">
-            Cinema Stub
-        </h2>
-
-        <p class="notebook-content__tmdb-notice">
-    <strong>This product uses the TMDB API but is not endorsed or certified by TMDB.</strong>
-</p>
-
-<p class="notebook-content__lead">
-    Keep every movie memory,<br>
-    one ticket at a time.
-</p>
-
-<div class="notebook-content__section">
+    
+<div class="notebook-content">
 
     <h3 class="notebook-content__heading">
         DIRECTOR'S NOTE
     </h3>
 
-    <p class="notebook-content__note">
-        ☑ Keep ticket stubs.<br>
-        ☑ Write one memory.<br>
-        ☑ Watch another movie.
+    <p class="notebook-content__lead">
+        Keep every movie memory,<br>
+        one ticket at a time.
     </p>
 
-</div>
+    <div class="notebook-content__section">
 
-        <div class="notebook-content__footer">
+        <p class="notebook-content__note">
+            ☑ Keep ticket stubs.<br>
+            ☑ Write one memory.<br>
+            ☑ Watch another movie.
+        </p>
 
-            <div>
-    <span class="notebook-content__label">
-        VERSION
-    </span>
+    </div>
 
-    <p>
-        1.0<br>
-        <span class="notebook-content__label notebook-content__label--movie-data">
-    MOVIE DATA
-</span>
+    <div class="notebook-content__footer">
 
-<a
-    href="https://www.themoviedb.org/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="tmdb-link">
+        <div>
+            <span class="notebook-content__label">
+                VERSION
+            </span>
 
-    <span class="notebook-content__tmdb-name">
-        TMDB
-    </span>
+            <p>
+                1.0
+            </p>
 
-    <img
-        src="{{ url_for('static', filename='images/tmdb-logo.svg') }}"
-        alt="TMDB"
-        class="notebook-content__tmdb-logo-mobile">
-</a>
-</p>
-    </p>
-</div>
+            <span class="notebook-content__label notebook-content__label--movie-data">
+                MOVIE DATA
+            </span>
 
-            <div>
-    <span class="notebook-content__label">
-        BUILT WITH
-    </span>
+            <a
+                href="https://www.themoviedb.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tmdb-link"
+            >
+                <span class="notebook-content__tmdb-name">
+                    TMDB
+                </span>
 
-    <p>
-        Python / Flask / SQLite<br>
-        HTML / CSS / JavaScript
-    </p>
-<!--  
-    <span class="notebook-content__label" style="margin-top:12px;">
-        MOVIE DATA
-    </span>
+                <img
+                    src="{{ url_for('static', filename='images/tmdb-logo.svg') }}"
+                    alt="TMDB"
+                    class="notebook-content__tmdb-logo-mobile"
+                >
+            </a>
+        </div>
 
-    <p>
-        TMDB
-    </p>-->
-</div>
+        <div>
+            <span class="notebook-content__label">
+                BUILT WITH
+            </span>
 
+            <p>
+                Python / Flask / SQLite<br>
+                HTML / CSS / JavaScript
+            </p>
         </div>
 
     </div>
 
-    
+    <p class="notebook-content__tmdb-notice">
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
 
 </div>
-    <!-- 今あるノートの中身 -->
 
-    
-</p>
 </div>
-
-
-
+    
 <aside class="desk-sticky-note">
     <span class="desk-sticky-note__label">
         MOVIE NOTE
@@ -231,6 +212,8 @@ About
 </div>
 </div>
 </div>
+
+
 
 </section>
 
