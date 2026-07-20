@@ -1,18 +1,5 @@
 {% extends "base.html" %}
-<!-- <style> -->
-    .start-card--about {
-        border: 3px solid #5c4a3d !important;
-        box-shadow: 10px 10px 0px #5c4a3d !important;
-        
-        /* ここで余白を絞ります */
-        padding-top: 32px !important;
-        padding-bottom: 32px !important;
-        
-        /* 高さを内容に合わせる */
-        height: auto !important;
-        min-height: auto !important;
-    }
-<!-- </style> -->
+
 {% block title %}
 About
 {% endblock %}
@@ -22,30 +9,30 @@ About
 <section class="start-card start-card--about">
 
     <header class="cinema-logo">
-    <div
-        class="cinema-logo__projector"
-        aria-hidden="true"
-    >
-        <span class="cinema-logo__reel cinema-logo__reel--large"></span>
-        <span class="cinema-logo__reel cinema-logo__reel--small"></span>
-        <span class="cinema-logo__projector-body"></span>
-        <span class="cinema-logo__projector-lens"></span>
-        <span class="cinema-logo__projector-leg"></span>
-    </div>
+        <div
+            class="cinema-logo__projector"
+            aria-hidden="true"
+        >
+            <span class="cinema-logo__reel cinema-logo__reel--large"></span>
+            <span class="cinema-logo__reel cinema-logo__reel--small"></span>
+            <span class="cinema-logo__projector-body"></span>
+            <span class="cinema-logo__projector-lens"></span>
+            <span class="cinema-logo__projector-leg"></span>
+        </div>
 
-    <div class="cinema-logo__beam">
-        <p class="cinema-logo__page">
-            ABOUT
-        </p>
+        <div class="cinema-logo__beam">
+            <p class="cinema-logo__page">
+                ABOUT
+            </p>
 
-        <h1 class="cinema-logo__title">
-            CINEMA STUB
-        </h1>
-    </div>
-</header>
+            <h1 class="cinema-logo__title">
+                CINEMA STUB
+            </h1>
+        </div>
+    </header>
 
-<div class="page-nav">
-    
+    <div class="page-nav">
+
         <a
             class="page-nav__link"
             href="{{ url_for('main.index') }}"
@@ -69,80 +56,81 @@ About
 
     </div>
 
-    <div class="desk-stage">
-<div class="desk-laptop" aria-hidden="true">
+    <div class="about-content">
 
-    <div class="laptop-sticker laptop-sticker--python">
-        🐍 Python
-    </div>
+        <section class="about-content__intro">
 
-    <div class="laptop-sticker laptop-sticker--github">
-        🐙 GitHub
-    </div>
+            <h2 class="about-content__heading">
+                DIRECTOR'S NOTE
+            </h2>
 
-    <img
-    src="{{ url_for('static', filename='images/tmdb-logo.svg') }}"
-    alt="TMDB"
-    class="tmdb-logo">
-
-</div>
-    <article class="ring-notebook">
-
-        <div class="ring-notebook__rings" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <div class="ring-notebook__page">
-    <div class="notebook-ticket" aria-hidden="true">
-
-    <span class="notebook-ticket__title">
-        ADMIT ONE
-    </span>
-
-    <span class="notebook-ticket__line"></span>
-
-</div>
-    <div class="notebook-paperclip" aria-hidden="true"></div>
-    
-<div class="notebook-content">
-
-    <h3 class="notebook-content__heading">
-        DIRECTOR'S NOTE
-    </h3>
-
-    <p class="notebook-content__lead">
-        Keep every movie memory,<br>
-        one ticket at a time.
-    </p>
-
-    <div class="notebook-content__section">
-
-        <p class="notebook-content__note">
-            ☑ Keep ticket stubs.<br>
-            ☑ Write one memory.<br>
-            ☑ Watch another movie.
-        </p>
-
-    </div>
-
-    <div class="notebook-content__footer">
-
-        <div>
-            <span class="notebook-content__label">
-                VERSION
-            </span>
-
-            <p>
-                1.0
+            <p class="about-content__lead">
+                Keep every movie memory,<br>
+                one ticket at a time.
             </p>
 
-            <span class="notebook-content__label notebook-content__label--movie-data">
+        </section>
+
+        <ul class="about-content__list">
+
+    <li>
+        <span class="about-content__credit-role">
+            KEEP
+        </span>
+
+        <span class="about-content__credit-text">
+            Ticket stubs.
+        </span>
+    </li>
+
+    <li>
+        <span class="about-content__credit-role">
+            WRITE
+        </span>
+
+        <span class="about-content__credit-text">
+            One memory.
+        </span>
+    </li>
+
+    <li>
+        <span class="about-content__credit-role">
+            WATCH
+        </span>
+
+        <span class="about-content__credit-text">
+            Another movie.
+        </span>
+    </li>
+
+</ul>
+
+        <div class="about-content__meta">
+
+            <div>
+                <span class="about-content__label">
+                    VERSION
+                </span>
+
+                <p>1.0</p>
+            </div>
+
+            <div>
+                <span class="about-content__label">
+                    BUILT WITH
+                </span>
+
+                <p>
+                    Python / Flask / SQLite<br>
+                    HTML / CSS / JavaScript
+                </p>
+            </div>
+
+        </div>
+
+        <div class="about-content__movie-data">
+
+            <span class="about-content__label">
                 MOVIE DATA
             </span>
 
@@ -150,70 +138,41 @@ About
                 href="https://www.themoviedb.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="tmdb-link"
+                class="about-content__tmdb-link"
             >
-                <span class="notebook-content__tmdb-name">
-                    TMDB
-                </span>
-
                 <img
                     src="{{ url_for('static', filename='images/tmdb-logo.svg') }}"
                     alt="TMDB"
-                    class="notebook-content__tmdb-logo-mobile"
+                    class="about-content__tmdb-logo"
+                    width="68"
                 >
             </a>
-        </div>
 
-        <div>
-            <span class="notebook-content__label">
-                BUILT WITH
-            </span>
-
-            <p>
-                Python / Flask / SQLite<br>
-                HTML / CSS / JavaScript
+            <p class="about-content__tmdb-notice">
+                This product uses the TMDB API but is not endorsed or certified by TMDB.
             </p>
+
         </div>
 
-    </div>
+        <footer class="about-content__creator">
 
-    <p class="notebook-content__tmdb-notice">
-        This product uses the TMDB API but is not endorsed or certified by TMDB.
-    </p>
-
-</div>
-
-</div>
-    
-<aside class="desk-sticky-note">
-    <span class="desk-sticky-note__label">
-        MOVIE NOTE
+    <span class="about-content__label">
+        CREATED BY
     </span>
 
-    <p>
-        Keep watching.<br>
-        Keep collecting.
+    <p class="about-content__creator-name">
+        HIROUKONPAI
     </p>
-</aside>
-    </article>
 
-    <div class="desk-pen" aria-hidden="true">
-    <span class="desk-pen__tip"></span>
-    <span class="desk-pen__nib"></span>
-    <span class="desk-pen__clip"></span>
-    <span class="desk-pen__knock"></span>
-</div>
+    <p class="about-content__copyright">
+        © 2026 HIROUKONPAI
+    </p>
 
-<div class="desk-coaster" aria-hidden="true"></div>
+    
 
-<div class="desk-coffee" aria-hidden="true">
-    <div class="desk-coffee__surface">
-    <span class="desk-coffee__heart" aria-hidden="true"></span>
-</div>
-</div>
-</div>
+</footer>
 
-
+    </div>
 
 </section>
 

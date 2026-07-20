@@ -3865,3 +3865,375 @@ body {
     line-height: 1;
     white-space: nowrap;
 }
+
+/* =========================
+   Simple About Page
+========================= */
+
+.about-content {
+    width: min(100%, 320px);
+    margin: 24px auto 0;
+
+    color: #25211e;
+    text-align: center;
+}
+
+.about-content__intro {
+    padding: 18px 20px;
+
+    background: #fffdf8;
+    border: 1.5px solid rgba(92, 74, 61, 0.35);
+    border-radius: 10px;
+
+    box-shadow:
+        4px 4px 0 rgba(92, 74, 61, 0.10);
+}
+
+.about-content__intro .about-content__lead {
+    margin-bottom: 0;
+}
+
+.about-content__heading {
+    margin: 0;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+}
+
+.about-content__lead {
+    margin: 14px 0 22px;
+
+    color: #9a8069;
+
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.about-content__list {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+
+    width: 100%;
+
+    margin: 22px 0 0;
+    padding: 10px 4px;
+
+    background: #5c4a3d;
+    border: 2px solid #5c4a3d;
+    border-radius: 4px;
+
+    box-shadow:
+        3px 3px 0 rgba(92, 74, 61, 0.12);
+
+    overflow: hidden;
+    list-style: none;
+}
+
+.about-content__list::before,
+.about-content__list::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+    left: 6px;
+    right: 6px;
+
+    height: 4px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #f8f2e8 0 7px,
+            transparent 7px 13px
+        );
+
+    pointer-events: none;
+}
+
+.about-content__list::before {
+    top: 2px;
+}
+
+.about-content__list::after {
+    bottom: 2px;
+}
+
+.about-content__list li {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+    padding: 11px 5px;
+
+    background: #fffdf8;
+    border: 1px solid rgba(92, 74, 61, 0.28);
+
+    text-align: center;
+}
+
+.about-content__credit-text {
+    display: block;
+
+    color: #5f564a;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.about-content__meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+    gap: 16px;
+
+    margin-top: 24px;
+
+    text-align: center;
+}
+
+.about-content__meta p {
+    margin: 5px 0 0;
+
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.about-content__label {
+    display: block;
+
+    color: #a26c42;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+}
+
+.about-content__movie-data {
+    margin-top: 20px;
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+.about-content__tmdb-link {
+    display: block;
+    width: fit-content;
+
+    margin: 8px auto 0;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.about-content__tmdb-logo {
+    display: block;
+    width: 68px;
+    height: auto;
+}
+
+.about-content__tmdb-notice {
+    max-width: 270px;
+
+    margin: 10px auto 0;
+
+    color: #8b8174;
+
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+}
+
+.about-content__creator {
+    margin-top: 22px;
+    padding-top: 0;
+
+    border-top: 0;
+
+    text-align: center;
+}
+
+.about-content__creator-name {
+    margin: 8px 0 0;
+
+    color: #25211e;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.about-content__copyright {
+    margin: 8px 0 0;
+
+    color: #8b8174;
+
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+}
+
+/* =========================
+   About - Dark Cinema
+========================= */
+
+.start-card--about {
+    color: #f4ecdf;
+    background: #191614;
+    border: 1px solid #3c342e;
+
+    box-shadow:
+        inset 0 0 55px rgba(0, 0, 0, 0.22),
+        0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Projector logo */
+
+.start-card--about .cinema-logo__projector {
+    color: #f4ecdf;
+}
+
+.start-card--about .cinema-logo__reel {
+    background:
+        radial-gradient(
+            circle,
+            transparent 0 3px,
+            currentColor 4px 5px,
+            transparent 6px
+        ),
+        #191614;
+}
+
+.start-card--about .cinema-logo__projector-body {
+    background: #191614;
+}
+
+.start-card--about .cinema-logo__beam::before {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(224, 185, 111, 0.36),
+            rgba(224, 185, 111, 0.10)
+        );
+
+    filter: drop-shadow(
+        0 0 12px rgba(224, 185, 111, 0.12)
+    );
+}
+
+.start-card--about .cinema-logo__page {
+    color: #d2a96c;
+}
+
+.start-card--about .cinema-logo__title {
+    color: #fff8eb;
+}
+
+/* Top navigation */
+
+.start-card--about .page-nav a.page-nav__link {
+    color: #f4ecdf;
+}
+
+.start-card--about
+.page-nav a.page-nav__link + a.page-nav__link::before {
+    color: #8c7765;
+}
+
+/* About text outside the white sections */
+
+.start-card--about .about-content {
+    color: #f4ecdf;
+}
+
+.start-card--about .about-content__label {
+    color: #d2a96c;
+}
+
+.start-card--about .about-content__creator-name {
+    color: #fff8eb;
+}
+
+.start-card--about .about-content__tmdb-notice,
+.start-card--about .about-content__copyright {
+    color: #a99b8d;
+}
+
+/* White sections keep their current dark lettering */
+
+.start-card--about .about-content__intro,
+.start-card--about .about-content__list {
+    color: #25211e;
+}
+
+/* =========================
+   About - Clapperboard Meta
+========================= */
+
+.start-card--about .about-content__meta {
+    position: relative;
+
+    gap: 0;
+
+    margin-top: 32px;
+    padding: 17px 8px 11px;
+
+    color: #25211e;
+    background: #fffdf8;
+
+    border: 2px solid #5c4a3d;
+    border-radius: 3px;
+
+    box-shadow:
+        3px 4px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* Clapper stick */
+
+.start-card--about .about-content__meta::before {
+    content: "";
+
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: -10px;
+
+    height: 14px;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #5c4a3d 0 12px,
+            #f4ecdf 12px 24px
+        );
+
+    border: 2px solid #5c4a3d;
+    border-radius: 2px;
+
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+}
+
+/* Center divider */
+
+.start-card--about .about-content__meta > div {
+    padding: 2px 8px;
+}
+
+.start-card--about
+.about-content__meta > div + div {
+    border-left: 2px solid #5c4a3d;
+}
+
+.start-card--about .about-content__meta p {
+    color: #25211e;
+}
+
+.start-card--about
+.about-content__meta .about-content__label {
+    color: #a26c42;
+}

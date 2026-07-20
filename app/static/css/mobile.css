@@ -979,3 +979,20 @@
 .page-nav.page-nav--bottom {
     margin-top: -56px;
 }
+
+/* About dark cinema navigation */
+
+.start-card.start-card--about
+.page-nav a.page-nav__link {
+    color: #f4ecdf;
+}
+
+.start-card.start-card--about
+.page-nav a.page-nav__link:hover {
+    color: #d2a96c;
+}
+
+.start-card.start-card--about
+.page-nav a.page-nav__link + a.page-nav__link::before {
+    color: #8c7765;
+}
