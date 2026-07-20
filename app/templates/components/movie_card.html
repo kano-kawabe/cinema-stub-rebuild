@@ -44,13 +44,17 @@
     </a>
 
     <form
-        method="post"
-        action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+    method="post"
+    action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+    class="movie-card__delete-form"
+>
+    <button
+        type="submit"
+        class="movie-card__delete-button"
     >
-        <button type="submit">
-            DELETE
-        </button>
-    </form>
+        DELETE
+    </button>
+</form>
 
 </div>
 

@@ -213,6 +213,58 @@ document.querySelectorAll(".favorite-button").forEach((button) => {
     });
 });
 
+// =========================
+// Ticket Delete Effect
+// =========================
+
+document.querySelectorAll(".movie-card__delete-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (form.dataset.isDeleting === "true") {
+            return;
+        }
+
+        const card = form.closest(".movie-card");
+        const deleteButton = form.querySelector(
+            ".movie-card__delete-button"
+        );
+
+        if (!card || !deleteButton) {
+            form.submit();
+            return;
+        }
+
+        form.dataset.isDeleting = "true";
+        deleteButton.disabled = true;
+
+        const paperPieces = document.createElement("span");
+        paperPieces.classList.add("ticket-delete-pieces");
+        paperPieces.setAttribute("aria-hidden", "true");
+
+        for (let index = 1; index <= 3; index += 1) {
+            const piece = document.createElement("span");
+
+            piece.classList.add(
+                "ticket-delete-pieces__piece",
+                `ticket-delete-pieces__piece--${index}`
+            );
+
+            paperPieces.appendChild(piece);
+        }
+
+        card.appendChild(paperPieces);
+
+        window.requestAnimationFrame(() => {
+            card.classList.add("is-deleting");
+        });
+
+        window.setTimeout(() => {
+            form.submit();
+        }, 800);
+    });
+});
+
 document.querySelectorAll(".toast-message").forEach((toast) => {
     window.setTimeout(() => {
         toast.classList.add("toast-message--hide");
