@@ -44,6 +44,67 @@ if (editButton) {
     });
 }
 
+// =========================
+// Five Star Effect
+// =========================
+
+document.querySelectorAll(".movie-form__rating-preview").forEach((rating) => {
+    const ratingInputs = rating.querySelectorAll(
+        ".movie-form__rating-input"
+    );
+
+    const stars = Array.from(
+        rating.querySelectorAll(".rating-star")
+    ).reverse();
+
+    stars.forEach((star, index) => {
+        star.style.setProperty("--rating-star-index", index);
+    });
+
+    ratingInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+            if (input.value !== "5") {
+                return;
+            }
+
+            rating.classList.remove("is-five-star-burst");
+
+            const oldSparkles = rating.querySelector(
+                ".five-star-sparkles"
+            );
+
+            oldSparkles?.remove();
+
+            const sparkles = document.createElement("span");
+            sparkles.classList.add("five-star-sparkles");
+            sparkles.setAttribute("aria-hidden", "true");
+
+            for (let index = 1; index <= 8; index += 1) {
+                const sparkle = document.createElement("span");
+
+                sparkle.classList.add(
+                    "five-star-sparkles__piece",
+                    `five-star-sparkles__piece--${index}`
+                );
+
+                sparkle.textContent = "✦";
+                sparkles.appendChild(sparkle);
+            }
+
+            rating.appendChild(sparkles);
+
+            window.requestAnimationFrame(() => {
+                rating.classList.add("is-five-star-burst");
+            });
+
+            window.setTimeout(() => {
+                rating.classList.remove("is-five-star-burst");
+                sparkles.remove();
+            }, 850);
+        });
+    });
+});
+
 document.querySelectorAll(".watch-button").forEach((button) => {
     button.addEventListener("click", (event) => {
         event.preventDefault();

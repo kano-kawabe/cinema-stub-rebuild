@@ -468,6 +468,129 @@ body {
     transform: scale(1.12);
 }
 
+/* =========================
+   Five Star Effect
+========================= */
+
+.movie-form__rating-preview {
+    position: relative;
+}
+
+.movie-form__rating-preview.is-five-star-burst .rating-star {
+    animation: five-star-pop 0.36s ease-out both;
+    animation-delay: calc(var(--rating-star-index) * 0.06s);
+}
+
+.five-star-sparkles {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 150px;
+    height: 58px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.five-star-sparkles__piece {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: #c89a35;
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0;
+    text-shadow: 0 0 5px rgba(200, 154, 53, 0.3);
+}
+
+.is-five-star-burst .five-star-sparkles__piece {
+    animation: five-star-sparkle 0.48s ease-out both;
+    animation-delay: 0.25s;
+}
+
+.five-star-sparkles__piece--1 {
+    --sparkle-x: -64px;
+    --sparkle-y: -23px;
+}
+
+.five-star-sparkles__piece--2 {
+    --sparkle-x: -34px;
+    --sparkle-y: -31px;
+    font-size: 7px;
+}
+
+.five-star-sparkles__piece--3 {
+    --sparkle-x: 0px;
+    --sparkle-y: -27px;
+}
+
+.five-star-sparkles__piece--4 {
+    --sparkle-x: 37px;
+    --sparkle-y: -31px;
+    font-size: 7px;
+}
+
+.five-star-sparkles__piece--5 {
+    --sparkle-x: 66px;
+    --sparkle-y: -20px;
+}
+
+.five-star-sparkles__piece--6 {
+    --sparkle-x: -52px;
+    --sparkle-y: 23px;
+    font-size: 7px;
+}
+
+.five-star-sparkles__piece--7 {
+    --sparkle-x: 18px;
+    --sparkle-y: 27px;
+    font-size: 7px;
+}
+
+.five-star-sparkles__piece--8 {
+    --sparkle-x: 57px;
+    --sparkle-y: 20px;
+}
+
+@keyframes five-star-pop {
+    0% {
+        transform: scale(1);
+        text-shadow: none;
+    }
+
+    45% {
+        transform: scale(1.22) rotate(-4deg);
+        color: #c99a32;
+        text-shadow: 0 0 8px rgba(201, 154, 50, 0.48);
+    }
+
+    100% {
+        transform: scale(1);
+        color: #9a7428;
+        text-shadow: none;
+    }
+}
+
+@keyframes five-star-sparkle {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--sparkle-x)),
+                calc(-50% + var(--sparkle-y))
+            )
+            scale(1.05)
+            rotate(45deg);
+    }
+}
+
 .ticket-stamp {
     position: absolute;
     top: 22px;
