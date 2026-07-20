@@ -356,16 +356,17 @@ if (titleInput && autocompleteResults) {
 // Collection Indicator
 // =========================
 
-// =========================
-// Collection Indicator
-// =========================
-
 const collectionList = document.querySelector(
     ".start-card--collection ul"
 );
 
 if (collectionList) {
+    const collectionSection = collectionList.closest(
+        ".start-card--collection"
+    );
+
     const cards = collectionList.querySelectorAll("li");
+
     const dots = document.querySelectorAll(
         ".collection-indicator__dot"
     );
@@ -374,12 +375,24 @@ if (collectionList) {
         "(max-width: 767px)"
     );
 
+    const previousPageUrl =
+        collectionSection?.dataset.prevUrl || "";
+
+    const nextPageUrl =
+        collectionSection?.dataset.nextUrl || "";
+
+    let activeIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let startedAtFirstCard = false;
+    let startedAtLastCard = false;
+    let isChangingPage = false;
+
     const updateCollectionIndicator = () => {
         const listCenter =
             collectionList.scrollLeft
             + collectionList.clientWidth / 2;
 
-        let activeIndex = 0;
         let shortestDistance = Infinity;
 
         cards.forEach((card, index) => {
@@ -415,6 +428,93 @@ if (collectionList) {
         }
     };
 
+    const moveToPage = (url, openAtLastCard = false) => {
+        if (!url || isChangingPage) {
+            return;
+        }
+
+        isChangingPage = true;
+
+        const destination = new URL(
+            url,
+            window.location.origin
+        );
+
+        if (openAtLastCard) {
+            destination.searchParams.set(
+                "edge",
+                "last"
+            );
+        }
+
+        window.location.href = destination.toString();
+    };
+
+    collectionList.addEventListener(
+        "touchstart",
+        (event) => {
+            if (
+                !mobileCollectionQuery.matches
+                || event.touches.length !== 1
+            ) {
+                return;
+            }
+
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+
+            startedAtFirstCard = activeIndex === 0;
+            startedAtLastCard =
+                activeIndex === cards.length - 1;
+        },
+        { passive: true }
+    );
+
+    collectionList.addEventListener(
+        "touchend",
+        (event) => {
+            if (
+                !mobileCollectionQuery.matches
+                || !event.changedTouches.length
+            ) {
+                return;
+            }
+
+            const touchEndX =
+                event.changedTouches[0].clientX;
+
+            const touchEndY =
+                event.changedTouches[0].clientY;
+
+            const distanceX = touchEndX - touchStartX;
+            const distanceY = touchEndY - touchStartY;
+
+            const isHorizontalSwipe =
+                Math.abs(distanceX) >= 50
+                && Math.abs(distanceX) > Math.abs(distanceY);
+
+            if (!isHorizontalSwipe) {
+                return;
+            }
+
+            if (
+                startedAtLastCard
+                && distanceX < 0
+            ) {
+                moveToPage(nextPageUrl);
+                return;
+            }
+
+            if (
+                startedAtFirstCard
+                && distanceX > 0
+            ) {
+                moveToPage(previousPageUrl, true);
+            }
+        },
+        { passive: true }
+    );
+
     collectionList.addEventListener(
         "scroll",
         updateCollectionIndicator
@@ -425,12 +525,37 @@ if (collectionList) {
         updateCollectionIndicator
     );
 
+    const openRequestedCard = () => {
+        const pageUrl = new URL(
+            window.location.href
+        );
+
+        if (
+            pageUrl.searchParams.get("edge") === "last"
+            && cards.length
+        ) {
+            collectionList.scrollLeft =
+                collectionList.scrollWidth
+                - collectionList.clientWidth;
+
+            pageUrl.searchParams.delete("edge");
+
+            window.history.replaceState(
+                {},
+                "",
+                pageUrl.toString()
+            );
+        }
+
+        updateCollectionIndicator();
+    };
+
     window.addEventListener(
         "load",
-        updateCollectionIndicator
+        openRequestedCard
     );
 
-    updateCollectionIndicator();
+    openRequestedCard();
 }
 
 // =========================

@@ -182,7 +182,7 @@ def collection():
     else:
         movie_rows = all_movie_rows
 
-    per_page = 5
+    per_page = 10
     total_movies = len(movie_rows)
     total_pages = max(
         1,

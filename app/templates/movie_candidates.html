@@ -8,30 +8,34 @@ Choose a Movie
 
 <section class="start-card start-card--candidates">
 
-    <header class="collection-header">
-        <p class="collection-header__eyebrow movie-candidates__eyebrow">
-    SEARCH RESULTS
-</p>
+    <header class="cinema-logo">
+    <div
+        class="cinema-logo__projector"
+        aria-hidden="true"
+    >
+        <span class="cinema-logo__reel cinema-logo__reel--large"></span>
+        <span class="cinema-logo__reel cinema-logo__reel--small"></span>
+        <span class="cinema-logo__projector-body"></span>
+        <span class="cinema-logo__projector-lens"></span>
+        <span class="cinema-logo__projector-leg"></span>
+    </div>
 
-        <h1 class="collection-header__title">
-            Choose a Movie
+    <div class="cinema-logo__beam">
+        <p class="cinema-logo__page">
+            SEARCH RESULTS
+        </p>
+
+        <h1 class="cinema-logo__title">
+            CINEMA STUB
         </h1>
-
-        <p class="collection-header__description">
-    {% if candidate_mode == "watch_list" %}
-        Select a movie to add.
-    {% else %}
-        Select the movie you watched.
-    {% endif %}
-</p>
-
-    </header>
+    </div>
+</header>
 
     <a
     class="movie-candidates__back"
     href="{{ url_for('main.watch_list') if candidate_mode == 'watch_list' else url_for('main.index') }}"
 >
-    ← Back
+    ← BACK
 </a>
 
     {% if movies %}
