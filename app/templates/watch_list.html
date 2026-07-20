@@ -8,16 +8,27 @@ Watch List
 
 <section class="start-card">
 
-<header class="collection-header">
+<header class="cinema-logo">
+    <div
+        class="cinema-logo__projector"
+        aria-hidden="true"
+    >
+        <span class="cinema-logo__reel cinema-logo__reel--large"></span>
+        <span class="cinema-logo__reel cinema-logo__reel--small"></span>
+        <span class="cinema-logo__projector-body"></span>
+        <span class="cinema-logo__projector-lens"></span>
+        <span class="cinema-logo__projector-leg"></span>
+    </div>
 
-    <p class="collection-header__eyebrow">
-        COMING ATTRACTIONS
-    </p>
+    <div class="cinema-logo__beam">
+        <p class="cinema-logo__page">
+            WATCH LIST
+        </p>
 
-    <h1 class="collection-header__title">
-        Watch List
-    </h1>
-
+        <h1 class="cinema-logo__title">
+            CINEMA STUB
+        </h1>
+    </div>
 </header>
 
     <form method="post" class="movie-form movie-form--watch-list">
@@ -30,7 +41,7 @@ Watch List
         id="title"
         type="text"
         name="title"
-        placeholder="🔍 Search for a movie..."
+        placeholder="Search for a movie..."
         required
     >
 <!-- ボタン -->

@@ -734,18 +734,7 @@
     transform: rotate(-8deg);
 }
 
-.start-card.start-card--about .page-nav a.page-nav__link {
-    min-height: 30px;
-    padding: 6px 12px;
 
-    color: #756b60;
-    background: #fffdf8;
-
-    border: 1px solid #d7c9b3;
-    border-radius: 999px;
-
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
-}
 
 .start-card--about .notebook-content__label--movie-data {
     margin-top: 10px;
@@ -794,19 +783,7 @@
     margin-bottom: 0px;
 }
 
-.start-card.start-card--issue .page-nav a.page-nav__link {
-    min-height: 34px;
-    padding: 7px 14px;
-    font-size: 13px;
 
-    color: #756b60;
-    background: #fffdf8;
-
-    border: 1px solid #d7c9b3;
-    border-radius: 999px;
-
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
-}
 
 .start-card--candidates .movie-candidate__poster {
     width: 205px;
@@ -817,4 +794,83 @@
     position: relative;
     left: 50%;
     transform: translateX(-50%);
+}
+
+/* =========================
+   Top Navigation
+========================= */
+
+.start-card--issue .page-nav,
+.start-card--about .page-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+
+    width: 100%;
+    max-width: 300px;
+
+    margin: 0 auto 14px;
+}
+
+.start-card--issue .page-nav a.page-nav__link,
+.start-card--about .page-nav a.page-nav__link {
+    min-height: 30px;
+    position: relative;
+    padding: 6px 0;
+
+    color: #756b60;
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.start-card--issue .page-nav a.page-nav__link + a.page-nav__link::before,
+.start-card--about .page-nav a.page-nav__link + a.page-nav__link::before {
+    content: "│";
+
+    position: absolute;
+    left: 0;
+
+    color: #d7c9b3;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.start-card--issue .page-nav a.page-nav__link:hover,
+.start-card--about .page-nav a.page-nav__link:hover {
+    color: #9d3e49;
+    background: transparent;
+    box-shadow: none;
+
+    transform: translateY(-1px);
+}
+
+/* TOP navigation keeps its natural text widths */
+
+.start-card--issue .page-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+
+    width: auto;
+    max-width: none;
+
+    margin: 0 auto 14px;
+}
+
+.start-card--issue .page-nav a.page-nav__link {
+    padding: 6px 7px;
+}
+
+.start-card--issue .page-nav a.page-nav__link + a.page-nav__link::before {
+    position: static;
+
+    margin-right: 7px;
 }

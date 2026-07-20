@@ -121,7 +121,9 @@ document.querySelectorAll(".favorite-button").forEach((button) => {
         confetti.style.left = `${rect.left + rect.width / 2}px`;
         confetti.style.top = `${rect.top + rect.height / 2}px`;
 
-        const pieceCount = 9;
+        const confettiPieceCount = 9;
+        const heartCount = 5;
+        const pieceCount = confettiPieceCount + heartCount;
 
         for (let index = 0; index < pieceCount; index += 1) {
             const piece = document.createElement("span");
@@ -130,6 +132,13 @@ document.querySelectorAll(".favorite-button").forEach((button) => {
                 "favorite-confetti__piece",
                 `favorite-confetti__piece--${index + 1}`
             );
+
+            if (index >= confettiPieceCount) {
+                piece.classList.add(
+                    "favorite-confetti__piece--heart"
+                );
+                piece.textContent = "♥";
+            }
 
             confetti.appendChild(piece);
         }
