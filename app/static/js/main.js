@@ -468,6 +468,9 @@ const achievementValue = Number(
 
 const achievementNames = {
     10: "FIRST REEL",
+    30: "FEATURE PRESENTATION",
+    50: "SILVER SCREEN",
+    100: "GRAND FINALE",
 };
 
 const achievementMilestones = [10, 30, 50, 100];
