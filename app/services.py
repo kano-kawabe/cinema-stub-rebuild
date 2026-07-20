@@ -12,6 +12,8 @@ from app.db import get_db
 
 
 SEAT_ROWS = "ABCDEFGHIJK"
+ACHIEVEMENT_MILESTONES = (10, 30, 50, 100)
+
 TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
 TMDB_GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
 TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie"
@@ -348,6 +350,92 @@ def get_movies():
         """
     ).fetchall()
 
+def unlock_new_achievements():
+    """新しく条件を満たした鑑賞本数実績を保存する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS achievements (
+            milestone INTEGER PRIMARY KEY
+                CHECK (milestone IN (10, 30, 50, 100)),
+            unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+
+    collection_count = db.execute(
+        """
+        SELECT COUNT(*)
+        FROM movies
+        """
+    ).fetchone()[0]
+
+    unlocked_rows = db.execute(
+        """
+        SELECT milestone
+        FROM achievements
+        """
+    ).fetchall()
+
+    unlocked_milestones = {
+        row["milestone"]
+        for row in unlocked_rows
+    }
+
+    new_achievements = [
+        milestone
+        for milestone in ACHIEVEMENT_MILESTONES
+        if (
+            collection_count >= milestone
+            and milestone not in unlocked_milestones
+        )
+    ]
+
+    for milestone in new_achievements:
+        db.execute(
+            """
+            INSERT INTO achievements (milestone)
+            VALUES (?)
+            """,
+            (milestone,),
+        )
+
+    db.commit()
+
+    return new_achievements
+
+def get_unlocked_achievements():
+    """解除済みの鑑賞本数実績を取得する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS achievements (
+            milestone INTEGER PRIMARY KEY
+                CHECK (milestone IN (10, 30, 50, 100)),
+            unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+
+    db.commit()
+
+    unlocked_rows = db.execute(
+        """
+        SELECT milestone
+        FROM achievements
+        ORDER BY milestone
+        """
+    ).fetchall()
+
+    return {
+        row["milestone"]
+        for row in unlocked_rows
+    }
+
 def search_movies(keyword):
     """正規化した映画タイトルから登録済み映画を検索する。"""
 
@@ -537,3 +625,4 @@ def save_movie_from_watch_list(title):
         rating=3,
         memory="",
     )
+

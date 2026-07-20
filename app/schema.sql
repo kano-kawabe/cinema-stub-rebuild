@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS watch_list;
+DROP TABLE IF EXISTS achievements;
 
 
 CREATE TABLE movies (
@@ -24,4 +25,19 @@ CREATE TABLE watch_list (
     poster_path TEXT,
     release_date TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE watch_list (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    poster_path TEXT,
+    release_date TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE achievements (
+    milestone INTEGER PRIMARY KEY
+        CHECK (milestone IN (10, 30, 50, 100)),
+    unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

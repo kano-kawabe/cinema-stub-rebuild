@@ -452,3 +452,109 @@ if (watchList) {
     updateWatchListIndicator();
 
 }
+
+// =========================
+// Achievement Unlocked
+// =========================
+
+const collectionPage = document.querySelector(
+    ".start-card--collection"
+);
+
+const currentUrl = new URL(window.location.href);
+const achievementValue = Number(
+    currentUrl.searchParams.get("achievement")
+);
+
+const achievementNames = {
+    10: "FIRST REEL",
+};
+
+const achievementMilestones = [10, 30, 50, 100];
+
+if (
+    collectionPage
+    && achievementMilestones.includes(achievementValue)
+) {
+    const achievementEffect = document.createElement("div");
+
+    achievementEffect.classList.add("achievement-effect");
+
+    const achievementName =
+        achievementNames[achievementValue]
+        ?? `${achievementValue} TICKETS`;
+
+    achievementEffect.innerHTML = `
+        <div class="achievement-effect__burst" aria-hidden="true"></div>
+
+        <div
+            class="achievement-effect__card"
+            role="status"
+            aria-live="polite"
+        >
+            <span class="achievement-effect__eyebrow">
+                ACHIEVEMENT
+            </span>
+
+            <strong class="achievement-effect__title">
+                UNLOCKED!
+            </strong>
+
+            <span class="achievement-effect__name">
+                ${achievementName}
+            </span>
+
+            <span class="achievement-effect__count">
+                ${achievementValue} TICKETS
+            </span>
+        </div>
+    `;
+
+    const burst = achievementEffect.querySelector(
+        ".achievement-effect__burst"
+    );
+
+    const particleCount = 12;
+
+    for (
+        let index = 0;
+        index < particleCount;
+        index += 1
+    ) {
+        const particle = document.createElement("span");
+
+        particle.classList.add(
+            "achievement-effect__particle",
+            `achievement-effect__particle--${index + 1}`
+        );
+
+        if (index % 3 === 0) {
+            particle.classList.add(
+                "achievement-effect__particle--star"
+            );
+            particle.textContent = "★";
+        }
+
+        burst.appendChild(particle);
+    }
+
+    document.body.appendChild(achievementEffect);
+
+    currentUrl.searchParams.delete("achievement");
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    window.setTimeout(() => {
+        achievementEffect.classList.add(
+            "achievement-effect--hide"
+        );
+    }, 2200);
+
+    window.setTimeout(() => {
+        achievementEffect.remove();
+    }, 2600);
+}

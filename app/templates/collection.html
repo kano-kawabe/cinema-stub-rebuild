@@ -32,8 +32,17 @@ My Collection
             type="text"
             name="keyword"
             value="{{ keyword }}"
-            placeholder="🔍 Search your tickets..."
+            placeholder="Search your tickets..."
         >
+                <div class="achievement-medals" aria-label="Achievements">
+    {% for milestone in (10, 30, 50, 100) %}
+        <span class="achievement-medal{% if milestone in unlocked_achievements %} achievement-medal--unlocked{% endif %}">
+            <span class="achievement-medal__number">
+                {{ milestone }}
+            </span>
+        </span>
+    {% endfor %}
+</div>
 
     </form>
 

@@ -26,6 +26,8 @@ from app.services import (
     toggle_favorite,
     search_movies, 
     search_tmdb_movies,
+    unlock_new_achievements,
+    get_unlocked_achievements,
 )
 
 def create_barcode(ticket_number):
@@ -130,7 +132,17 @@ def create_movie_from_candidate():
         release_date=release_date,
     )
 
+    new_achievements = unlock_new_achievements()
+
     flash("Added to Collection.", "success")
+
+    if new_achievements:
+        return redirect(
+            url_for(
+                "main.collection",
+                achievement=new_achievements[-1],
+            )
+        )
 
     return redirect(url_for("main.collection"))
 
@@ -161,10 +173,14 @@ def collection():
     keyword = request.args.get("keyword", "").strip()
     page = request.args.get("page", 1, type=int)
 
+    all_movie_rows = get_movies()
+    collection_count = len(all_movie_rows)
+    unlocked_achievements = get_unlocked_achievements()
+
     if keyword:
         movie_rows = search_movies(keyword)
     else:
-        movie_rows = get_movies()
+        movie_rows = all_movie_rows
 
     per_page = 5
     total_movies = len(movie_rows)
@@ -198,6 +214,8 @@ def collection():
         page=page,
         total_pages=total_pages,
         total_movies=total_movies,
+        collection_count=collection_count,
+        unlocked_achievements=unlocked_achievements,
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))
@@ -294,10 +312,20 @@ def watch_to_collection(movie_id):
                 poster_path=movie["poster_path"],
                 release_date=movie["release_date"],
             )
+        
+            new_achievements = unlock_new_achievements()
 
             delete_watch_movie_by_id(movie_id)
 
             flash("Added to Collection.", "success")
+
+            if new_achievements:
+                return redirect(
+                    url_for(
+                        "main.collection",
+                        achievement=new_achievements[-1],
+                    )
+                )
 
             return redirect(url_for("main.collection"))
 
