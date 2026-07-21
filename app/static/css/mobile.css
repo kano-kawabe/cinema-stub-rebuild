@@ -996,3 +996,65 @@
 .page-nav a.page-nav__link + a.page-nav__link::before {
     color: #8c7765;
 }
+
+/* =========================
+   Movie Candidate Film Frame
+========================= */
+
+.start-card--candidates .movie-candidate-list {
+    padding-top: 10px;
+    padding-bottom: 6px;
+}
+
+.start-card--candidates .movie-candidate::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: -9px;
+
+    width: 223px;
+    height: 326px;
+
+    background:
+        radial-gradient(
+            circle,
+            #f8f2e8 0 2px,
+            transparent 2.5px
+        )
+        left 2px top 5px / 8px 14px repeat-y,
+
+        radial-gradient(
+            circle,
+            #f8f2e8 0 2px,
+            transparent 2.5px
+        )
+        right 2px top 5px / 8px 14px repeat-y,
+
+        #5c4a3d;
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 7px 14px rgba(0, 0, 0, 0.14);
+
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.start-card--candidates .movie-candidate__poster,
+.start-card--candidates .movie-candidate__poster-placeholder {
+    position: relative;
+    z-index: 1;
+
+    width: 205px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.start-card--candidates .movie-candidate__content {
+    position: relative;
+    z-index: 1;
+}

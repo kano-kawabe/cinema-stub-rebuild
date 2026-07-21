@@ -2059,6 +2059,7 @@ body {
     padding-top: 6px;
     padding-bottom: 6px;
 }
+
 /* =========================
    Watch List coming soon label
 ========================= */
@@ -3098,16 +3099,20 @@ body {
 }
 
 .movie-form__back {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     width: fit-content;
     margin: 20px auto 0;
+    padding: 6px 8px;
 
     color: #25211e;
 
     font-family: inherit;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 500;
+    line-height: 1;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none;
@@ -4237,3 +4242,4 @@ body {
 .about-content__meta .about-content__label {
     color: #a26c42;
 }
+
