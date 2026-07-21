@@ -144,6 +144,40 @@ document.querySelectorAll(".watch-button").forEach((button) => {
 
             popcorn.appendChild(kernel);
         }
+        const starCount = 3;
+
+        for (let index = 0; index < starCount; index += 1) {
+            const star = document.createElement("span");
+
+            star.classList.add(
+                "popcorn-effect__star",
+                `popcorn-effect__star--${index + 1}`
+            );
+
+            star.textContent = "★";
+            star.setAttribute("aria-hidden", "true");
+
+            popcorn.appendChild(star);
+        }
+
+        const sparkleCount = 6;
+        const sparkles = ["✦", "✧"];
+
+        for (let index = 0; index < sparkleCount; index += 1) {
+            const sparkle = document.createElement("span");
+
+            sparkle.classList.add(
+                "popcorn-effect__sparkle",
+                `popcorn-effect__sparkle--${index + 1}`
+            );
+
+            sparkle.textContent =
+                sparkles[Math.floor(Math.random() * sparkles.length)];
+
+            sparkle.setAttribute("aria-hidden", "true");
+
+            popcorn.appendChild(sparkle);
+        }
 
         document.body.appendChild(popcorn);
 

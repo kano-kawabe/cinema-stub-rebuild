@@ -57,6 +57,11 @@
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 0.22em;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
 .start-card--issue .start-card__title {
@@ -74,16 +79,9 @@
     font-size: 13px;
 }
 
-.start-card--issue .page-nav {
-    justify-content: center;
-}
 
-.start-card--issue .start-card__label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
+
+
 
 .start-card--issue .start-card__label::before,
 .start-card--issue .start-card__label::after {
@@ -267,15 +265,9 @@
     margin: 0 0 12px;
 }
 
-.start-card--collection .collection-search {
-    margin: 0 0 16px;
-}
 
-.start-card--collection .collection-search__input {
-    height: 38px;
-    padding: 0.45rem 0.9rem;
-    font-size: 14px;
-}
+
+
 
 .start-card--collection .movie-card__actions {
     top: -14px;
@@ -361,11 +353,16 @@
     gap: 8px;
 
     position: relative;
+    margin: 0 0 16px;
 }
 
 .start-card--collection .collection-search__input {
     min-width: 0;
     flex: 1 1 auto;
+
+    height: 38px;
+    padding: 0.45rem 0.9rem;
+    font-size: 14px;
 }
 
 .achievement-medals {
@@ -613,18 +610,14 @@
     text-transform: uppercase;
 
     border-radius: 999px;
+    
+    margin: 0;
+    align-self: center;
 }
 
 .watch-list__input-row {
     align-items: center;
 }
-
-.movie-form button.watch-list__add-button {
-    margin: 0;
-    align-self: center;
-}
-
-
 
 /* ========================================
    About
@@ -808,9 +801,7 @@
     font-size: 12px;
 }
 
-.start-card--candidates .movie-candidates__back {
-    margin-bottom: 0px;
-}
+
 
 
 
@@ -892,6 +883,8 @@
     max-width: none;
 
     margin: 8 auto 16px;
+
+    justify-content: center;
 }
 
 .start-card--issue .page-nav a.page-nav__link {
@@ -993,6 +986,8 @@
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
+
+    margin-bottom: 0px;
 }
 
 .start-card.start-card--about
