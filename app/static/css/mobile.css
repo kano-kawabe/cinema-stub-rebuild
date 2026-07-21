@@ -341,7 +341,7 @@
 
     border-radius: 999px;
 
-    background: #d4c7b6;
+    background: rgba(37, 33, 30, 0.20);
 
     transition: all 0.25s ease;
 }
@@ -349,22 +349,31 @@
 .collection-indicator__dot.is-active {
     width: 24px;
 
-    background: #9c7b2f;
+    background: #25211e;
 }
 
-/* Achievement medals：仮表示 */
+/* Achievement medals */
 .start-card--collection .collection-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
     position: relative;
 }
 
+.start-card--collection .collection-search__input {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
 .achievement-medals {
-    position: absolute;
-    right: 8px;
-    bottom: -20px;
+    position: static;
 
     display: flex;
     align-items: center;
-    gap: 6px;
+    flex: 0 0 auto;
+    gap: 4px;
 }
 
 .achievement-medal {
@@ -377,7 +386,8 @@
     align-items: center;
     justify-content: center;
 
-    color: #d8cdbd;
+    color: #5f564d;
+    opacity: 0.58;
 }
 
 /* リボン */
@@ -411,7 +421,7 @@
 
     box-sizing: border-box;
 
-    background: #f8f2e8;
+    background: #fffdf8;
     border: 2px solid currentColor;
     border-radius: 50%;
 }
@@ -426,26 +436,26 @@
     font-size: 7px;
     font-weight: 700;
     line-height: 1;
-    color: #b9ab96;
+    color: currentColor;
 }
 
 /* 達成済み */
 .achievement-medal--unlocked {
-    color: #b08d57;
+    color: #a67c22;
+    opacity: 1;
 }
 
 .achievement-medal--unlocked::after {
-    background: #b08d57;
+    background: #a67c22;
 }
 
 .achievement-medal--unlocked .achievement-medal__number {
-    color: #fff8ed;
+    color: #fffdf8;
 }
 
-/* 達成済みメダルのピンクリボン */
 .achievement-medal--unlocked::before {
-    background: #c58b96;
-    box-shadow: 7px 1px 0 #c58b96;
+    background: currentColor;
+    box-shadow: 7px 1px 0 currentColor;
 }
 
 /* ========================================
@@ -762,6 +772,14 @@
     padding-top: 28px;
 }
 
+.start-card--candidates .cinema-logo {
+    margin-bottom: 0;
+}
+
+.start-card--candidates .movie-form__back {
+    margin-bottom: 12px;
+}
+
 .start-card--candidates .collection-header {
     margin-bottom: 8px;
 }
@@ -1032,7 +1050,7 @@
         )
         right 2px top 5px / 8px 14px repeat-y,
 
-        #5c4a3d;
+        #25211e;
 
     border-radius: 3px;
 
@@ -1043,15 +1061,30 @@
     pointer-events: none;
 }
 
+/* 複数候補：元の位置計算を維持 */
 .start-card--candidates .movie-candidate__poster,
 .start-card--candidates .movie-candidate__poster-placeholder {
     position: relative;
     z-index: 1;
 
     width: 205px;
-    left: 50%;
 
+    left: 50%;
     transform: translateX(-50%);
+}
+
+/* 1枚だけ：広い候補枠の中央へ配置 */
+.start-card--candidates
+.movie-candidate-list--single
+.movie-candidate__poster,
+.start-card--candidates
+.movie-candidate-list--single
+.movie-candidate__poster-placeholder {
+    margin-right: auto;
+    margin-left: auto;
+
+    left: auto;
+    transform: none;
 }
 
 .start-card--candidates .movie-candidate__content {

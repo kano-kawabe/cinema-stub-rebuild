@@ -1629,6 +1629,83 @@ body {
 }
 
 /* =========================
+   Collection Ticket Colors
+========================= */
+
+.start-card--collection .movie-card {
+    color: #25211e;
+    border-color: rgba(37, 33, 30, 0.18);
+}
+
+/* Favoriteでもカード全体は同じ紙と枠を保つ */
+.start-card--collection .movie-card--favorite {
+    border-color: rgba(37, 33, 30, 0.18);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* EDIT・DELETE */
+.start-card--collection .movie-card__actions {
+    opacity: 1;
+}
+
+.start-card--collection .movie-card__actions a,
+.start-card--collection .movie-card__actions button {
+    color: rgba(37, 33, 30, 0.58);
+}
+
+/* Favoriteハート */
+.start-card--collection
+.movie-card__actions
+.movie-card__favorite-button {
+    width: 20px;
+    height: 20px;
+
+    color: rgba(37, 33, 30, 0.28);
+    line-height: 1;
+}
+
+.movie-card__favorite-icon {
+    width: 18px;
+    height: 18px;
+
+    display: block;
+    overflow: visible;
+}
+
+.start-card--collection
+.movie-card__actions
+.movie-card__favorite-button--active {
+    color: #9d3e49;
+}
+
+/* 半券内の補助文字 */
+.start-card--collection .movie-card__admit {
+    color: rgba(37, 33, 30, 0.68);
+}
+
+.start-card--collection .movie-card__date {
+    color: rgba(37, 33, 30, 0.72);
+}
+
+.start-card--collection .movie-card__memory-label {
+    color: #25211e;
+}
+
+/* 星はメダルと同じゴールド */
+.start-card--collection .movie-card__rating {
+    color: #a67c22;
+}
+
+/* 切り取り線と券番号 */
+.start-card--collection .movie-card__stub {
+    border-top-color: rgba(37, 33, 30, 0.28);
+}
+
+.start-card--collection .movie-card__stub-details {
+    color: rgba(37, 33, 30, 0.58);
+}
+
+/* =========================
    Ticket Delete Effect
 ========================= */
 
@@ -2089,6 +2166,59 @@ body {
 
 .watch-card__actions form {
     margin: 0;
+}
+
+/* =========================
+   Watch List Colors
+========================= */
+
+.watch-card {
+    color: #25211e;
+    border-color: rgba(37, 33, 30, 0.18);
+}
+
+/* COMING SOON */
+.watch-card .movie-card__admit {
+    color: rgba(37, 33, 30, 0.58);
+}
+
+/* 公開日 */
+.watch-card__release-year {
+    color: rgba(37, 33, 30, 0.58);
+}
+
+/* ADD・Issue Ticketを同じバーガンディへ */
+.watch-list__add-button,
+.movie-form button.watch-list__add-button,
+.watch-card__watched {
+    color: #fffdf8;
+    background: #9d3e49;
+    border-color: #9d3e49;
+}
+
+/* Removeは補助操作なのでチャコールへ */
+.watch-card__delete {
+    color: rgba(37, 33, 30, 0.68);
+    background: transparent;
+    border-color: rgba(37, 33, 30, 0.28);
+}
+
+.watch-card__delete::before {
+    border-color: rgba(37, 33, 30, 0.24);
+}
+
+/* hover */
+.watch-list__add-button:hover,
+.movie-form button.watch-list__add-button:hover,
+.watch-card__watched:hover {
+    background: #842f3a;
+    border-color: #842f3a;
+}
+
+.watch-card__delete:hover {
+    color: #25211e;
+    background: rgba(37, 33, 30, 0.05);
+    border-color: rgba(37, 33, 30, 0.48);
 }
 
 .about-section {
@@ -3058,12 +3188,40 @@ body {
 /* 真ん中になる */
 .movie-candidate-list--single {
     justify-content: center;
+    overflow-x: hidden;
+    padding-bottom: 6px;
 }
 
 .movie-candidate-list::before,
 .movie-candidate-list::after {
     content: "";
     flex: 0 0 calc((100% - min(68vw, 220px)) / 2);
+}
+
+/* 複数候補用の左右スペースを、1枚時は作らない */
+.movie-candidate-list--single::before,
+.movie-candidate-list--single::after {
+    content: none;
+    flex: none;
+}
+
+/* 1枚時だけ、候補全体の横幅をページ幅まで広げる */
+.start-card
+.movie-candidate-list--single
+.movie-candidate {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+}
+
+/* Issue Ticketボタンと同じ横幅 */
+.movie-candidate-list--single
+.movie-candidate__select {
+    display: block;
+
+    width: 82%;
+    margin: 4px auto 0;
 }
 
 /* シンプルなボタン */
@@ -3134,6 +3292,10 @@ body {
     gap: 8px;
 
     margin: 20px 0 28px;
+}
+
+.movie-candidate-indicator--single {
+    display: none;
 }
 
 .movie-candidate-indicator__dot {
@@ -3250,6 +3412,50 @@ body {
     font-size: 18px;
     font-weight: 700;
     line-height: 1.35;
+}
+
+/* =========================
+   Movie Candidate Colors
+========================= */
+
+/* BACK */
+.start-card--candidates .movie-candidates__back {
+    color: rgba(37, 33, 30, 0.72);
+}
+
+.start-card--candidates .movie-candidates__back:hover {
+    color: #9d3e49;
+}
+
+/* 公開日・上映時間 */
+.start-card--candidates .movie-candidate__year {
+    color: rgba(37, 33, 30, 0.58);
+}
+
+/* 選択ボタン */
+.start-card--candidates .movie-candidate__select {
+    color: #fffdf8;
+    background: #8F3F46;
+}
+
+.start-card--candidates .movie-candidate__select:hover {
+    background: #842f3a;
+    box-shadow: 0 8px 16px rgba(157, 62, 73, 0.25);
+}
+
+/* ページ位置 */
+.start-card--candidates .movie-candidate-indicator__dot {
+    background: rgba(37, 33, 30, 0.20);
+}
+
+.start-card--candidates .movie-candidate-indicator__dot.is-active {
+    background: #25211e;
+}
+
+/* SELECTEDスタンプ */
+.start-card--candidates .movie-candidate::after {
+    color: #9d3e49;
+    border-color: #9d3e49;
 }
 
 .movie-candidate__year {

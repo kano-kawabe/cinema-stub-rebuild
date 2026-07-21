@@ -31,13 +31,6 @@ Choose a Movie
     </div>
 </header>
 
-    <a
-    class="movie-candidates__back"
-    href="{{ url_for('main.watch_list') if candidate_mode == 'watch_list' else url_for('main.index') }}"
->
-    ← BACK
-</a>
-
     {% if movies %}
 
         <ul class="movie-candidate-list{% if movies|length == 1 %} movie-candidate-list--single{% endif %}">
@@ -136,8 +129,7 @@ Choose a Movie
 
         </ul>
 
-        <div class="movie-candidate-indicator">
-
+<div class="movie-candidate-indicator{% if movies|length == 1 %} movie-candidate-indicator--single{% endif %}">
     {% for movie in movies %}
 
         <span
@@ -154,7 +146,18 @@ Choose a Movie
             映画の候補が見つかりませんでした。
         </p>
 
-    {% endif %}
+        {% endif %}
+
+    <a
+        class="movie-form__back"
+        href="{{ url_for('main.watch_list') if candidate_mode == 'watch_list' else url_for('main.index') }}"
+    >
+        {% if candidate_mode == "watch_list" %}
+            ← WATCH LIST
+        {% else %}
+            ← ISSUE TICKET
+        {% endif %}
+    </a>
 
 </section>
 
