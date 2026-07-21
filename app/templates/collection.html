@@ -41,6 +41,8 @@ My Collection
     </div>
 </header>
 
+{% include "components/top_nav.html" %}
+
     <form
         method="get"
         class="collection-search"
@@ -89,23 +91,6 @@ My Collection
     {% endif %}
 
 
-    <div class="page-nav page-nav--bottom">
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.index') }}"
-    >
-        Issue Ticket
-    </a>
-    <span class="page-nav__divider">│</span>
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.watch_list') }}"
-    >
-        Watch List
-    </a>
-
-</div>
 </section>
 
 

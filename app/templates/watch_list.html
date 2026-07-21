@@ -31,6 +31,9 @@ Watch List
     </div>
 </header>
 
+{% include "components/top_nav.html" %}
+
+
     <form method="post" class="movie-form movie-form--watch-list">
 
     <div class="movie-form__group">
@@ -172,24 +175,7 @@ Watch List
 
 {% endif %}
 
-<div class="page-nav page-nav--bottom">
 
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.index') }}"
-    >
-        Issue Ticket
-    </a>
-    <span class="page-nav__divider">│</span>
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.collection') }}"
-    >
-        Collection
-    </a>
-
-</div>
 
 
 </section>

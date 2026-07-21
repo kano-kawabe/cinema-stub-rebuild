@@ -833,3 +833,32 @@ if (
         achievementEffect.remove();
     }, 2600);
 }
+
+const aboutLink = document.querySelector("[data-about-transition]");
+const pageTransition = document.querySelector(".page-transition");
+
+if (aboutLink && pageTransition) {
+    aboutLink.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        pageTransition.classList.add("is-active");
+
+        setTimeout(() => {
+            window.location.href = aboutLink.href;
+        }, 600);
+    });
+}
+
+window.addEventListener("pageshow", () => {
+    const pageTransition = document.querySelector(".page-transition");
+
+    if (!pageTransition) return;
+
+    pageTransition.classList.add("is-active");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            pageTransition.classList.remove("is-active");
+        });
+    });
+});

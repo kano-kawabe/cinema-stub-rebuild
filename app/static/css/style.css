@@ -256,7 +256,7 @@ body {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin: 8px 0 12px;
+    margin: 8px 0 16px;
     flex-wrap: nowrap;
 }
 
@@ -4344,14 +4344,17 @@ body {
     color: #fff8eb;
 }
 
-/* Top navigation */
+/* About - Top Navigation */
 
-.start-card--about .page-nav a.page-nav__link {
+.start-card--about .top-nav__link {
     color: #f4ecdf;
 }
 
-.start-card--about
-.page-nav a.page-nav__link + a.page-nav__link::before {
+.start-card--about .top-nav__link:hover {
+    color: #d2a96c;
+}
+
+.start-card--about .top-nav__divider {
     color: #8c7765;
 }
 
@@ -4449,3 +4452,74 @@ body {
     color: #a26c42;
 }
 
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.35s ease;
+}
+
+.page-transition.is-active {
+    opacity: 1;
+}
+
+.start-card--about > * {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: about-content-fade-in 0.8s ease 0.2s forwards;
+}
+
+@keyframes about-content-fade-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   Top Navigation
+================================================== */
+.top-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+
+    margin: 0px 0 14px;
+}
+
+.top-nav__divider {
+    color: rgba(37, 33, 30, 0.25);
+    font-size: 0.7rem;
+    line-height: 1;
+}
+
+.top-nav__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+    padding: 6px 7px;
+
+    color: #25211e;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}

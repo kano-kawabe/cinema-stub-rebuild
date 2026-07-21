@@ -1,0 +1,28 @@
+<nav class="top-nav" aria-label="Main navigation">
+
+    <a
+        class="top-nav__link{% if request.endpoint == 'main.index' %} top-nav__link--active{% endif %}"
+        href="{{ url_for('main.index') }}"
+    >
+        Issue Ticket
+    </a>
+
+    <span class="top-nav__divider" aria-hidden="true">│</span>
+
+    <a
+        class="top-nav__link{% if request.endpoint == 'main.collection' %} top-nav__link--active{% endif %}"
+        href="{{ url_for('main.collection') }}"
+    >
+        Collection
+    </a>
+
+    <span class="top-nav__divider" aria-hidden="true">│</span>
+
+    <a
+        class="top-nav__link{% if request.endpoint == 'main.watch_list' %} top-nav__link--active{% endif %}"
+        href="{{ url_for('main.watch_list') }}"
+    >
+        Watch List
+    </a>
+
+</nav>

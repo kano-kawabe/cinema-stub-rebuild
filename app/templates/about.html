@@ -31,30 +31,7 @@ About
         </div>
     </header>
 
-    <div class="page-nav">
-
-        <a
-            class="page-nav__link"
-            href="{{ url_for('main.index') }}"
-        >
-            Issue Ticket
-        </a>
-
-        <a
-            class="page-nav__link"
-            href="{{ url_for('main.collection') }}"
-        >
-            Collection
-        </a>
-
-        <a
-            class="page-nav__link"
-            href="{{ url_for('main.watch_list') }}"
-        >
-            Watch List
-        </a>
-
-    </div>
+    {% include "components/top_nav.html" %}
 
     <div class="about-content">
 

@@ -838,7 +838,7 @@
     width: 100%;
     max-width: 300px;
 
-    margin: 0 auto 14px;
+    margin: 8 auto 16px;
 }
 
 .start-card--issue .page-nav a.page-nav__link,
@@ -891,7 +891,7 @@
     width: auto;
     max-width: none;
 
-    margin: 0 auto 14px;
+    margin: 8 auto 16px;
 }
 
 .start-card--issue .page-nav a.page-nav__link {
@@ -1093,3 +1093,4 @@
     position: relative;
     z-index: 1;
 }
+

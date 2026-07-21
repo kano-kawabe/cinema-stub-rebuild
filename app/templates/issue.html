@@ -51,29 +51,7 @@ Cinema Stub
     </span>
 </div>
 
-    <div class="page-nav">
-<a
-        class="page-nav__link"
-        href="{{ url_for('main.about') }}" 
-    >  
-    About
-</a>
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.collection') }}"
-    >
-        Collection
-    </a>
-
-    <a
-        class="page-nav__link"
-        href="{{ url_for('main.watch_list') }}"
-    >
-        Watch List
-    </a>
-
-</div>
+    {% include "components/issue_top_nav.html" %}
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
