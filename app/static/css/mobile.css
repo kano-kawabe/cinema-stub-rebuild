@@ -268,10 +268,11 @@
 }
 
 .start-card--collection .collection-search {
-    margin: 0 0 22px;
+    margin: 0 0 16px;
 }
 
 .start-card--collection .collection-search__input {
+    height: 38px;
     padding: 0.45rem 0.9rem;
     font-size: 14px;
 }
@@ -600,8 +601,8 @@
 .movie-form button.watch-list__add-button {
     flex: 0 0 72px;
     width: 72px;
-    height: 42px;
-    min-height: 42px;
+    height: 38px;
+    min-height: 38px;
 
     padding: 0 16px;
 
@@ -777,6 +778,7 @@
 }
 
 .start-card--candidates .movie-form__back {
+    margin-top: 0;
     margin-bottom: 12px;
 }
 
