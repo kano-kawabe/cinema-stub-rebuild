@@ -13,6 +13,7 @@ from flask import (
     g,
 )
 
+from functools import wraps
 from werkzeug.security import check_password_hash
 from datetime import datetime
 
@@ -71,6 +72,16 @@ def load_logged_in_user():
         (user_id,),
     ).fetchone()
 
+def login_required(view):
+    @wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user is None:
+            return redirect(url_for("main.login"))
+
+        return view(**kwargs)
+
+    return wrapped_view
+
 @main.route("/login", methods=("GET", "POST"))
 def login():
     if request.method == "POST":
@@ -118,6 +129,7 @@ def logout():
     return redirect(url_for("main.login"))
 
 @main.route("/movies/autocomplete")
+@login_required
 def autocomplete_movies():
     keyword = request.args.get("q", "").strip()
 
@@ -132,6 +144,7 @@ def autocomplete_movies():
     return jsonify(movies[:8])
 
 @main.route("/", methods=("GET", "POST"))
+@login_required
 def index():
     if request.method == "POST":
         title = request.form["title"].strip()
@@ -173,6 +186,7 @@ def index():
     )
 
 @main.route("/movies/from-candidate", methods=("POST",))
+@login_required
 def create_movie_from_candidate():
     title = request.form["title"].strip()
     poster_path = request.form.get("poster_path", "").strip() or None
@@ -237,6 +251,7 @@ def validate_movie_form(title, watch_date, rating):
     return None
 
 @main.route("/collection")
+@login_required
 def collection():
     keyword = request.args.get("keyword", "").strip()
     page = request.args.get("page", 1, type=int)
@@ -287,6 +302,7 @@ def collection():
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))
+@login_required
 def watch_list():
     if request.method == "POST":
         title = request.form["title"].strip()
@@ -318,6 +334,7 @@ def watch_list():
     )
 
 @main.route("/watch-list/from-candidate", methods=("POST",))
+@login_required
 def create_watch_movie_from_candidate():
     title = request.form["title"].strip()
     poster_path = request.form.get("poster_path", "").strip() or None
@@ -341,6 +358,7 @@ def create_watch_movie_from_candidate():
     "/watch-list/<int:movie_id>/watched",
     methods=("GET", "POST"),
 )
+@login_required
 def watch_to_collection(movie_id):
     watch_movie = get_watch_movie_by_id(movie_id)
 
@@ -403,6 +421,7 @@ def watch_to_collection(movie_id):
     )
 
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
+@login_required
 def delete_movie(movie_id):
     delete_movie_by_id(movie_id)
 
@@ -411,6 +430,7 @@ def delete_movie(movie_id):
     return redirect(url_for("main.collection"))
 
 @main.route("/movies/<int:movie_id>/favorite", methods=("POST",))
+@login_required
 def toggle_movie_favorite(movie_id):
     toggle_favorite(movie_id)
 
@@ -419,6 +439,7 @@ def toggle_movie_favorite(movie_id):
     return redirect(url_for("main.collection"))
 
 @main.route("/watch-list/<int:movie_id>/delete", methods=("POST",))
+@login_required
 def delete_watch_list_movie(movie_id):
     delete_watch_movie_by_id(movie_id)
 
@@ -427,6 +448,7 @@ def delete_watch_list_movie(movie_id):
     return redirect(url_for("main.watch_list"))
 
 @main.route("/movies/<int:movie_id>/edit", methods=("GET", "POST"))
+@login_required
 def edit_movie(movie_id):
     movie = get_movie_by_id(movie_id)
 
@@ -467,5 +489,6 @@ def edit_movie(movie_id):
     )
 
 @main.route("/about")
+@login_required
 def about():
     return render_template("about.html")
