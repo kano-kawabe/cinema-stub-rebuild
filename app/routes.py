@@ -9,8 +9,11 @@ from flask import (
     url_for,
     current_app,
     jsonify,
+    session,
+    g,
 )
 
+from werkzeug.security import check_password_hash
 from datetime import datetime
 
 from app.services import (
@@ -48,6 +51,71 @@ def create_barcode(ticket_number):
     return barcode
 
 main = Blueprint("main", __name__)
+
+@main.before_app_request
+def load_logged_in_user():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        g.user = None
+        return
+
+    from app.db import get_db
+
+    g.user = get_db().execute(
+        """
+        SELECT id, username
+        FROM users
+        WHERE id = ?
+        """,
+        (user_id,),
+    ).fetchone()
+
+@main.route("/login", methods=("GET", "POST"))
+def login():
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        password = request.form["password"]
+
+        from app.db import get_db
+
+        user = get_db().execute(
+            """
+            SELECT id, username, password_hash
+            FROM users
+            WHERE username = ?
+            """,
+            (username,),
+        ).fetchone()
+
+        error = None
+
+        if user is None:
+            error = "Username or password is incorrect."
+        elif not check_password_hash(
+            user["password_hash"],
+            password,
+        ):
+            error = "Username or password is incorrect."
+
+        if error is None:
+            session.clear()
+            session["user_id"] = user["id"]
+
+            return redirect(url_for("main.index"))
+
+        flash(error, "error")
+
+    return render_template("login.html")
+
+
+@main.route("/logout")
+def logout():
+    session.clear()
+
+    flash("Logged out.", "success")
+
+    return redirect(url_for("main.login"))
 
 @main.route("/movies/autocomplete")
 def autocomplete_movies():

@@ -33,3 +33,4 @@ CREATE TABLE achievements (
         CHECK (milestone IN (10, 30, 50, 100)),
     unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+

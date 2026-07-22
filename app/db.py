@@ -2,6 +2,7 @@ import sqlite3
 
 import click
 from flask import current_app, g
+from werkzeug.security import generate_password_hash
 
 
 def get_db():
@@ -97,6 +98,73 @@ def add_favorite_column_command():
 
     click.echo("Added favorite column.")
 
+@click.command("add-users-table")
+def add_users_table_command():
+    """既存データを残したままusersテーブルを追加する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+
+    db.commit()
+
+    click.echo("Added users table.")
+
+@click.command("create-user")
+@click.option(
+    "--username",
+    prompt="Username",
+)
+@click.option(
+    "--password",
+    prompt="Password",
+    hide_input=True,
+    confirmation_prompt=True,
+)
+def create_user_command(username, password):
+    """ログイン用ユーザーを1件作成する。"""
+
+    db = get_db()
+
+    existing_user = db.execute(
+        """
+        SELECT id
+        FROM users
+        WHERE username = ?
+        """,
+        (username,),
+    ).fetchone()
+
+    if existing_user is not None:
+        click.echo("Username already exists.")
+        return
+
+    db.execute(
+        """
+        INSERT INTO users (
+            username,
+            password_hash
+        )
+        VALUES (?, ?)
+        """,
+        (
+            username,
+            generate_password_hash(password),
+        ),
+    )
+
+    db.commit()
+
+    click.echo("Created user.")
 
 def init_app(app):
     """データベース機能をFlaskアプリへ登録する。"""
@@ -104,3 +172,6 @@ def init_app(app):
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
     app.cli.add_command(add_favorite_column_command)
+    app.cli.add_command(add_users_table_command)
+    app.cli.add_command(create_user_command)
+    
