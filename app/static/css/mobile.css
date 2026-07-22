@@ -97,7 +97,7 @@
 .movie-form__group input[type="text"],
 .movie-form__group input[type="date"],
 .movie-form__group textarea {
-    border: 2px solid #25211e;
+    border: 1px solid #25211e;
 }
 
 .movie-form__group input[type="date"] {
@@ -117,7 +117,7 @@
 }
 
 .movie-form button[type="submit"] {
-    width: 82%;
+    width: 100%;
     max-width: none;
 }
 
@@ -270,7 +270,7 @@
 
 
 .start-card--collection .movie-card__actions {
-    top: -14px;
+    top: -6px;
     left: 0;
     right: 0;
 
@@ -420,7 +420,7 @@
     box-sizing: border-box;
 
     background: #fffdf8;
-    border: 2px solid currentColor;
+    border: 1px solid currentColor;
     border-radius: 50%;
 }
 
@@ -439,12 +439,12 @@
 
 /* 達成済み */
 .achievement-medal--unlocked {
-    color: #a67c22;
+    color: #8a6a2a;
     opacity: 1;
 }
 
 .achievement-medal--unlocked::after {
-    background: #a67c22;
+    background: #8a6a2a;
 }
 
 .achievement-medal--unlocked .achievement-medal__number {
@@ -587,7 +587,7 @@
 
     padding: 0.45rem 0.9rem;
 
-    border: 2px solid #25211e;
+    border: 1px solid #25211e;
     border-radius: 999px;
 
     background: #fffdf8;
@@ -976,18 +976,16 @@
     color: #25211e;
     background: transparent;
     border: 0;
-    border-radius: 0;
-    box-shadow: none;
 
-    font-family: inherit;
-    font-size: 9px;
+    font-family: "Oswald", sans-serif;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
     text-decoration: none;
     text-transform: uppercase;
 
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .start-card.start-card--about

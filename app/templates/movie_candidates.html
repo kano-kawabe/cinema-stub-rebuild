@@ -31,6 +31,9 @@ Choose a Movie
     </div>
 </header>
 
+    <div class="filmstrip" aria-hidden="true"></div>
+
+
     {% if movies %}
 
         <ul class="movie-candidate-list{% if movies|length == 1 %} movie-candidate-list--single{% endif %}">
@@ -113,9 +116,9 @@ Choose a Movie
                                 value="{{ form_data['memory'] }}"
                             >
 
-                            <button
-    class="movie-candidate__select"
+                           <button
     type="submit"
+    class="movie-candidate__select movie-form__submit"
 >
     Pick This One
 </button>
@@ -160,5 +163,7 @@ Choose a Movie
     </a>
 
 </section>
+
+
 
 {% endblock %}
