@@ -869,30 +869,41 @@ if (
 }
 
 const aboutLink = document.querySelector("[data-about-transition]");
-const pageTransition = document.querySelector(".page-transition");
+const pageTransition = document.querySelector(
+    ".page-transition"
+);
 
-if (aboutLink && pageTransition) {
-    aboutLink.addEventListener("click", (event) => {
-        event.preventDefault();
+const aboutPage = document.querySelector(
+    ".start-card--about"
+);
 
-        pageTransition.classList.add("is-active");
-
-        setTimeout(() => {
-            window.location.href = aboutLink.href;
-        }, 600);
-    });
-}
-
-window.addEventListener("pageshow", () => {
-    const pageTransition = document.querySelector(".page-transition");
-
-    if (!pageTransition) return;
+const navigateWithFade = (url, delay = 350) => {
+    if (!pageTransition) {
+        window.location.href = url;
+        return;
+    }
 
     pageTransition.classList.add("is-active");
 
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            pageTransition.classList.remove("is-active");
+    window.setTimeout(() => {
+        window.location.href = url;
+    }, delay);
+};
+
+// 他ページからAboutへ入る
+if (!aboutPage) {
+    const aboutLink = document.querySelector(
+        "[data-about-transition]"
+    );
+
+    if (aboutLink) {
+        aboutLink.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            navigateWithFade(
+                aboutLink.href,
+                600
+            );
         });
-    });
-});
+    }
+}
