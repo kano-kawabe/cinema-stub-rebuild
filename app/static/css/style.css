@@ -361,9 +361,9 @@ body {
     transform: translateY(-1px);
 }
 
-.movie-form button[type="submit"]:active {
+/* .movie-form button[type="submit"]:active { 
     transform: translateY(0);
-}
+}*/
 
 .movie-form {
     width: min(100%, 340px);
@@ -4626,4 +4626,73 @@ body {
 .watch-card__delete::before,
 .watch-card__delete::after {
     content: none;
+}
+
+/* =========================
+   Unified Press Feedback
+========================= */
+
+button,
+a,
+input[type="submit"] {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.movie-form button[type="submit"],
+.movie-candidate__select,
+.watch-card__watched,
+.watch-card__delete,
+.movie-card__actions a,
+.movie-card__actions button,
+.page-nav__link,
+.top-nav__link,
+.movie-candidates__back,
+.movie-form__back {
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.1s ease;
+}
+
+.movie-form button[type="submit"]:active,
+.movie-candidate__select:active,
+.watch-card__watched:active,
+.watch-card__delete:active,
+.movie-card__actions a:active,
+.movie-card__actions button:active,
+.page-nav__link:active,
+.top-nav__link:active,
+.movie-candidates__back:active,
+.movie-form__back:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.movie-form button[type="submit"]:active,
+.movie-candidate__select:active,
+.watch-card__watched:active {
+    filter: brightness(0.94);
+}
+
+/* 押下中の色をCinema Stubの赤で統一 */
+
+.movie-card__actions a:active,
+.movie-card__actions button:active,
+.page-nav__link:active,
+.top-nav__link:active,
+.movie-candidates__back:active,
+.movie-form__back:active,
+.watch-card__delete:active {
+    color: #8f3f46;
+    border-color: #8f3f46;
+}
+
+/* 塗りボタンは押下中だけ少し濃い赤 */
+.movie-form button[type="submit"]:active,
+.movie-candidate__select:active,
+.watch-card__watched:active {
+    color: #fffdf8;
+    background-color: #8f3f46;
+    border-color: #8f3f46;
 }
