@@ -461,8 +461,8 @@ def search_movies(keyword, user_id):
         in normalize_movie_title(movie["title"])
     ]
 
-def delete_movie_by_id(movie_id):
-    """指定されたIDの映画をデータベースから削除する。"""
+def delete_movie_by_id(movie_id, user_id):
+    """ログイン中のユーザーの映画だけ削除する。"""
 
     db = get_db()
 
@@ -470,14 +470,18 @@ def delete_movie_by_id(movie_id):
         """
         DELETE FROM movies
         WHERE id = ?
+          AND user_id = ?
         """,
-        (movie_id,),
+        (
+            movie_id,
+            user_id,
+        ),
     )
 
     db.commit()
 
-def get_movie_by_id(movie_id):
-    """指定されたIDの映画を1件取得する。"""
+def get_movie_by_id(movie_id, user_id):
+    """ログイン中のユーザーの映画を1件取得する。"""
 
     db = get_db()
 
@@ -497,12 +501,23 @@ def get_movie_by_id(movie_id):
             created_at
         FROM movies
         WHERE id = ?
+          AND user_id = ?
         """,
-        (movie_id,),
+        (
+            movie_id,
+            user_id,
+        ),
     ).fetchone()
 
-def update_movie(movie_id, title, watch_date, rating, memory):
-    """指定された映画の内容を更新する。"""
+def update_movie(
+    movie_id,
+    user_id,
+    title,
+    watch_date,
+    rating,
+    memory,
+):
+    """ログイン中のユーザーの映画を更新する。"""
 
     db = get_db()
 
@@ -515,6 +530,7 @@ def update_movie(movie_id, title, watch_date, rating, memory):
             rating = ?,
             memory = ?
         WHERE id = ?
+          AND user_id = ?
         """,
         (
             title,
@@ -522,8 +538,10 @@ def update_movie(movie_id, title, watch_date, rating, memory):
             rating,
             memory,
             movie_id,
+            user_id,
         ),
     )
+
     db.commit()
 
 def get_watch_list(user_id):
@@ -546,8 +564,8 @@ def get_watch_list(user_id):
         (user_id,),
     ).fetchall()
 
-def get_watch_movie_by_id(movie_id):
-    """Watch Listから指定された映画を1件取得する。"""
+def get_watch_movie_by_id(movie_id, user_id):
+    """ログイン中のユーザーのWatch Listから1件取得する。"""
 
     db = get_db()
 
@@ -561,12 +579,16 @@ def get_watch_movie_by_id(movie_id):
             created_at
         FROM watch_list
         WHERE id = ?
+          AND user_id = ?
         """,
-        (movie_id,),
+        (
+            movie_id,
+            user_id,
+        ),
     ).fetchone()
 
-def delete_watch_movie_by_id(movie_id):
-    """Watch Listから指定された映画を削除する。"""
+def delete_watch_movie_by_id(movie_id, user_id):
+    """ログイン中のユーザーのWatch Listから削除する。"""
 
     db = get_db()
 
@@ -574,14 +596,18 @@ def delete_watch_movie_by_id(movie_id):
         """
         DELETE FROM watch_list
         WHERE id = ?
+          AND user_id = ?
         """,
-        (movie_id,),
+        (
+            movie_id,
+            user_id,
+        ),
     )
 
     db.commit()
 
-def toggle_favorite(movie_id):
-    """お気に入り状態を切り替える。"""
+def toggle_favorite(movie_id, user_id):
+    """ログイン中のユーザーの映画だけお気に入り状態を切り替える。"""
 
     db = get_db()
 
@@ -593,8 +619,12 @@ def toggle_favorite(movie_id):
             ELSE 1
         END
         WHERE id = ?
+          AND user_id = ?
         """,
-        (movie_id,),
+        (
+            movie_id,
+            user_id,
+        ),
     )
 
     db.commit()

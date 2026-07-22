@@ -365,7 +365,10 @@ def create_watch_movie_from_candidate():
 )
 @login_required
 def watch_to_collection(movie_id):
-    watch_movie = get_watch_movie_by_id(movie_id)
+    watch_movie = get_watch_movie_by_id(
+        movie_id,
+        g.user["id"],
+    )
 
     if watch_movie is None:
         flash("Movie not found in Watch List.", "error")
@@ -407,7 +410,10 @@ def watch_to_collection(movie_id):
         
             new_achievements = unlock_new_achievements()
 
-            delete_watch_movie_by_id(movie_id)
+            delete_watch_movie_by_id(
+                movie_id,
+                g.user["id"],
+            )
 
             flash("Added to Collection.", "success")
 
@@ -429,7 +435,10 @@ def watch_to_collection(movie_id):
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
 @login_required
 def delete_movie(movie_id):
-    delete_movie_by_id(movie_id)
+    delete_movie_by_id(
+        movie_id,
+        g.user["id"],
+    )
 
     flash("Removed from Collection.", "success")
 
@@ -438,7 +447,10 @@ def delete_movie(movie_id):
 @main.route("/movies/<int:movie_id>/favorite", methods=("POST",))
 @login_required
 def toggle_movie_favorite(movie_id):
-    toggle_favorite(movie_id)
+    toggle_favorite(
+        movie_id,
+        g.user["id"],
+    )
 
     flash("Favorite updated.", "success")
 
@@ -447,7 +459,10 @@ def toggle_movie_favorite(movie_id):
 @main.route("/watch-list/<int:movie_id>/delete", methods=("POST",))
 @login_required
 def delete_watch_list_movie(movie_id):
-    delete_watch_movie_by_id(movie_id)
+    delete_watch_movie_by_id(
+        movie_id,
+        g.user["id"],
+    )
 
     flash("Removed from Watch List.", "success")
 
@@ -456,7 +471,10 @@ def delete_watch_list_movie(movie_id):
 @main.route("/movies/<int:movie_id>/edit", methods=("GET", "POST"))
 @login_required
 def edit_movie(movie_id):
-    movie = get_movie_by_id(movie_id)
+    movie = get_movie_by_id(
+        movie_id,
+        g.user["id"],
+    )
 
     if movie is None:
         flash("Movie not found.", "error")
@@ -479,6 +497,7 @@ def edit_movie(movie_id):
         else:
             update_movie(
                 movie_id=movie_id,
+                user_id=g.user["id"],
                 title=title,
                 watch_date=watch_date,
                 rating=int(rating),
