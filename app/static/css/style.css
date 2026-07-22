@@ -4565,7 +4565,8 @@ body {
     justify-content: center;
 
     /* min-height: 30px; */
-    padding: 6px 7px;
+    padding: 6px 3px;
+    white-space: nowrap;
 
     color: #25211e;
     background: transparent;
