@@ -142,14 +142,18 @@ def search_tmdb_movies(title, token):
         "language": "ja-JP",
     }
 
-    response = requests.get(
-        TMDB_SEARCH_URL,
-        headers=headers,
-        params=params,
-        timeout=10,
-    )
+    try:
+        response = requests.get(
+            TMDB_SEARCH_URL,
+            headers=headers,
+            params=params,
+            timeout=10,
+        )
 
-    response.raise_for_status()
+        response.raise_for_status()
+
+    except requests.RequestException:
+        return []
 
     results = response.json().get("results", [])
 
@@ -326,8 +330,8 @@ def save_movie(
 
     db.commit()
 
-def get_movies():
-    """登録済みの映画を新しく登録した順で取得する。"""
+def get_movies(user_id):
+    """ログイン中のユーザーの映画を新しい順で取得する。"""
 
     db = get_db()
 
@@ -346,8 +350,10 @@ def get_movies():
             release_date,
             created_at
         FROM movies
+        WHERE user_id = ?
         ORDER BY id DESC
-        """
+        """,
+        (user_id,),
     ).fetchall()
 
 def unlock_new_achievements():
@@ -436,15 +442,15 @@ def get_unlocked_achievements():
         for row in unlocked_rows
     }
 
-def search_movies(keyword):
-    """正規化した映画タイトルから登録済み映画を検索する。"""
+def search_movies(keyword, user_id):
+    """ログイン中のユーザーの映画をタイトルから検索する。"""
 
     normalized_keyword = normalize_movie_title(keyword)
 
     if not normalized_keyword:
         return []
 
-    movies = get_movies()
+    movies = get_movies(user_id)
 
     return [
         movie

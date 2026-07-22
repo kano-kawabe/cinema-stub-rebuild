@@ -174,4 +174,85 @@ def init_app(app):
     app.cli.add_command(add_favorite_column_command)
     app.cli.add_command(add_users_table_command)
     app.cli.add_command(create_user_command)
-    
+    app.cli.add_command(add_user_columns_command)
+
+@click.command("add-user-columns")
+@click.option(
+    "--username",
+    prompt="Username",
+)
+def add_user_columns_command(username):
+    """既存データを残して、映画データをユーザーへ紐づける。"""
+
+    db = get_db()
+
+    user = db.execute(
+        """
+        SELECT id
+        FROM users
+        WHERE username = ?
+        """,
+        (username,),
+    ).fetchone()
+
+    if user is None:
+        click.echo("User not found.")
+        return
+
+    movie_columns = db.execute(
+        "PRAGMA table_info(movies)"
+    ).fetchall()
+
+    movie_column_names = [
+        column["name"]
+        for column in movie_columns
+    ]
+
+    if "user_id" not in movie_column_names:
+        db.execute(
+            """
+            ALTER TABLE movies
+            ADD COLUMN user_id INTEGER
+            REFERENCES users (id)
+            """
+        )
+
+    watch_list_columns = db.execute(
+        "PRAGMA table_info(watch_list)"
+    ).fetchall()
+
+    watch_list_column_names = [
+        column["name"]
+        for column in watch_list_columns
+    ]
+
+    if "user_id" not in watch_list_column_names:
+        db.execute(
+            """
+            ALTER TABLE watch_list
+            ADD COLUMN user_id INTEGER
+            REFERENCES users (id)
+            """
+        )
+
+    db.execute(
+        """
+        UPDATE movies
+        SET user_id = ?
+        WHERE user_id IS NULL
+        """,
+        (user["id"],),
+    )
+
+    db.execute(
+        """
+        UPDATE watch_list
+        SET user_id = ?
+        WHERE user_id IS NULL
+        """,
+        (user["id"],),
+    )
+
+    db.commit()
+
+    click.echo("Linked existing data to user.")

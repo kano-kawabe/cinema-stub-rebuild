@@ -176,7 +176,7 @@ def index():
                 },
             )
 
-    movies = get_movies()
+    movies = get_movies(g.user["id"])
     today = datetime.now()
 
     return render_template(
@@ -256,12 +256,15 @@ def collection():
     keyword = request.args.get("keyword", "").strip()
     page = request.args.get("page", 1, type=int)
 
-    all_movie_rows = get_movies()
+    all_movie_rows = get_movies(g.user["id"])
     collection_count = len(all_movie_rows)
     unlocked_achievements = get_unlocked_achievements()
 
     if keyword:
-        movie_rows = search_movies(keyword)
+        movie_rows = search_movies(
+            keyword,
+            g.user["id"],
+        )
     else:
         movie_rows = all_movie_rows
 
