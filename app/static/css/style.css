@@ -357,7 +357,7 @@ body {
 }
 
 .movie-form button[type="submit"]:hover {
-    background: #5c211c;
+    background: #7a2e27;
     transform: translateY(-1px);
 }
 
@@ -826,7 +826,7 @@ body {
 
 .watch-card__watched:hover {
     background: #7f353d;
-    box-shadow: 0 6px 14px rgba(143, 63, 70, 0.26);
+    /* box-shadow: 0 6px 14px rgba(143, 63, 70, 0.26); */
 }
 
 .watch-card__delete:hover {
@@ -3466,7 +3466,7 @@ body {
 
     background: #7f353d;
 
-    box-shadow: 0 8px 16px rgba(143, 63, 70, 0.28);
+    /* box-shadow: 0 8px 16px rgba(143, 63, 70, 0.28); */
 }
 
 .movie-candidate__select:active {

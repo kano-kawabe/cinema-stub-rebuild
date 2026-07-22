@@ -280,15 +280,15 @@ def create_ticket_number(movie_id):
 
 
 def save_movie(
+    user_id,
     title,
     watch_date,
     rating,
     memory,
     poster_path=None,
     release_date=None,
-
 ):
-    """入力された映画をデータベースへ保存する。"""
+    """ログイン中のユーザーのCollectionへ映画を保存する。"""
 
     db = get_db()
 
@@ -303,30 +303,32 @@ def save_movie(
     seat = create_seat()
 
     db.execute(
-    """
-    INSERT INTO movies (
-        title,
-        watch_date,
-        rating,
-        memory,
-        ticket_number,
-        seat,
-        poster_path,
-        release_date
+        """
+        INSERT INTO movies (
+            user_id,
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat,
+            poster_path,
+            release_date
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            user_id,
+            title,
+            watch_date,
+            rating,
+            memory,
+            ticket_number,
+            seat,
+            poster_path,
+            release_date,
+        ),
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    """,
-    (
-        title,
-        watch_date,
-        rating,
-        memory,
-        ticket_number,
-        seat,
-        poster_path,
-        release_date,
-    ),
-)
 
     db.commit()
 
@@ -524,8 +526,8 @@ def update_movie(movie_id, title, watch_date, rating, memory):
     )
     db.commit()
 
-def get_watch_list():
-    """Watch Listを新しく追加した順で取得する。"""
+def get_watch_list(user_id):
+    """ログイン中のユーザーのWatch Listを新しい順で取得する。"""
 
     db = get_db()
 
@@ -538,8 +540,10 @@ def get_watch_list():
             release_date,
             created_at
         FROM watch_list
+        WHERE user_id = ?
         ORDER BY id DESC
-        """
+        """,
+        (user_id,),
     ).fetchall()
 
 def get_watch_movie_by_id(movie_id):
@@ -596,24 +600,27 @@ def toggle_favorite(movie_id):
     db.commit()
 
 def save_watch_movie(
+    user_id,
     title,
     poster_path=None,
     release_date=None,
 ):
-    """Watch Listへ映画を追加する。"""
+    """ログイン中のユーザーのWatch Listへ映画を追加する。"""
 
     db = get_db()
 
     db.execute(
         """
         INSERT INTO watch_list (
-        title,
-        poster_path,
-        release_date
-    )
-    VALUES (?, ?, ?)
+            user_id,
+            title,
+            poster_path,
+            release_date
+        )
+        VALUES (?, ?, ?, ?)
         """,
         (
+            user_id,
             title,
             poster_path,
             release_date,

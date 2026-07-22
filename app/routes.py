@@ -206,6 +206,7 @@ def create_movie_from_candidate():
         return redirect(url_for("main.index"))
 
     save_movie(
+        user_id=g.user["id"],
         title=title,
         watch_date=watch_date,
         rating=int(rating),
@@ -329,7 +330,7 @@ def watch_list():
                 },
             )
 
-    movies = get_watch_list()
+    movies = get_watch_list(g.user["id"])
 
     return render_template(
         "watch_list.html",
@@ -348,6 +349,7 @@ def create_watch_movie_from_candidate():
         return redirect(url_for("main.watch_list"))
 
     save_watch_movie(
+        user_id=g.user["id"],
         title=title,
         poster_path=poster_path,
         release_date=release_date,
@@ -394,6 +396,7 @@ def watch_to_collection(movie_id):
             flash(error, "error")
         else:
             save_movie(
+                user_id=g.user["id"],
                 title=title,
                 watch_date=watch_date,
                 rating=int(rating),
