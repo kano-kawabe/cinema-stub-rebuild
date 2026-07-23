@@ -27,7 +27,10 @@
             id="watch_date"
             name="watch_date"
             type="date"
-            value="{{ request.form.get('watch_date', movie.watch_date if movie else '') }}"
+            value="{{ request.form.get(
+    'watch_date',
+    movie.watch_date if movie else today.strftime('%Y-%m-%d')
+) }}"
             required
         >
     </div>
