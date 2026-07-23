@@ -175,6 +175,7 @@ def init_app(app):
     app.cli.add_command(add_users_table_command)
     app.cli.add_command(create_user_command)
     app.cli.add_command(add_user_columns_command)
+    app.cli.add_command(reset_password_command)
 
 @click.command("add-user-columns")
 @click.option(
@@ -256,3 +257,48 @@ def add_user_columns_command(username):
     db.commit()
 
     click.echo("Linked existing data to user.")
+
+@click.command("reset-password")
+@click.option(
+    "--username",
+    prompt="Username",
+)
+@click.option(
+    "--password",
+    prompt="New password",
+    hide_input=True,
+    confirmation_prompt=True,
+)
+def reset_password_command(username, password):
+    """既存ユーザーのパスワードを変更する。"""
+
+    db = get_db()
+
+    user = db.execute(
+        """
+        SELECT id
+        FROM users
+        WHERE username = ?
+        """,
+        (username,),
+    ).fetchone()
+
+    if user is None:
+        click.echo("User not found.")
+        return
+
+    db.execute(
+        """
+        UPDATE users
+        SET password_hash = ?
+        WHERE id = ?
+        """,
+        (
+            generate_password_hash(password),
+            user["id"],
+        ),
+    )
+
+    db.commit()
+
+    click.echo("Password updated.")
