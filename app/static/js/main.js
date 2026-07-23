@@ -534,6 +534,7 @@ if (collectionList) {
     let startedAtFirstCard = false;
     let startedAtLastCard = false;
     let isChangingPage = false;
+    let collectionHeightTimer = null;
 
     const updateCollectionIndicator = () => {
         const listCenter =
@@ -562,18 +563,6 @@ if (collectionList) {
                 index === activeIndex
             );
         });
-        /*
-        if (mobileCollectionQuery.matches) {
-            const activeCard = cards[activeIndex];
-
-            if (activeCard) {
-                collectionList.style.height =
-                    `${activeCard.scrollHeight}px`;
-            }
-        } else {
-            collectionList.style.removeProperty("height");
-        }
-        */
     };
 
     const moveToPage = (url, openAtLastCard = false) => {
@@ -750,6 +739,22 @@ if (watchList) {
         });
 
     };
+
+    window.clearTimeout(collectionHeightTimer);
+
+    collectionHeightTimer = window.setTimeout(() => {
+        if (!mobileCollectionQuery.matches) {
+            collectionList.style.removeProperty("height");
+            return;
+        }
+
+        const activeCard = cards[activeIndex];
+
+        if (activeCard) {
+            collectionList.style.height =
+                `${activeCard.scrollHeight}px`;
+        }
+    }, 180);
 
     watchList.addEventListener(
         "scroll",

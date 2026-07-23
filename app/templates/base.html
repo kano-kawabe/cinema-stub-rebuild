@@ -40,9 +40,9 @@
         {% if messages %}
             <div class="toast-container">
                 {% for category, message in messages %}
-                    <div class="toast-message">
-                        {{ message }}
-                    </div>
+                    <div class="toast-message toast-message--{{ category }}">
+    {{ message }}
+</div>
                 {% endfor %}
             </div>
         {% endif %}

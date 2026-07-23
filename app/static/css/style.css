@@ -1638,16 +1638,23 @@ body {
     animation: toast-in 300ms ease-out forwards;
 }
 
-.toast-message::before {
-    content: "✓";
-
+.toast-message--success::before,
+.toast-message--error::before {
     flex-shrink: 0;
-
-    color: #8a6a2a;
 
     font-size: 14px;
     font-weight: 700;
     line-height: 1;
+}
+
+.toast-message--success::before {
+    content: "✓";
+    color: #8a6a2a;
+}
+
+.toast-message--error::before {
+    content: "!";
+    color: #9d3e49;
 }
 
 .toast-message--hide {
