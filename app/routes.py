@@ -215,7 +215,9 @@ def create_movie_from_candidate():
         release_date=release_date,
     )
 
-    new_achievements = unlock_new_achievements()
+    new_achievements = unlock_new_achievements(
+        g.user["id"]
+    )
 
     flash("Added to Collection.", "success")
 
@@ -259,7 +261,9 @@ def collection():
 
     all_movie_rows = get_movies(g.user["id"])
     collection_count = len(all_movie_rows)
-    unlocked_achievements = get_unlocked_achievements()
+    unlocked_achievements = get_unlocked_achievements(
+        g.user["id"]
+    )
 
     if keyword:
         movie_rows = search_movies(
@@ -408,7 +412,9 @@ def watch_to_collection(movie_id):
                 release_date=movie["release_date"],
             )
         
-            new_achievements = unlock_new_achievements()
+            new_achievements = unlock_new_achievements(
+                g.user["id"]
+            )
 
             delete_watch_movie_by_id(
                 movie_id,

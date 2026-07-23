@@ -50,7 +50,15 @@ CREATE TABLE watch_list (
 
 
 CREATE TABLE achievements (
-    milestone INTEGER PRIMARY KEY
+    user_id INTEGER NOT NULL,
+    milestone INTEGER NOT NULL
         CHECK (milestone IN (10, 30, 50, 100)),
-    unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, milestone),
+
+    CONSTRAINT achievements_user_id_fkey
+        FOREIGN KEY (user_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
 );

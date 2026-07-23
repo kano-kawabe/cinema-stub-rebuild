@@ -142,6 +142,84 @@ def reset_password_command(username, password):
 
     click.echo("Password updated.")
 
+@click.command("migrate-achievements")
+@click.option(
+    "--username",
+    prompt="Username",
+)
+def migrate_achievements_command(username):
+    """achievementsテーブルをユーザー別へ移行する。"""
+
+    db = get_db()
+
+    user = db.execute(
+        """
+        SELECT id
+        FROM users
+        WHERE username = %s
+        """,
+        (username,),
+    ).fetchone()
+
+    if user is None:
+        click.echo("User not found.")
+        return
+
+    existing_milestones = db.execute(
+        """
+        SELECT milestone
+        FROM achievements
+        ORDER BY milestone
+        """
+    ).fetchall()
+
+    milestones = [
+        row["milestone"]
+        for row in existing_milestones
+    ]
+
+    db.execute(
+        """
+        DROP TABLE achievements
+        """
+    )
+
+    db.execute(
+        """
+        CREATE TABLE achievements (
+            user_id INTEGER NOT NULL,
+            milestone INTEGER NOT NULL
+                CHECK (milestone IN (10, 30, 50, 100)),
+            unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (user_id, milestone),
+
+            CONSTRAINT achievements_user_id_fkey
+                FOREIGN KEY (user_id)
+                REFERENCES users (id)
+                ON DELETE CASCADE
+        )
+        """
+    )
+
+    for milestone in milestones:
+        db.execute(
+            """
+            INSERT INTO achievements (
+                user_id,
+                milestone
+            )
+            VALUES (%s, %s)
+            """,
+            (
+                user["id"],
+                milestone,
+            ),
+        )
+
+    db.commit()
+
+    click.echo("Migrated achievements.")
 
 def init_app(app):
     """データベース機能をFlaskアプリへ登録する。"""
@@ -150,3 +228,4 @@ def init_app(app):
     app.cli.add_command(init_db_command)
     app.cli.add_command(create_user_command)
     app.cli.add_command(reset_password_command)
+    app.cli.add_command(migrate_achievements_command)

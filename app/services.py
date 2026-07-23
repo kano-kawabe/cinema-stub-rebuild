@@ -358,33 +358,27 @@ def get_movies(user_id):
         (user_id,),
     ).fetchall()
 
-def unlock_new_achievements():
-    """新しく条件を満たした鑑賞本数実績を保存する。"""
+def unlock_new_achievements(user_id):
+    """ログイン中のユーザーが新しく満たした鑑賞本数実績を保存する。"""
 
     db = get_db()
-
-    db.execute(
-        """
-        CREATE TABLE IF NOT EXISTS achievements (
-            milestone INTEGER PRIMARY KEY
-                CHECK (milestone IN (10, 30, 50, 100)),
-            unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )
-        """
-    )
 
     collection_count = db.execute(
         """
         SELECT COUNT(*) AS collection_count
         FROM movies
-        """
+        WHERE user_id = %s
+        """,
+        (user_id,),
     ).fetchone()["collection_count"]
 
     unlocked_rows = db.execute(
         """
         SELECT milestone
         FROM achievements
-        """
+        WHERE user_id = %s
+        """,
+        (user_id,),
     ).fetchall()
 
     unlocked_milestones = {
@@ -404,39 +398,36 @@ def unlock_new_achievements():
     for milestone in new_achievements:
         db.execute(
             """
-            INSERT INTO achievements (milestone)
-            VALUES (%s)
+            INSERT INTO achievements (
+                user_id,
+                milestone
+            )
+            VALUES (%s, %s)
             """,
-            (milestone,),
+            (
+                user_id,
+                milestone,
+            ),
         )
 
     db.commit()
 
     return new_achievements
 
-def get_unlocked_achievements():
-    """解除済みの鑑賞本数実績を取得する。"""
+
+def get_unlocked_achievements(user_id):
+    """ログイン中のユーザーが解除した鑑賞本数実績を取得する。"""
 
     db = get_db()
-
-    db.execute(
-        """
-        CREATE TABLE IF NOT EXISTS achievements (
-            milestone INTEGER PRIMARY KEY
-                CHECK (milestone IN (10, 30, 50, 100)),
-            unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )
-        """
-    )
-
-    db.commit()
 
     unlocked_rows = db.execute(
         """
         SELECT milestone
         FROM achievements
+        WHERE user_id = %s
         ORDER BY milestone
-        """
+        """,
+        (user_id,),
     ).fetchall()
 
     return {
