@@ -562,7 +562,7 @@ if (collectionList) {
                 index === activeIndex
             );
         });
-
+        /*
         if (mobileCollectionQuery.matches) {
             const activeCard = cards[activeIndex];
 
@@ -573,6 +573,7 @@ if (collectionList) {
         } else {
             collectionList.style.removeProperty("height");
         }
+        */
     };
 
     const moveToPage = (url, openAtLastCard = false) => {

@@ -299,6 +299,7 @@
 }
 
 .start-card--collection ul li {
+    margin-bottom: 0;
     flex: 0 0 100%;
     scroll-snap-align: center;
 }
@@ -339,8 +340,7 @@
 
 .collection-indicator__dot.is-active {
     width: 24px;
-
-    background: #25211e;
+    background: #8a6a2a;
 }
 
 /* Achievement medals */
@@ -1017,13 +1017,23 @@
     padding-bottom: 6px;
 }
 
+.start-card--candidates .movie-candidate {
+    padding: 18px 14px 16px;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 10px;
+
+    box-shadow: none;
+}
+
 .start-card--candidates .movie-candidate::before {
     content: "";
 
     position: absolute;
     z-index: 0;
     left: 50%;
-    top: -9px;
+    top: -6px;
 
     width: 223px;
     height: 326px;
@@ -1047,9 +1057,7 @@
 
     border-radius: 3px;
 
-    box-shadow:
-        0 7px 14px rgba(0, 0, 0, 0.14);
-
+    box-shadow: none;
     transform: translateX(-50%);
     pointer-events: none;
 }
@@ -1080,9 +1088,79 @@
     transform: none;
 }
 
+.start-card--candidates
+.movie-candidate-list:not(.movie-candidate-list--single)
+.movie-candidate {
+    flex: 0 0 280px;
+    width: 280px;
+    min-width: 280px;
+}
+
 .start-card--candidates .movie-candidate__content {
     position: relative;
     z-index: 1;
 }
 
+.movie-candidate.is-selected .movie-candidate__poster,
+.movie-candidate.is-selected .movie-candidate__poster-placeholder,
+.movie-candidate.is-selected::before {
+    animation: candidate-selected-poster 420ms ease-out both;
+}
+
+@keyframes candidate-selected-poster {
+    0% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    22% {
+        transform: translateX(-50%) scale(0.96);
+    }
+
+    58% {
+        transform: translateX(-50%) scale(1.06);
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.movie-candidate-list--single
+.movie-candidate.is-selected
+.movie-candidate__poster,
+.movie-candidate-list--single
+.movie-candidate.is-selected
+.movie-candidate__poster-placeholder {
+    animation: candidate-selected-poster-single 420ms ease-out both;
+}
+
+@keyframes candidate-selected-poster-single {
+    0% {
+        transform: scale(1);
+    }
+
+    22% {
+        transform: scale(0.96);
+    }
+
+    58% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.start-card--collection ul,
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.start-card--collection ul::-webkit-scrollbar,
+.start-card:not(.start-card--collection):not(.start-card--candidates)
+.watch-list::-webkit-scrollbar {
+    display: none;
+}
 
