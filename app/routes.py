@@ -581,6 +581,11 @@ def change_password():
 
     return render_template("change_password.html")
 
+@main.route("/settings")
+@login_required
+def settings():
+    return render_template("settings.html")
+
 @main.route("/about")
 @login_required
 def about():

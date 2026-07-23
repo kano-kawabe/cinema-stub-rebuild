@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+Settings | Cinema Stub
+{% endblock %}
+
+{% block content %}
+
+<section class="start-card start-card--settings">
+
+    <header class="cinema-logo">
+        <div
+            class="cinema-logo__projector"
+            aria-hidden="true"
+        >
+            <span class="cinema-logo__reel cinema-logo__reel--large"></span>
+            <span class="cinema-logo__reel cinema-logo__reel--small"></span>
+            <span class="cinema-logo__projector-body"></span>
+            <span class="cinema-logo__projector-lens"></span>
+            <span class="cinema-logo__projector-leg"></span>
+        </div>
+
+        <div class="cinema-logo__beam">
+            <p class="cinema-logo__page">
+                ACCOUNT
+            </p>
+
+            <h1 class="cinema-logo__title">
+                SETTINGS
+            </h1>
+        </div>
+    </header>
+
+    <div class="settings-menu">
+
+        <a
+            class="settings-menu__link"
+            href="{{ url_for('main.change_password') }}"
+        >
+            CHANGE PASSWORD
+        </a>
+
+        <a
+            class="settings-menu__link settings-menu__link--logout"
+            href="{{ url_for('main.logout') }}"
+        >
+            LOG OUT
+        </a>
+
+    </div>
+
+   <a
+    class="movie-form__back"
+    href="{{ url_for('main.index') }}"
+>
+    ← BACK TO TOP
+</a>
+    </nav>
+
+</section>
+
+{% endblock %}
