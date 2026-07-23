@@ -14,8 +14,12 @@ from flask import (
 )
 
 from functools import wraps
-from werkzeug.security import check_password_hash
+from werkzeug.security import (
+    check_password_hash,
+    generate_password_hash,
+)
 from datetime import datetime
+
 
 from app.services import (
     delete_movie_by_id,
@@ -518,6 +522,64 @@ def edit_movie(movie_id):
         "edit.html",
         movie=movie,
     )
+
+@main.route("/change-password", methods=("GET", "POST"))
+@login_required
+def change_password():
+    if request.method == "POST":
+        current_password = request.form["current_password"]
+        new_password = request.form["new_password"]
+        confirm_password = request.form["confirm_password"]
+
+        from app.db import get_db
+
+        db = get_db()
+
+        user = db.execute(
+            """
+            SELECT password_hash
+            FROM users
+            WHERE id = %s
+            """,
+            (g.user["id"],),
+        ).fetchone()
+
+        error = None
+
+        if not check_password_hash(
+            user["password_hash"],
+            current_password,
+        ):
+            error = "Current password is incorrect."
+        elif len(new_password) < 8:
+            error = "New password must be at least 8 characters."
+        elif new_password != confirm_password:
+            error = "New passwords do not match."
+        elif current_password == new_password:
+            error = "Choose a different password."
+
+        if error is not None:
+            flash(error, "error")
+        else:
+            db.execute(
+                """
+                UPDATE users
+                SET password_hash = %s
+                WHERE id = %s
+                """,
+                (
+                    generate_password_hash(new_password),
+                    g.user["id"],
+                ),
+            )
+
+            db.commit()
+
+            flash("Password updated.", "success")
+
+            return redirect(url_for("main.index"))
+
+    return render_template("change_password.html")
 
 @main.route("/about")
 @login_required
