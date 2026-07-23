@@ -132,15 +132,12 @@ Choose a Movie
 
         </ul>
 
-<div class="movie-candidate-indicator{% if movies|length == 1 %} movie-candidate-indicator--single{% endif %}">
+<div class="collection-indicator">
     {% for movie in movies %}
-
         <span
-            class="movie-candidate-indicator__dot{% if loop.first %} is-active{% endif %}"
+            class="collection-indicator__dot{% if loop.first %} is-active{% endif %}"
         ></span>
-
     {% endfor %}
-
 </div>
 
     {% else %}

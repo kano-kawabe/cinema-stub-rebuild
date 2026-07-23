@@ -514,12 +514,12 @@
     height: 166px;
 }
 
-/* 下部余白 */
+/* 下部余白 
 .start-card:not(.start-card--collection):not(.start-card--candidates)
 .collection-indicator {
     margin-top: 16px;
     margin-bottom: 16px;
-}
+}*/
 
 .start-card .watch-card__title {
     width: 100%;
@@ -773,47 +773,6 @@
     margin-bottom: 12px;
 }
 
-.start-card--candidates .collection-header {
-    margin-bottom: 8px;
-}
-
-.start-card--candidates .collection-header__eyebrow {
-    margin-bottom: 8px;
-
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-}
-
-.start-card--candidates .collection-header__title {
-    margin: 0;
-
-    font-size: 1.7rem;
-    line-height: 1.05;
-}
-
-.start-card--candidates .collection-header__description {
-    margin-top: 4px;
-    margin-bottom: 0;
-
-    font-size: 12px;
-}
-
-
-
-
-
-.start-card--candidates .movie-candidate__poster {
-    width: 205px;
-}
-
-.start-card--candidates .movie-candidate__poster {
-    width: 205px;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
 /* =========================
    Top Navigation
 ========================= */
@@ -1009,91 +968,38 @@
 }
 
 /* =========================
-   Movie Candidate Film Frame
+   Movie Candidate
 ========================= */
 
 .start-card--candidates .movie-candidate-list {
-    padding-top: 10px;
-    padding-bottom: 6px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 6px;
 }
 
 .start-card--candidates .movie-candidate {
+    position: relative;
+
+    flex: 0 0 280px;
+    width: 280px;
+    min-width: 280px;
+
     padding: 18px 14px 16px;
 
     background: #fffdf8;
     border: 1px solid #25211e;
     border-radius: 10px;
-
-    box-shadow: none;
 }
 
-.start-card--candidates .movie-candidate::before {
-    content: "";
-
-    position: absolute;
-    z-index: 0;
-    left: 50%;
-    top: -6px;
-
-    width: 223px;
-    height: 326px;
-
-    background:
-        radial-gradient(
-            circle,
-            #f8f2e8 0 2px,
-            transparent 2.5px
-        )
-        left 2px top 5px / 8px 14px repeat-y,
-
-        radial-gradient(
-            circle,
-            #f8f2e8 0 2px,
-            transparent 2.5px
-        )
-        right 2px top 5px / 8px 14px repeat-y,
-
-        #25211e;
-
-    border-radius: 3px;
-
-    box-shadow: none;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
-/* 複数候補：元の位置計算を維持 */
 .start-card--candidates .movie-candidate__poster,
 .start-card--candidates .movie-candidate__poster-placeholder {
-    position: relative;
-    z-index: 1;
+    display: block;
 
     width: 205px;
+    margin: 0 auto;
 
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-/* 1枚だけ：広い候補枠の中央へ配置 */
-.start-card--candidates
-.movie-candidate-list--single
-.movie-candidate__poster,
-.start-card--candidates
-.movie-candidate-list--single
-.movie-candidate__poster-placeholder {
-    margin-right: auto;
-    margin-left: auto;
-
-    left: auto;
-    transform: none;
-}
-
-.start-card--candidates
-.movie-candidate-list:not(.movie-candidate-list--single)
-.movie-candidate {
-    flex: 0 0 280px;
-    width: 280px;
-    min-width: 280px;
+    position: relative;
+    z-index: 1;
 }
 
 .start-card--candidates .movie-candidate__content {
@@ -1101,66 +1007,17 @@
     z-index: 1;
 }
 
-.movie-candidate.is-selected .movie-candidate__poster,
-.movie-candidate.is-selected .movie-candidate__poster-placeholder,
-.movie-candidate.is-selected::before {
-    animation: candidate-selected-poster 420ms ease-out both;
-}
-
-@keyframes candidate-selected-poster {
-    0% {
-        transform: translateX(-50%) scale(1);
-    }
-
-    22% {
-        transform: translateX(-50%) scale(0.96);
-    }
-
-    58% {
-        transform: translateX(-50%) scale(1.06);
-    }
-
-    100% {
-        transform: translateX(-50%) scale(1);
-    }
-}
-
-.movie-candidate-list--single
-.movie-candidate.is-selected
-.movie-candidate__poster,
-.movie-candidate-list--single
-.movie-candidate.is-selected
-.movie-candidate__poster-placeholder {
-    animation: candidate-selected-poster-single 420ms ease-out both;
-}
-
-@keyframes candidate-selected-poster-single {
-    0% {
-        transform: scale(1);
-    }
-
-    22% {
-        transform: scale(0.96);
-    }
-
-    58% {
-        transform: scale(1.06);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
 .start-card--collection ul,
-.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
+.start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list,
+.start-card--candidates .movie-candidate-list {
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
 
 .start-card--collection ul::-webkit-scrollbar,
 .start-card:not(.start-card--collection):not(.start-card--candidates)
-.watch-list::-webkit-scrollbar {
+.watch-list::-webkit-scrollbar,
+.start-card--candidates .movie-candidate-list::-webkit-scrollbar {
     display: none;
 }
 

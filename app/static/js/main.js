@@ -318,7 +318,10 @@ const candidateList = document.querySelector(".movie-candidate-list");
 if (candidateList) {
 
     const cards = candidateList.querySelectorAll(".movie-candidate");
-    const dots = document.querySelectorAll(".movie-candidate-indicator__dot");
+
+    const dots = document.querySelectorAll(
+        ".start-card--candidates .collection-indicator__dot"
+    );
 
     const updateIndicator = () => {
 
@@ -699,36 +702,34 @@ if (collectionList) {
 // Wacth_list Indicator
 // =========================
 
+// =========================
+// Watch List Indicator
+// =========================
+
 const watchList = document.querySelector(".watch-list");
 
 if (watchList) {
-
     const pages = watchList.querySelectorAll(".watch-list__page");
-    const dots = document.querySelectorAll(
-        ".collection-indicator__dot"
-    );
+
+    const indicator = watchList.nextElementSibling;
+
+    const dots = indicator
+        ? indicator.querySelectorAll(".collection-indicator__dot")
+        : [];
 
     const updateWatchListIndicator = () => {
-
-        const listCenter =
-            watchList.scrollLeft + watchList.clientWidth / 2;
-
         let activeIndex = 0;
         let shortestDistance = Infinity;
 
         pages.forEach((page, index) => {
-
-            const pageCenter =
-                page.offsetLeft + page.offsetWidth / 2;
-
-            const distance =
-                Math.abs(pageCenter - listCenter);
+            const distance = Math.abs(
+                page.offsetLeft - watchList.scrollLeft
+            );
 
             if (distance < shortestDistance) {
                 shortestDistance = distance;
                 activeIndex = index;
             }
-
         });
 
         dots.forEach((dot, index) => {
@@ -737,32 +738,20 @@ if (watchList) {
                 index === activeIndex
             );
         });
-
     };
-
-    window.clearTimeout(collectionHeightTimer);
-
-    collectionHeightTimer = window.setTimeout(() => {
-        if (!mobileCollectionQuery.matches) {
-            collectionList.style.removeProperty("height");
-            return;
-        }
-
-        const activeCard = cards[activeIndex];
-
-        if (activeCard) {
-            collectionList.style.height =
-                `${activeCard.scrollHeight}px`;
-        }
-    }, 180);
 
     watchList.addEventListener(
         "scroll",
+        updateWatchListIndicator,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
         updateWatchListIndicator
     );
 
     updateWatchListIndicator();
-
 }
 
 // =========================

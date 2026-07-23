@@ -160,7 +160,7 @@ Watch List
     {% for movie in movies %}
 
         {% if loop.index0 is divisibleby 2 %}
-            <span class="collection-indicator__dot"></span>
+            <span class="collection-indicator__dot{% if loop.first %} is-active{% endif %}"></span>
         {% endif %}
 
     {% endfor %}
