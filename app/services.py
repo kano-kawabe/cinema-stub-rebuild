@@ -294,10 +294,10 @@ def save_movie(
 
     next_movie_id = db.execute(
         """
-        SELECT COALESCE(MAX(id), 0) + 1
+        SELECT COALESCE(MAX(id), 0) + 1 AS next_id
         FROM movies
         """
-    ).fetchone()[0]
+    ).fetchone()["next_id"]
 
     ticket_number = create_ticket_number(next_movie_id)
     seat = create_seat()
@@ -315,7 +315,7 @@ def save_movie(
             poster_path,
             release_date
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
         (
             user_id,
@@ -352,7 +352,7 @@ def get_movies(user_id):
             release_date,
             created_at
         FROM movies
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         """,
         (user_id,),
@@ -375,10 +375,10 @@ def unlock_new_achievements():
 
     collection_count = db.execute(
         """
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS collection_count
         FROM movies
         """
-    ).fetchone()[0]
+    ).fetchone()["collection_count"]
 
     unlocked_rows = db.execute(
         """
@@ -405,7 +405,7 @@ def unlock_new_achievements():
         db.execute(
             """
             INSERT INTO achievements (milestone)
-            VALUES (?)
+            VALUES (%s)
             """,
             (milestone,),
         )
@@ -469,8 +469,8 @@ def delete_movie_by_id(movie_id, user_id):
     db.execute(
         """
         DELETE FROM movies
-        WHERE id = ?
-          AND user_id = ?
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             movie_id,
@@ -500,8 +500,8 @@ def get_movie_by_id(movie_id, user_id):
             release_date,
             created_at
         FROM movies
-        WHERE id = ?
-          AND user_id = ?
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             movie_id,
@@ -525,12 +525,12 @@ def update_movie(
         """
         UPDATE movies
         SET
-            title = ?,
-            watch_date = ?,
-            rating = ?,
-            memory = ?
-        WHERE id = ?
-          AND user_id = ?
+            title = %s,
+            watch_date = %s,
+            rating = %s,
+            memory = %s
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             title,
@@ -558,7 +558,7 @@ def get_watch_list(user_id):
             release_date,
             created_at
         FROM watch_list
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         """,
         (user_id,),
@@ -578,8 +578,8 @@ def get_watch_movie_by_id(movie_id, user_id):
             release_date,
             created_at
         FROM watch_list
-        WHERE id = ?
-          AND user_id = ?
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             movie_id,
@@ -595,8 +595,8 @@ def delete_watch_movie_by_id(movie_id, user_id):
     db.execute(
         """
         DELETE FROM watch_list
-        WHERE id = ?
-          AND user_id = ?
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             movie_id,
@@ -618,8 +618,8 @@ def toggle_favorite(movie_id, user_id):
             WHEN favorite = 1 THEN 0
             ELSE 1
         END
-        WHERE id = ?
-          AND user_id = ?
+        WHERE id = %s
+          AND user_id = %s
         """,
         (
             movie_id,
@@ -647,7 +647,7 @@ def save_watch_movie(
             poster_path,
             release_date
         )
-        VALUES (?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s)
         """,
         (
             user_id,

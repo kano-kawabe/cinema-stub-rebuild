@@ -16,15 +16,7 @@ def create_app():
         SECRET_KEY=os.getenv("SECRET_KEY"),
         TMDB_TOKEN=os.getenv("TMDB_TOKEN"),
         DEMO_MODE=os.getenv("DEMO_MODE", "false").lower() == "true",
-        DATABASE=os.path.join(
-            app.instance_path,
-            "cinema_stub.db",
-        ),
-    )
-
-    os.makedirs(
-        app.instance_path,
-        exist_ok=True,
+        DATABASE_URL=os.getenv("DATABASE_URL"),
     )
 
     from app import db
@@ -34,20 +26,14 @@ def create_app():
     with app.app_context():
         database = db.get_db()
 
-        movies_table = database.execute(
+        users_table = database.execute(
             """
-            SELECT name
-            FROM sqlite_master
-            WHERE type = 'table'
-              AND name = 'movies'
+            SELECT to_regclass('public.users') AS table_name
             """
         ).fetchone()
 
-        if movies_table is None:
+        if users_table["table_name"] is None:
             db.init_db()
-        
-        if app.config["DEMO_MODE"]:
-            db.seed_demo_db()
 
     from app.routes import main
 

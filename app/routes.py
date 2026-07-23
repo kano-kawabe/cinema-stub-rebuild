@@ -67,7 +67,7 @@ def load_logged_in_user():
         """
         SELECT id, username
         FROM users
-        WHERE id = ?
+        WHERE id = %s
         """,
         (user_id,),
     ).fetchone()
@@ -94,7 +94,7 @@ def login():
             """
             SELECT id, username, password_hash
             FROM users
-            WHERE username = ?
+            WHERE username = %s
             """,
             (username,),
         ).fetchone()
