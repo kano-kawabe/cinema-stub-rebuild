@@ -4813,3 +4813,352 @@ input[type="submit"] {
     transform: translateY(-1px);
 }
 
+/* =========================
+   Double Feature
+========================= */
+
+.start-card--collection .movie-card {
+    position: relative;
+}
+
+.double-feature-effect {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+
+    display: grid;
+    place-items: center;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+.double-feature-effect__stamp {
+    width: min(calc(100% - 32px), 220px);
+    padding: 13px 18px 11px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    color: #9d3e49;
+    background: rgba(255, 253, 248, 0.95);
+
+    border: 4px double currentColor;
+    border-radius: 5px;
+
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 0.12em;
+    text-align: center;
+
+    box-shadow:
+        0 5px 12px rgba(37, 33, 30, 0.10);
+
+    opacity: 0;
+
+    animation:
+        double-feature-stamp-pop
+        1950ms
+        cubic-bezier(0.2, 0.9, 0.3, 1.15)
+        both;
+}
+
+.double-feature-effect__stamp strong {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.double-feature-effect__stamp span {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.double-feature-effect__star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    color: #8a6a2a;
+    font-size: 18px;
+    line-height: 1;
+
+    opacity: 0;
+
+    animation:
+        double-feature-star-pop
+        900ms
+        180ms
+        ease-out
+        both;
+}
+
+.double-feature-effect__star--left {
+    --double-feature-star-x: -138px;
+    --double-feature-star-y: -48px;
+    --double-feature-star-rotate: -35deg;
+}
+
+.double-feature-effect__star--right {
+    --double-feature-star-x: 138px;
+    --double-feature-star-y: -48px;
+    --double-feature-star-rotate: 35deg;
+}
+
+@keyframes double-feature-stamp-pop {
+    0% {
+        opacity: 0;
+        transform:
+            translateY(10px)
+            scale(1.4)
+            rotate(-7deg);
+    }
+
+    32% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(0.92)
+            rotate(-3deg);
+    }
+
+    48% {
+        transform:
+            scale(1.04)
+            rotate(-4deg);
+    }
+
+    76% {
+        opacity: 1;
+        transform:
+            scale(1)
+            rotate(-4deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            scale(0.98)
+            rotate(-4deg);
+    }
+}
+
+@keyframes double-feature-star-pop {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0.3)
+            rotate(0);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--double-feature-star-x)),
+                calc(-50% + var(--double-feature-star-y))
+            )
+            scale(1)
+            rotate(var(--double-feature-star-rotate));
+    }
+}
+
+/* ==================================================
+   Collection - Desktop Layout
+================================================== */
+
+@media (min-width: 768px) {
+    .start-card--collection {
+        width: min(100%, 1440px);
+        padding: 48px clamp(32px, 4vw, 64px);
+
+        border-radius: 0;
+    }
+
+    .start-card--collection .cinema-logo {
+        width: min(100%, 480px);
+        margin: 0 auto;
+    }
+
+    .start-card--collection .collection-search {
+        width: min(100%, 860px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        margin: 4px auto 28px;
+    }
+
+    .start-card--collection .collection-search__input {
+        min-width: 0;
+        height: 44px;
+        padding: 0.6rem 1.1rem;
+    }
+
+    .start-card--collection .achievement-medals {
+        position: static;
+
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 5px;
+    }
+
+    .start-card--collection .achievement-medal {
+        position: relative;
+
+        width: 24px;
+        height: 30px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #5f564d;
+        opacity: 0.58;
+    }
+
+    .start-card--collection .achievement-medal::before {
+        content: "";
+
+        position: absolute;
+        top: 0;
+        left: 5px;
+
+        width: 7px;
+        height: 12px;
+
+        background: currentColor;
+        border-radius: 1px;
+
+        transform: rotate(-12deg);
+        box-shadow: 8px 1px 0 currentColor;
+    }
+
+    .start-card--collection .achievement-medal::after {
+        content: "";
+
+        position: absolute;
+        top: 8px;
+        left: 1px;
+
+        width: 22px;
+        height: 22px;
+
+        box-sizing: border-box;
+
+        background: #fffdf8;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+    }
+
+    .start-card--collection .achievement-medal__number {
+        position: relative;
+        z-index: 1;
+
+        margin-top: 8px;
+
+        color: currentColor;
+        font-size: 7px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .start-card--collection .achievement-medal--unlocked {
+        color: #8a6a2a;
+        opacity: 1;
+    }
+
+    .start-card--collection
+    .achievement-medal--unlocked::after {
+        background: #8a6a2a;
+    }
+
+    .start-card--collection
+    .achievement-medal--unlocked
+    .achievement-medal__number {
+        color: #fffdf8;
+    }
+
+    .start-card--collection > ul {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+
+        margin: 0;
+    }
+
+    .start-card--collection > ul > li {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .start-card--collection > ul > li > .movie-card {
+        height: 100%;
+    }
+
+    .start-card--collection .collection-indicator {
+        display: none;
+    }
+}
+
+body:has(.start-card--collection) {
+    background: var(--color-paper);
+}
+
+@media (min-width: 1000px) {
+    .start-card--collection > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .start-card--collection > ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 18px;
+    }
+
+    .start-card--collection .movie-card__header {
+        margin-bottom: 52px;
+    }
+
+    .start-card--collection .movie-card__header-text {
+        padding-top: 30px;
+    }
+
+    .start-card--collection .movie-card__poster-image,
+    .start-card--collection .movie-card__poster-placeholder {
+        width: 140px;
+        height: 210px;
+    }
+
+    .start-card--collection .movie-card__rating {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -38px;
+
+        margin: 0;
+
+        text-align: center;
+
+        font-size: 24px;
+        letter-spacing: 0.08em;
+    }
+
+    .start-card--collection > ul > li:only-child {
+        width: min(100%, 390px);
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+

@@ -863,6 +863,92 @@ if (
     }, 2600);
 }
 
+// =========================
+// Double Feature
+// =========================
+
+const doubleFeatureMovieId = Number(
+    currentUrl.searchParams.get("double_feature")
+);
+
+if (
+    collectionPage
+    && Number.isInteger(doubleFeatureMovieId)
+    && doubleFeatureMovieId > 0
+) {
+    const doubleFeatureCard = collectionPage.querySelector(
+        `.movie-card[data-movie-id="${doubleFeatureMovieId}"]`
+    );
+
+    currentUrl.searchParams.delete("double_feature");
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    if (doubleFeatureCard) {
+        const showDoubleFeatureEffect = () => {
+            const doubleFeatureEffect =
+                document.createElement("div");
+
+            doubleFeatureEffect.classList.add(
+                "double-feature-effect"
+            );
+
+            doubleFeatureEffect.setAttribute(
+                "role",
+                "status"
+            );
+
+            doubleFeatureEffect.setAttribute(
+                "aria-live",
+                "polite"
+            );
+
+            doubleFeatureEffect.innerHTML = `
+                <span
+                    class="double-feature-effect__star double-feature-effect__star--left"
+                    aria-hidden="true"
+                >
+                    ★
+                </span>
+
+                <div class="double-feature-effect__stamp">
+                    <strong>DOUBLE FEATURE</strong>
+                    <span>2ND WATCH</span>
+                </div>
+
+                <span
+                    class="double-feature-effect__star double-feature-effect__star--right"
+                    aria-hidden="true"
+                >
+                    ★
+                </span>
+            `;
+
+            doubleFeatureCard.appendChild(
+                doubleFeatureEffect
+            );
+
+            window.setTimeout(() => {
+                doubleFeatureEffect.remove();
+            }, 2100);
+        };
+
+        const effectDelay =
+            achievementMilestones.includes(achievementValue)
+                ? 2700
+                : 150;
+
+        window.setTimeout(
+            showDoubleFeatureEffect,
+            effectDelay
+        );
+    }
+}
+
 const aboutLink = document.querySelector("[data-about-transition]");
 const pageTransition = document.querySelector(
     ".page-transition"

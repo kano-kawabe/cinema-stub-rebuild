@@ -1,4 +1,7 @@
-<article class="movie-card{% if movie['favorite'] %} movie-card--favorite{% endif %}">
+<article
+    class="movie-card{% if movie['favorite'] %} movie-card--favorite{% endif %}"
+    data-movie-id="{{ movie['id'] }}"
+>
 
     <div class="movie-card__header">
 

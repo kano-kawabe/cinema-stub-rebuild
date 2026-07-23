@@ -36,6 +36,7 @@ from app.services import (
     search_tmdb_movies,
     unlock_new_achievements,
     get_unlocked_achievements,
+    count_movie_watches,
 )
 
 def create_barcode(ticket_number):
@@ -209,7 +210,13 @@ def create_movie_from_candidate():
         flash(error, "error")
         return redirect(url_for("main.index"))
 
-    save_movie(
+    previous_watch_count = count_movie_watches(
+        user_id=g.user["id"],
+        title=title,
+        release_date=release_date,
+    )
+
+    new_movie_id = save_movie(
         user_id=g.user["id"],
         title=title,
         watch_date=watch_date,
@@ -225,15 +232,24 @@ def create_movie_from_candidate():
 
     flash("Added to Collection.", "success")
 
+    collection_params = {}
+
     if new_achievements:
-        return redirect(
-            url_for(
-                "main.collection",
-                achievement=new_achievements[-1],
-            )
+        collection_params["achievement"] = (
+            new_achievements[-1]
         )
 
-    return redirect(url_for("main.collection"))
+    if previous_watch_count == 1:
+        collection_params["double_feature"] = (
+            new_movie_id
+        )
+
+    return redirect(
+        url_for(
+            "main.collection",
+            **collection_params,
+        )
+    )
 
 def validate_movie_form(title, watch_date, rating):
     """映画登録フォームの入力内容を確認する。"""
@@ -411,7 +427,13 @@ def watch_to_collection(movie_id):
         if error is not None:
             flash(error, "error")
         else:
-            save_movie(
+            previous_watch_count = count_movie_watches(
+                user_id=g.user["id"],
+                title=title,
+                release_date=movie["release_date"],
+            )            
+            
+            new_movie_id = save_movie(
                 user_id=g.user["id"],
                 title=title,
                 watch_date=watch_date,
@@ -432,15 +454,24 @@ def watch_to_collection(movie_id):
 
             flash("Added to Collection.", "success")
 
+            collection_params = {}
+
             if new_achievements:
-                return redirect(
-                    url_for(
-                        "main.collection",
-                        achievement=new_achievements[-1],
-                    )
+                collection_params["achievement"] = (
+                    new_achievements[-1]
                 )
 
-            return redirect(url_for("main.collection"))
+            if previous_watch_count == 1:
+                collection_params["double_feature"] = (
+                    new_movie_id
+                )
+
+            return redirect(
+                url_for(
+                    "main.collection",
+                    **collection_params,
+                )
+            )
 
     return render_template(
         "watch_to_collection.html",

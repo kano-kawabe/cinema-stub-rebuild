@@ -96,14 +96,18 @@ def get_tmdb_runtime(movie_id, token):
         "language": "ja-JP",
     }
 
-    response = requests.get(
-        f"{TMDB_MOVIE_URL}/{movie_id}",
-        headers=headers,
-        params=params,
-        timeout=10,
-    )
+    try:
+        response = requests.get(
+            f"{TMDB_MOVIE_URL}/{movie_id}",
+            headers=headers,
+            params=params,
+            timeout=10,
+        )
 
-    response.raise_for_status()
+        response.raise_for_status()
+
+    except requests.RequestException:
+        return None
 
     movie = response.json()
 
@@ -302,7 +306,7 @@ def save_movie(
     ticket_number = create_ticket_number(next_movie_id)
     seat = create_seat()
 
-    db.execute(
+    saved_movie = db.execute(
         """
         INSERT INTO movies (
             user_id,
@@ -316,6 +320,7 @@ def save_movie(
             release_date
         )
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        RETURNING id
         """,
         (
             user_id,
@@ -328,9 +333,11 @@ def save_movie(
             poster_path,
             release_date,
         ),
-    )
+    ).fetchone()
 
     db.commit()
+
+    return saved_movie["id"]
 
 def get_movies(user_id):
     """ログイン中のユーザーの映画を新しい順で取得する。"""
@@ -357,6 +364,40 @@ def get_movies(user_id):
         """,
         (user_id,),
     ).fetchall()
+
+def count_movie_watches(
+    user_id,
+    title,
+    release_date=None,
+):
+    """同じ作品をCollectionへ登録済みの回数を返す。"""
+
+    normalized_title = normalize_movie_title(title)
+
+    if not normalized_title:
+        return 0
+
+    watch_count = 0
+
+    for movie in get_movies(user_id):
+        if (
+            normalize_movie_title(movie["title"])
+            != normalized_title
+        ):
+            continue
+
+        saved_release_date = movie["release_date"]
+
+        if (
+            release_date
+            and saved_release_date
+            and saved_release_date != release_date
+        ):
+            continue
+
+        watch_count += 1
+
+    return watch_count
 
 def unlock_new_achievements(user_id):
     """ログイン中のユーザーが新しく満たした鑑賞本数実績を保存する。"""
