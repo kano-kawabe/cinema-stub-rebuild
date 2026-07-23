@@ -3401,36 +3401,6 @@ body {
     transform: translateY(-2px);
 }
 
-.movie-candidate-indicator {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-
-    margin: 20px 0 16px;
-}
-
-.movie-candidate-indicator--single {
-    display: none;
-}
-
-.movie-candidate-indicator__dot {
-    width: 8px;
-    height: 8px;
-
-    border-radius: 999px;
-
-    background: #d4c7b6;
-
-    transition: all 0.25s ease;
-}
-
-.movie-candidate-indicator__dot.is-active {
-    width: 24px;
-
-    background: #9c7b2f;
-}
-
 /* Candidate selected effect */
 
 .movie-candidate {
@@ -3591,7 +3561,7 @@ body {
     0% {
         opacity: 0;
         transform:
-            translate(-50%, -50%)
+            translate(-50%, calc(-50% + 14px))
             rotate(-8deg)
             scale(1.35);
     }
@@ -3599,7 +3569,7 @@ body {
     38% {
         opacity: 1;
         transform:
-            translate(-50%, -50%)
+            translate(-50%, calc(-50% + 14px))
             rotate(-8deg)
             scale(0.94);
     }
@@ -3607,7 +3577,7 @@ body {
     65% {
         opacity: 1;
         transform:
-            translate(-50%, -50%)
+            translate(-50%, calc(-50% + 14px))
             rotate(-8deg)
             scale(1);
     }
@@ -3615,7 +3585,7 @@ body {
     100% {
         opacity: 1;
         transform:
-            translate(-50%, -50%)
+            translate(-50%, calc(-50% + 14px))
             rotate(-8deg)
             scale(1);
     }
@@ -4630,18 +4600,41 @@ body {
 }
 
 .filmstrip {
-    height: 10px;
-    margin: 0px 0 14px;
+    display: none;
+    position: relative;
 
-    background: repeating-linear-gradient(
-        -45deg,
-        #26201a,
-        #26201a 8px,
-        #fbf6ec 8px,
-        #fbf6ec 16px
-    );
+    height: 12px;
+    margin: 0 0 14px;
 
-    opacity: 0.85;
+    background: #5f574d;
+
+    overflow: hidden;
+}
+
+.filmstrip::before,
+.filmstrip::after {
+    content: "";
+
+    position: absolute;
+    left: 6px;
+    right: 6px;
+
+    height: 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #f8f2e8 0 8px,
+            transparent 8px 15px
+        );
+}
+
+.filmstrip::before {
+    top: 2px;
+}
+
+.filmstrip::after {
+    bottom: 2px;
 }
 
 .watch-card .movie-card__admit {

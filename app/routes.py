@@ -365,7 +365,12 @@ def create_watch_movie_from_candidate():
 
     flash("Added to Watch List.", "success")
 
-    return redirect(url_for("main.watch_list"))
+    return redirect(
+        url_for(
+            "main.watch_list",
+            added="1",
+        )
+    )
 
 @main.route(
     "/watch-list/<int:movie_id>/watched",

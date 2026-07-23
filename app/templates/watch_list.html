@@ -75,7 +75,9 @@ Watch List
         {% if loop.index0 is divisibleby 2 %}
 <div class="watch-list__page{% if loop.last %} watch-list__page--single{% endif %}">        {% endif %}
 
-            <article class="watch-card">
+            <article
+    class="watch-card{% if request.args.get('added') == '1' and loop.first %} watch-card--just-added{% endif %}"
+>
 
                 
                 <div class="watch-card__poster">
@@ -100,9 +102,16 @@ Watch List
 
                 <div class="watch-card__content">
 
-                    <p class="movie-card__admit">
+                    <div class="watch-card__coming-soon">
+    <p class="movie-card__admit">
         COMING SOON
     </p>
+
+    <span class="watch-card__sparkle watch-card__sparkle--1">★</span>
+    <span class="watch-card__sparkle watch-card__sparkle--2">✦</span>
+    <span class="watch-card__sparkle watch-card__sparkle--3">★</span>
+    <span class="watch-card__sparkle watch-card__sparkle--4">✦</span>
+</div>
 
                     <p class="watch-card__title">
                         {{ movie["title"] }}
