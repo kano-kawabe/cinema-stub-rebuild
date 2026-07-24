@@ -43,18 +43,14 @@ My Collection
 
 {% include "components/top_nav.html" %}
 
+
+
     <form
         method="get"
         class="collection-search"
     >
-        <input
-            class="collection-search__input"
-            type="text"
-            name="keyword"
-            value="{{ keyword }}"
-            placeholder="Search your tickets..."
-        >
-                <a
+
+<a
     class="achievement-trophy-link"
     href="{{ url_for('main.achievements') }}"
     aria-label="Open stamp book"
@@ -64,6 +60,14 @@ My Collection
         aria-hidden="true"
     ></span>
 </a>
+
+        <input
+            class="collection-search__input"
+            type="text"
+            name="keyword"
+            value="{{ keyword }}"
+            placeholder="Search your tickets..."
+        >
 
     </form>
 
