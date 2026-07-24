@@ -54,15 +54,16 @@ My Collection
             value="{{ keyword }}"
             placeholder="Search your tickets..."
         >
-                <div class="achievement-medals" aria-label="Achievements">
-    {% for milestone in (10, 30, 50, 100) %}
-        <span class="achievement-medal{% if milestone in unlocked_achievements %} achievement-medal--unlocked{% endif %}">
-            <span class="achievement-medal__number">
-                {{ milestone }}
-            </span>
-        </span>
-    {% endfor %}
-</div>
+                <a
+    class="achievement-trophy-link"
+    href="{{ url_for('main.achievements') }}"
+    aria-label="Open stamp book"
+>
+    <span
+        class="achievement-trophy"
+        aria-hidden="true"
+    ></span>
+</a>
 
     </form>
 

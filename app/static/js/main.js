@@ -1066,9 +1066,9 @@ if (!aboutPage) {
 
     window.setTimeout(() => {
         launchScreen.classList.add("is-leaving");
-    }, 950);
+    }, 2250);
 
     window.setTimeout(() => {
         launchScreen.remove();
-    }, 1200);
+    }, 2550);
 })();

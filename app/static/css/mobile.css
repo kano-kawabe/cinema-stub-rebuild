@@ -346,7 +346,7 @@
     background: #8a6a2a;
 }
 
-/* Achievement medals */
+/* Collection search */
 .start-card--collection .collection-search {
     display: flex;
     align-items: center;
@@ -364,97 +364,6 @@
     height: 38px;
     padding: 0.45rem 0.9rem;
     font-size: 14px;
-}
-
-.achievement-medals {
-    position: static;
-
-    display: flex;
-    align-items: center;
-    flex: 0 0 auto;
-    gap: 4px;
-}
-
-.achievement-medal {
-    position: relative;
-
-    width: 22px;
-    height: 27px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #5f564d;
-    opacity: 0.58;
-}
-
-/* リボン */
-.achievement-medal::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 5px;
-
-    width: 6px;
-    height: 11px;
-
-    background: currentColor;
-    border-radius: 1px;
-
-    transform: rotate(-12deg);
-    box-shadow: 7px 1px 0 currentColor;
-}
-
-/* 丸いメダル */
-.achievement-medal::after {
-    content: "";
-
-    position: absolute;
-    top: 7px;
-    left: 1px;
-
-    width: 20px;
-    height: 20px;
-
-    box-sizing: border-box;
-
-    background: #fffdf8;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-}
-
-/* 数字 */
-.achievement-medal__number {
-    position: relative;
-    z-index: 1;
-
-    margin-top: 7px;
-
-    font-size: 7px;
-    font-weight: 700;
-    line-height: 1;
-    color: currentColor;
-}
-
-/* 達成済み */
-.achievement-medal--unlocked {
-    color: #8a6a2a;
-    opacity: 1;
-}
-
-.achievement-medal--unlocked::after {
-    background: #8a6a2a;
-}
-
-.achievement-medal--unlocked .achievement-medal__number {
-    color: #fffdf8;
-}
-
-.achievement-medal--unlocked::before {
-    background: currentColor;
-    box-shadow: 7px 1px 0 currentColor;
 }
 
 /* ========================================

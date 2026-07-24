@@ -13,6 +13,7 @@ from app.db import get_db
 
 SEAT_ROWS = "ABCDEFGHIJK"
 ACHIEVEMENT_MILESTONES = (10, 30, 50, 100)
+DOUBLE_FEATURE_ACHIEVEMENT = "double_feature"
 
 TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
 TMDB_GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
@@ -475,6 +476,93 @@ def get_unlocked_achievements(user_id):
         row["milestone"]
         for row in unlocked_rows
     }
+
+def ensure_special_achievements_table():
+    """特殊スタンプ用テーブルを既存DBにも安全に追加する。"""
+    db = get_db()
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS special_achievements (
+            user_id INTEGER NOT NULL,
+            achievement_key TEXT NOT NULL,
+            unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (user_id, achievement_key),
+
+            CONSTRAINT special_achievements_user_id_fkey
+                FOREIGN KEY (user_id)
+                REFERENCES users (id)
+                ON DELETE CASCADE
+        )
+        """
+    )
+    db.commit()
+
+
+def unlock_special_achievement(user_id, achievement_key):
+    """特殊スタンプを未取得の場合だけ保存する。"""
+    ensure_special_achievements_table()
+    db = get_db()
+
+    unlocked = db.execute(
+        """
+        INSERT INTO special_achievements (
+            user_id,
+            achievement_key
+        )
+        VALUES (%s, %s)
+        ON CONFLICT (user_id, achievement_key)
+        DO NOTHING
+        RETURNING achievement_key
+        """,
+        (user_id, achievement_key),
+    ).fetchone()
+
+    db.commit()
+    return unlocked is not None
+
+
+def get_unlocked_special_achievements(user_id):
+    """取得済み特殊スタンプを取得する。"""
+    ensure_special_achievements_table()
+    db = get_db()
+
+    rows = db.execute(
+        """
+        SELECT achievement_key, unlocked_at
+        FROM special_achievements
+        WHERE user_id = %s
+        ORDER BY unlocked_at
+        """,
+        (user_id,),
+    ).fetchall()
+
+    return {
+        row["achievement_key"]: row["unlocked_at"]
+        for row in rows
+    }
+
+def sync_double_feature_achievement(user_id):
+    """過去のCollectionからDOUBLE FEATURE取得済みか確認する。"""
+    unlocked = get_unlocked_special_achievements(user_id)
+
+    if DOUBLE_FEATURE_ACHIEVEMENT in unlocked:
+        return False
+
+    for movie in get_movies(user_id):
+        watch_count = count_movie_watches(
+            user_id=user_id,
+            title=movie["title"],
+            release_date=movie["release_date"],
+        )
+
+        if watch_count >= 2:
+            return unlock_special_achievement(
+                user_id,
+                DOUBLE_FEATURE_ACHIEVEMENT,
+            )
+
+    return False
 
 def search_movies(keyword, user_id):
     """ログイン中のユーザーの映画をタイトルから検索する。"""

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Stamp Book
+{% endblock %}
+
+{% block content %}
+
+<section class="start-card start-card--achievements">
+
+    <header class="cinema-logo">
+        <div
+            class="cinema-logo__projector"
+            aria-hidden="true"
+        >
+            <span class="cinema-logo__reel cinema-logo__reel--large"></span>
+            <span class="cinema-logo__reel cinema-logo__reel--small"></span>
+            <span class="cinema-logo__projector-body"></span>
+            <span class="cinema-logo__projector-lens"></span>
+            <span class="cinema-logo__projector-leg"></span>
+        </div>
+
+        <div class="cinema-logo__beam">
+            <p class="cinema-logo__page">
+                STAMP BOOK
+            </p>
+
+            <h1 class="cinema-logo__title">
+                CINEMA STUB
+            </h1>
+        </div>
+    </header>
+
+    {% include "components/top_nav.html" %}
+
+    <ul class="stamp-book__grid">
+        {% for stamp in stamps %}
+            <li
+                class="
+                    achievement-sticker
+                    {% if stamp.unlocked %}
+                        achievement-sticker--unlocked
+                    {% else %}
+                        achievement-sticker--locked
+                    {% endif %}
+                "
+            >
+                <div
+                    class="achievement-sticker__seal"
+                    aria-hidden="true"
+                >
+                    <span class="achievement-sticker__mark">
+                        {% if stamp.key == "double_feature" %}
+                            2×
+                        {% else %}
+                            ★
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="achievement-sticker__text">
+                    <h3 class="achievement-sticker__name">
+                        {{ stamp.name }}
+                    </h3>
+
+                    <p class="achievement-sticker__description">
+                        {{ stamp.description }}
+                    </p>
+
+                    <p class="achievement-sticker__status">
+                        {% if stamp.unlocked %}
+                            STAMPED
+                        {% else %}
+                            LOCKED
+                        {% endif %}
+                    </p>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a
+        class="stamp-book__back"
+        href="{{ url_for('main.collection') }}"
+    >
+        ← MY COLLECTION
+    </a>
+
+</section>
+
+{% endblock %}

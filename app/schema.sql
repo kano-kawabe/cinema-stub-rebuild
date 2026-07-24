@@ -1,7 +1,9 @@
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS watch_list;
+DROP TABLE IF EXISTS special_achievements;
 DROP TABLE IF EXISTS achievements;
 DROP TABLE IF EXISTS users;
+
 
 
 CREATE TABLE users (
@@ -58,6 +60,19 @@ CREATE TABLE achievements (
     PRIMARY KEY (user_id, milestone),
 
     CONSTRAINT achievements_user_id_fkey
+        FOREIGN KEY (user_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE special_achievements (
+    user_id INTEGER NOT NULL,
+    achievement_key TEXT NOT NULL,
+    unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, achievement_key),
+
+    CONSTRAINT special_achievements_user_id_fkey
         FOREIGN KEY (user_id)
         REFERENCES users (id)
         ON DELETE CASCADE

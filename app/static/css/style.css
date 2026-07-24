@@ -5003,91 +5003,6 @@ input[type="submit"] {
         padding: 0.6rem 1.1rem;
     }
 
-    .start-card--collection .achievement-medals {
-        position: static;
-
-        display: flex;
-        align-items: center;
-        flex: 0 0 auto;
-        gap: 5px;
-    }
-
-    .start-card--collection .achievement-medal {
-        position: relative;
-
-        width: 24px;
-        height: 30px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        color: #5f564d;
-        opacity: 0.58;
-    }
-
-    .start-card--collection .achievement-medal::before {
-        content: "";
-
-        position: absolute;
-        top: 0;
-        left: 5px;
-
-        width: 7px;
-        height: 12px;
-
-        background: currentColor;
-        border-radius: 1px;
-
-        transform: rotate(-12deg);
-        box-shadow: 8px 1px 0 currentColor;
-    }
-
-    .start-card--collection .achievement-medal::after {
-        content: "";
-
-        position: absolute;
-        top: 8px;
-        left: 1px;
-
-        width: 22px;
-        height: 22px;
-
-        box-sizing: border-box;
-
-        background: #fffdf8;
-        border: 1px solid currentColor;
-        border-radius: 50%;
-    }
-
-    .start-card--collection .achievement-medal__number {
-        position: relative;
-        z-index: 1;
-
-        margin-top: 8px;
-
-        color: currentColor;
-        font-size: 7px;
-        font-weight: 700;
-        line-height: 1;
-    }
-
-    .start-card--collection .achievement-medal--unlocked {
-        color: #8a6a2a;
-        opacity: 1;
-    }
-
-    .start-card--collection
-    .achievement-medal--unlocked::after {
-        background: #8a6a2a;
-    }
-
-    .start-card--collection
-    .achievement-medal--unlocked
-    .achievement-medal__number {
-        color: #fffdf8;
-    }
-
     .start-card--collection > ul {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -5342,4 +5257,327 @@ body:has(.start-card--collection) {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+/* ==================================================
+   Achievement Stamp Book
+================================================== */
+
+body:has(.start-card--achievements) {
+    background: var(--color-paper);
+}
+
+.start-card--achievements {
+    width: min(100%, 620px);
+    text-align: left;
+}
+
+/* CSS trophy */
+
+.achievement-trophy {
+    position: relative;
+
+    width: 38px;
+    height: 28px;
+    flex: 0 0 auto;
+
+    display: block;
+
+    color: #9b7426;
+    background: currentColor;
+    border-radius: 3px 3px 18px 18px;
+}
+
+.achievement-trophy::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    top: 3px;
+    left: -8px;
+
+    width: 54px;
+    height: 17px;
+
+    border: 4px solid currentColor;
+    border-radius: 12px;
+}
+
+.achievement-trophy::after {
+    content: "";
+
+    position: absolute;
+    top: 25px;
+    left: 4px;
+
+    width: 30px;
+    height: 21px;
+
+    background:
+        linear-gradient(currentColor, currentColor)
+        center top / 5px 15px no-repeat,
+        linear-gradient(currentColor, currentColor)
+        center bottom / 28px 5px no-repeat;
+}
+
+/* Sticker grid */
+
+.start-card--achievements .stamp-book__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.start-card--achievements .achievement-sticker {
+    min-width: 0;
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 0;
+    padding: 20px 12px 16px;
+
+    text-align: center;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 12px;
+}
+
+.start-card--achievements
+.achievement-sticker:last-child:nth-child(odd) {
+    width: calc(50% - 7px);
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* Round stamp */
+
+.achievement-sticker__seal {
+    position: relative;
+
+    width: 86px;
+    height: 86px;
+    flex: 0 0 auto;
+
+    display: grid;
+    place-items: center;
+
+    color: #fffdf8;
+    background: #a64d50;
+
+    border: 3px double #fffdf8;
+    border-radius: 50%;
+    outline: 2px dashed #a64d50;
+    outline-offset: 3px;
+
+    box-shadow: 2px 3px 0 rgba(92, 74, 61, 0.16);
+
+    transform: rotate(-5deg);
+}
+
+.achievement-sticker__seal::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.achievement-sticker__mark {
+    position: relative;
+    z-index: 1;
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.achievement-sticker__text {
+    min-width: 0;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.achievement-sticker__name {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.achievement-sticker__description {
+    min-height: 32px;
+    margin: 7px 0 0;
+
+    color: #756b60;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.achievement-sticker__status {
+    width: fit-content;
+
+    margin: 10px auto 0;
+    padding: 3px 8px;
+
+    color: #fffdf8;
+    background: #a64d50;
+    border-radius: 999px;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+/* Locked sticker */
+
+.achievement-sticker--locked {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #fffdf8,
+            #fffdf8 8px,
+            #faf5ed 8px,
+            #faf5ed 16px
+        );
+}
+
+.achievement-sticker--locked
+.achievement-sticker__seal {
+    color: #aaa094;
+    background: transparent;
+
+    border: 2px dashed #aaa094;
+    outline: none;
+    box-shadow: none;
+
+    transform: rotate(0);
+}
+
+.achievement-sticker--locked
+.achievement-sticker__name,
+.achievement-sticker--locked
+.achievement-sticker__description {
+    color: #aaa094;
+}
+
+.achievement-sticker--locked
+.achievement-sticker__status {
+    color: #8f867a;
+    background: #e4dbce;
+}
+
+/* Back link */
+
+.stamp-book__back {
+    display: block;
+    width: fit-content;
+
+    margin: 28px auto 0;
+
+    color: #8a6a2a;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+/* Collection stamp-book link */
+
+.start-card--collection
+.achievement-trophy-link {
+    position: relative;
+
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #9b7426;
+    background: #fffdf8;
+
+    border: 1px solid #9b7426;
+    border-radius: 50%;
+    outline: 1px dashed #b9a98e;
+    outline-offset: 2px;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: rgba(155, 116, 38, 0.08);
+    touch-action: manipulation;
+}
+
+.start-card--collection
+.achievement-trophy-link::after {
+    content: "★";
+
+    position: absolute;
+    top: -6px;
+    right: -4px;
+
+    padding: 1px;
+
+    color: #a64d50;
+    background: var(--color-paper);
+
+    font-size: 8px;
+    line-height: 1;
+}
+
+/* Collectionでは小さなトロフィーにする */
+
+.start-card--collection
+.achievement-trophy-link
+.achievement-trophy {
+    top: -4px;
+
+    width: 22px;
+    height: 16px;
+
+    border-radius: 2px 2px 10px 10px;
+}
+
+/* 取っ手は付けず、すっきりした形にする */
+
+.start-card--collection
+.achievement-trophy-link
+.achievement-trophy::before {
+    display: none;
+}
+
+.start-card--collection
+.achievement-trophy-link
+.achievement-trophy::after {
+    top: 14px;
+    left: 2px;
+
+    width: 18px;
+    height: 14px;
+
+    background:
+        linear-gradient(currentColor, currentColor)
+        center top / 3px 10px no-repeat,
+        linear-gradient(currentColor, currentColor)
+        center bottom / 16px 3px no-repeat;
+}
+
+.start-card--collection
+.achievement-trophy-link:active {
+    top: 1px;
+    opacity: 0.7;
 }

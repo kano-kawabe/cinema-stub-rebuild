@@ -36,7 +36,11 @@ from app.services import (
     search_tmdb_movies,
     unlock_new_achievements,
     get_unlocked_achievements,
+    DOUBLE_FEATURE_ACHIEVEMENT,
+    unlock_special_achievement,
     count_movie_watches,
+    get_unlocked_special_achievements,
+    sync_double_feature_achievement,
 )
 
 def create_barcode(ticket_number):
@@ -240,6 +244,11 @@ def create_movie_from_candidate():
         )
 
     if previous_watch_count == 1:
+        unlock_special_achievement(
+            g.user["id"],
+            DOUBLE_FEATURE_ACHIEVEMENT,
+        )
+
         collection_params["double_feature"] = (
             new_movie_id
         )
@@ -280,10 +289,6 @@ def collection():
     page = request.args.get("page", 1, type=int)
 
     all_movie_rows = get_movies(g.user["id"])
-    collection_count = len(all_movie_rows)
-    unlocked_achievements = get_unlocked_achievements(
-        g.user["id"]
-    )
 
     if keyword:
         movie_rows = search_movies(
@@ -325,8 +330,62 @@ def collection():
         page=page,
         total_pages=total_pages,
         total_movies=total_movies,
-        collection_count=collection_count,
-        unlocked_achievements=unlocked_achievements,
+    )
+
+@main.route("/achievements")
+@login_required
+def achievements():
+    user_id = g.user["id"]
+
+    # 機能追加前に達成していたDOUBLE FEATUREも補完する
+    sync_double_feature_achievement(user_id)
+
+    unlocked_milestones = get_unlocked_achievements(
+        user_id
+    )
+    unlocked_special = (
+        get_unlocked_special_achievements(user_id)
+    )
+
+    stamps = [
+        {
+            "key": "double_feature",
+            "name": "DOUBLE FEATURE",
+            "description": "Watched the same movie twice.",
+            "unlocked": (
+                DOUBLE_FEATURE_ACHIEVEMENT
+                in unlocked_special
+            ),
+        },
+        {
+            "key": "first_reel",
+            "name": "FIRST REEL",
+            "description": "Collected 10 ticket stubs.",
+            "unlocked": 10 in unlocked_milestones,
+        },
+        {
+            "key": "feature_presentation",
+            "name": "FEATURE PRESENTATION",
+            "description": "Collected 30 ticket stubs.",
+            "unlocked": 30 in unlocked_milestones,
+        },
+        {
+            "key": "silver_screen",
+            "name": "SILVER SCREEN",
+            "description": "Collected 50 ticket stubs.",
+            "unlocked": 50 in unlocked_milestones,
+        },
+        {
+            "key": "grand_finale",
+            "name": "GRAND FINALE",
+            "description": "Collected 100 ticket stubs.",
+            "unlocked": 100 in unlocked_milestones,
+        },
+    ]
+
+    return render_template(
+        "achievements.html",
+        stamps=stamps,
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))
@@ -462,6 +521,11 @@ def watch_to_collection(movie_id):
                 )
 
             if previous_watch_count == 1:
+                unlock_special_achievement(
+                    g.user["id"],
+                    DOUBLE_FEATURE_ACHIEVEMENT,
+                )
+
                 collection_params["double_feature"] = (
                     new_movie_id
                 )
