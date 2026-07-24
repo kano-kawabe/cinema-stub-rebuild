@@ -41,6 +41,10 @@ from app.services import (
     count_movie_watches,
     get_unlocked_special_achievements,
     sync_double_feature_achievement,
+    FIVE_STAR_CLUB_ACHIEVEMENT,
+    sync_five_star_club_achievement,
+    FAN_FAVORITE_ACHIEVEMENT,
+    sync_fan_favorite_achievement,
 )
 
 def create_barcode(ticket_number):
@@ -234,6 +238,12 @@ def create_movie_from_candidate():
         g.user["id"]
     )
 
+    new_five_star_club = (
+        sync_five_star_club_achievement(
+            g.user["id"]
+        )
+    )
+
     flash("Added to Collection.", "success")
 
     collection_params = {}
@@ -241,6 +251,11 @@ def create_movie_from_candidate():
     if new_achievements:
         collection_params["achievement"] = (
             new_achievements[-1]
+        )
+
+    if new_five_star_club:
+        collection_params["special_achievement"] = (
+            FIVE_STAR_CLUB_ACHIEVEMENT
         )
 
     if previous_watch_count == 1:
@@ -339,6 +354,9 @@ def achievements():
 
     # 機能追加前に達成していたDOUBLE FEATUREも補完する
     sync_double_feature_achievement(user_id)
+    # 機能追加前の⭐5作品も数えて補完する
+    sync_five_star_club_achievement(user_id)
+    sync_fan_favorite_achievement(user_id)
 
     unlocked_milestones = get_unlocked_achievements(
         user_id
@@ -357,6 +375,27 @@ def achievements():
                 in unlocked_special
             ),
         },
+
+        {
+            "key": "five_star_club",
+            "name": "FIVE STAR CLUB",
+            "description": "Gave 10 movies a five-star rating.",
+            "unlocked": (
+                FIVE_STAR_CLUB_ACHIEVEMENT
+                in unlocked_special
+            ),
+        },
+
+        {
+            "key": "fan_favorite",
+            "name": "FAN FAVORITE",
+            "description": "Saved 50 favorite movie memories.",
+            "unlocked": (
+                FAN_FAVORITE_ACHIEVEMENT
+                in unlocked_special
+            ),
+        },
+
         {
             "key": "first_reel",
             "name": "FIRST REEL",
@@ -506,6 +545,12 @@ def watch_to_collection(movie_id):
                 g.user["id"]
             )
 
+            new_five_star_club = (
+                sync_five_star_club_achievement(
+                    g.user["id"]
+                )
+            )
+
             delete_watch_movie_by_id(
                 movie_id,
                 g.user["id"],
@@ -518,6 +563,11 @@ def watch_to_collection(movie_id):
             if new_achievements:
                 collection_params["achievement"] = (
                     new_achievements[-1]
+                )
+
+            if new_five_star_club:
+                collection_params["special_achievement"] = (
+                    FIVE_STAR_CLUB_ACHIEVEMENT
                 )
 
             if previous_watch_count == 1:
@@ -554,17 +604,39 @@ def delete_movie(movie_id):
 
     return redirect(url_for("main.collection"))
 
-@main.route("/movies/<int:movie_id>/favorite", methods=("POST",))
+@main.route(
+    "/movies/<int:movie_id>/favorite",
+    methods=("POST",),
+)
 @login_required
 def toggle_movie_favorite(movie_id):
-    toggle_favorite(
+    favorite_added = toggle_favorite(
         movie_id,
         g.user["id"],
     )
 
+    new_fan_favorite = False
+
+    if favorite_added is True:
+        new_fan_favorite = (
+            sync_fan_favorite_achievement(
+                g.user["id"]
+            )
+        )
+
     flash("Favorite updated.", "success")
 
-    return redirect(url_for("main.collection"))
+    collection_params = {}
+
+    if new_fan_favorite:
+        collection_params["heart_rain"] = "1"
+
+    return redirect(
+        url_for(
+            "main.collection",
+            **collection_params,
+        )
+    )
 
 @main.route("/watch-list/<int:movie_id>/delete", methods=("POST",))
 @login_required
@@ -614,9 +686,27 @@ def edit_movie(movie_id):
                 memory=memory,
             )
 
+            new_five_star_club = (
+                sync_five_star_club_achievement(
+                    g.user["id"]
+                )
+            )
+
             flash("Ticket updated.", "success")
 
-            return redirect(url_for("main.collection"))
+            collection_params = {}
+
+            if new_five_star_club:
+                collection_params["special_achievement"] = (
+                    FIVE_STAR_CLUB_ACHIEVEMENT
+                )
+
+            return redirect(
+                url_for(
+                    "main.collection",
+                    **collection_params,
+                )
+            )
 
     return render_template(
         "edit.html",

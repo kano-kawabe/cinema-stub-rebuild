@@ -864,6 +864,210 @@ if (
 }
 
 // =========================
+// Special Achievement
+// =========================
+
+const specialAchievementValue = currentUrl.searchParams.get(
+    "special_achievement"
+);
+
+const hasFiveStarClubUnlock =
+    specialAchievementValue === "five_star_club";
+
+if (
+    collectionPage
+    && hasFiveStarClubUnlock
+) {
+    const trophyLink = collectionPage.querySelector(
+        ".achievement-trophy-link"
+    );
+
+    currentUrl.searchParams.delete(
+        "special_achievement"
+    );
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    if (trophyLink) {
+        const showTrophyUnlockEffect = () => {
+            const starEffect = document.createElement(
+                "span"
+            );
+
+            starEffect.classList.add(
+                "trophy-unlock-effect"
+            );
+
+            starEffect.setAttribute(
+                "role",
+                "status"
+            );
+
+            starEffect.setAttribute(
+                "aria-label",
+                "FIVE STAR CLUB unlocked"
+            );
+
+            for (
+                let index = 0;
+                index < 6;
+                index += 1
+            ) {
+                const star = document.createElement(
+                    "span"
+                );
+
+                star.classList.add(
+                    "trophy-unlock-effect__star",
+                    `trophy-unlock-effect__star--${index + 1}`
+                );
+
+                star.textContent = "★";
+                star.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+
+                starEffect.appendChild(star);
+            }
+
+            trophyLink.appendChild(starEffect);
+
+            trophyLink.classList.add(
+                "achievement-trophy-link--unlocked"
+            );
+
+            window.setTimeout(() => {
+                trophyLink.classList.remove(
+                    "achievement-trophy-link--unlocked"
+                );
+
+                starEffect.remove();
+            }, 1500);
+        };
+
+        const trophyEffectDelay =
+            achievementMilestones.includes(
+                achievementValue
+            )
+                ? 2750
+                : 150;
+
+        window.setTimeout(
+            showTrophyUnlockEffect,
+            trophyEffectDelay
+        );
+    }
+}
+
+// =========================
+// Fan Favorite Heart Rain
+// =========================
+
+const heartRainRequested =
+    currentUrl.searchParams.get("heart_rain") === "1";
+
+if (
+    collectionPage
+    && heartRainRequested
+) {
+    currentUrl.searchParams.delete("heart_rain");
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    const showHeartRain = () => {
+        const heartRain = document.createElement("div");
+
+        heartRain.classList.add("fan-favorite-rain");
+
+        heartRain.setAttribute(
+            "role",
+            "status"
+        );
+
+        heartRain.setAttribute(
+            "aria-label",
+            "FAN FAVORITE unlocked"
+        );
+
+        const heartCount = 38;
+
+        for (
+            let index = 0;
+            index < heartCount;
+            index += 1
+        ) {
+            const heart = document.createElement("span");
+
+            heart.classList.add(
+                "fan-favorite-rain__heart"
+            );
+
+            heart.textContent =
+                index % 4 === 0
+                    ? "♡"
+                    : "♥";
+
+            heart.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+            heart.style.setProperty(
+                "--heart-left",
+                `${Math.random() * 100}vw`
+            );
+
+            heart.style.setProperty(
+                "--heart-size",
+                `${12 + Math.random() * 16}px`
+            );
+
+            heart.style.setProperty(
+                "--heart-delay",
+                `${Math.random() * 1.4}s`
+            );
+
+            heart.style.setProperty(
+                "--heart-duration",
+                `${2.6 + Math.random() * 1.4}s`
+            );
+
+            heart.style.setProperty(
+                "--heart-drift",
+                `${-45 + Math.random() * 90}px`
+            );
+
+            heart.style.setProperty(
+                "--heart-rotate",
+                `${-160 + Math.random() * 320}deg`
+            );
+
+            heartRain.appendChild(heart);
+        }
+
+        document.body.appendChild(heartRain);
+
+        window.setTimeout(() => {
+            heartRain.remove();
+        }, 5200);
+    };
+
+    window.setTimeout(
+        showHeartRain,
+        180
+    );
+}
+
+// =========================
 // Double Feature
 // =========================
 
@@ -937,10 +1141,20 @@ if (
             }, 2100);
         };
 
-        const effectDelay =
-            achievementMilestones.includes(achievementValue)
-                ? 2700
-                : 150;
+        let effectDelay = 150;
+
+       if (
+           achievementMilestones.includes(achievementValue)
+           && hasFiveStarClubUnlock
+       ) {
+           effectDelay = 4500;
+       } else if (
+           achievementMilestones.includes(achievementValue)
+       ) {
+           effectDelay = 2700;
+       } else if (hasFiveStarClubUnlock) {
+           effectDelay = 1850;
+       }
 
         window.setTimeout(
             showDoubleFeatureEffect,

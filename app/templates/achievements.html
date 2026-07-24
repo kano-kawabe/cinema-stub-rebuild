@@ -49,13 +49,15 @@ My Stamp Book
                     class="achievement-sticker__seal"
                     aria-hidden="true"
                 >
-                    <span class="achievement-sticker__mark">
-                        {% if stamp.key == "double_feature" %}
-                            2×
-                        {% else %}
-                            ★
-                        {% endif %}
-                    </span>
+                    {% if stamp.key == "double_feature" %}
+    2×
+{% elif stamp.key == "five_star_club" %}
+    5★
+{% elif stamp.key == "fan_favorite" %}
+    50♥
+{% else %}
+    ★
+{% endif %}
                 </div>
 
                 <div class="achievement-sticker__text">

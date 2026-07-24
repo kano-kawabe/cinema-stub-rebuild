@@ -12,8 +12,12 @@ from app.db import get_db
 
 
 SEAT_ROWS = "ABCDEFGHIJK"
+
 ACHIEVEMENT_MILESTONES = (10, 30, 50, 100)
 DOUBLE_FEATURE_ACHIEVEMENT = "double_feature"
+FIVE_STAR_CLUB_ACHIEVEMENT = "five_star_club"
+FAN_FAVORITE_ACHIEVEMENT = "fan_favorite"
+
 
 TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
 TMDB_GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
@@ -564,6 +568,60 @@ def sync_double_feature_achievement(user_id):
 
     return False
 
+def sync_five_star_club_achievement(user_id):
+    """⭐5の映画を10本集めた実績を確認する。"""
+    unlocked = get_unlocked_special_achievements(user_id)
+
+    if FIVE_STAR_CLUB_ACHIEVEMENT in unlocked:
+        return False
+
+    db = get_db()
+
+    five_star_count = db.execute(
+        """
+        SELECT COUNT(*) AS five_star_count
+        FROM movies
+        WHERE user_id = %s
+          AND rating = 5
+        """,
+        (user_id,),
+    ).fetchone()["five_star_count"]
+
+    if five_star_count >= 10:
+        return unlock_special_achievement(
+            user_id,
+            FIVE_STAR_CLUB_ACHIEVEMENT,
+        )
+
+    return False
+
+def sync_fan_favorite_achievement(user_id):
+    """お気に入りを50本集めた実績を確認する。"""
+    unlocked = get_unlocked_special_achievements(user_id)
+
+    if FAN_FAVORITE_ACHIEVEMENT in unlocked:
+        return False
+
+    db = get_db()
+
+    favorite_count = db.execute(
+        """
+        SELECT COUNT(*) AS favorite_count
+        FROM movies
+        WHERE user_id = %s
+          AND favorite = 1
+        """,
+        (user_id,),
+    ).fetchone()["favorite_count"]
+
+    if favorite_count >= 50:
+        return unlock_special_achievement(
+            user_id,
+            FAN_FAVORITE_ACHIEVEMENT,
+        )
+
+    return False
+
 def search_movies(keyword, user_id):
     """ログイン中のユーザーの映画をタイトルから検索する。"""
 
@@ -727,11 +785,10 @@ def delete_watch_movie_by_id(movie_id, user_id):
     db.commit()
 
 def toggle_favorite(movie_id, user_id):
-    """ログイン中のユーザーの映画だけお気に入り状態を切り替える。"""
-
+    """お気に入りを切り替え、変更後の状態を返す。"""
     db = get_db()
 
-    db.execute(
+    updated_movie = db.execute(
         """
         UPDATE movies
         SET favorite = CASE
@@ -740,14 +797,20 @@ def toggle_favorite(movie_id, user_id):
         END
         WHERE id = %s
           AND user_id = %s
+        RETURNING favorite
         """,
         (
             movie_id,
             user_id,
         ),
-    )
+    ).fetchone()
 
     db.commit()
+
+    if updated_movie is None:
+        return None
+
+    return updated_movie["favorite"] == 1
 
 def save_watch_movie(
     user_id,

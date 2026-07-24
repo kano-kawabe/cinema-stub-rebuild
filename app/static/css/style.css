@@ -5621,3 +5621,243 @@ body:has(.start-card--achievements) {
 
     border: 1.5px solid currentColor;
 }
+
+/* ==================================================
+   Special Achievement - Trophy Pop
+================================================== */
+
+.achievement-trophy-link--unlocked {
+    animation:
+        trophy-unlock-pop
+        900ms
+        cubic-bezier(0.2, 0.9, 0.3, 1.2)
+        both;
+}
+
+.trophy-unlock-effect {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+}
+
+.trophy-unlock-effect__star {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    color: #a64d50;
+
+    font-size: 10px;
+    line-height: 1;
+
+    opacity: 0;
+
+    animation:
+        trophy-unlock-star
+        850ms
+        ease-out
+        both;
+}
+
+.trophy-unlock-effect__star:nth-child(even) {
+    color: #8a6a2a;
+}
+
+.trophy-unlock-effect__star--1 {
+    --trophy-star-x: -28px;
+    --trophy-star-y: -25px;
+    --trophy-star-rotate: -35deg;
+
+    animation-delay: 80ms;
+}
+
+.trophy-unlock-effect__star--2 {
+    --trophy-star-x: 0px;
+    --trophy-star-y: -34px;
+    --trophy-star-rotate: 24deg;
+
+    animation-delay: 130ms;
+}
+
+.trophy-unlock-effect__star--3 {
+    --trophy-star-x: 28px;
+    --trophy-star-y: -23px;
+    --trophy-star-rotate: 40deg;
+
+    animation-delay: 100ms;
+}
+
+.trophy-unlock-effect__star--4 {
+    --trophy-star-x: -32px;
+    --trophy-star-y: 4px;
+    --trophy-star-rotate: -28deg;
+
+    animation-delay: 170ms;
+}
+
+.trophy-unlock-effect__star--5 {
+    --trophy-star-x: 30px;
+    --trophy-star-y: 7px;
+    --trophy-star-rotate: 32deg;
+
+    animation-delay: 150ms;
+}
+
+.trophy-unlock-effect__star--6 {
+    --trophy-star-x: 0px;
+    --trophy-star-y: 27px;
+    --trophy-star-rotate: 18deg;
+
+    animation-delay: 200ms;
+}
+
+@keyframes trophy-unlock-pop {
+    0%,
+    100% {
+        transform: scale(1) rotate(0);
+    }
+
+    22% {
+        transform: scale(0.78) rotate(-7deg);
+    }
+
+    48% {
+        transform: scale(1.22) rotate(5deg);
+    }
+
+    68% {
+        transform: scale(0.95) rotate(-2deg);
+    }
+
+    84% {
+        transform: scale(1.06) rotate(1deg);
+    }
+}
+
+@keyframes trophy-unlock-star {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.2)
+            rotate(0);
+    }
+
+    28% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(
+                calc(-50% + var(--trophy-star-x)),
+                calc(-50% + var(--trophy-star-y))
+            )
+            scale(1)
+            rotate(var(--trophy-star-rotate));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .achievement-trophy-link--unlocked {
+        animation: none;
+    }
+
+    .trophy-unlock-effect__star {
+        display: none;
+    }
+}
+
+/* ==================================================
+   FAN FAVORITE - Heart Rain
+================================================== */
+
+.fan-favorite-rain {
+    position: fixed;
+    z-index: 10001;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fan-favorite-rain__heart {
+    position: absolute;
+    top: -12vh;
+    left: var(--heart-left);
+
+    color: #b52f43;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--heart-size);
+    font-weight: 700;
+    line-height: 1;
+
+    opacity: 0;
+
+    text-shadow:
+        0 2px 4px
+        rgba(181, 47, 67, 0.16);
+
+    will-change: transform, opacity;
+
+    animation:
+        fan-favorite-heart-fall
+        var(--heart-duration)
+        linear
+        var(--heart-delay)
+        both;
+}
+
+.fan-favorite-rain__heart:nth-child(3n + 2) {
+    color: #d06b78;
+}
+
+.fan-favorite-rain__heart:nth-child(3n) {
+    color: #8a6a2a;
+}
+
+@keyframes fan-favorite-heart-fall {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(0, -10vh, 0)
+            rotate(0);
+    }
+
+    12% {
+        opacity: 0.95;
+    }
+
+    82% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate3d(
+                var(--heart-drift),
+                120vh,
+                0
+            )
+            rotate(var(--heart-rotate));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fan-favorite-rain__heart {
+        display: none;
+    }
+}
