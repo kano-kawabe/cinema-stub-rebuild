@@ -3992,7 +3992,7 @@ body {
     width: 58px;
     height: 72px;
 
-    color: #61584e;
+    color: #25211e;
 }
 
 .cinema-logo__reel {
@@ -5327,8 +5327,8 @@ body:has(.start-card--achievements) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 
-    margin: 28px 0 0;
-    padding: 0;
+    margin: 0;
+    margin: 18px 0 0;
 }
 
 .start-card--achievements .achievement-sticker {
@@ -5580,4 +5580,24 @@ body:has(.start-card--achievements) {
 .achievement-trophy-link:active {
     top: 1px;
     opacity: 0.7;
+}
+
+/* Slim projector logo */
+
+.cinema-logo__reel,
+.cinema-logo__projector-body {
+    border-width: 1.5px;
+}
+
+.cinema-logo__reel::before,
+.cinema-logo__reel::after {
+    width: 2px;
+}
+
+.cinema-logo__projector-leg {
+    width: 2px;
+}
+
+.cinema-logo__beam {
+    padding-left: 12px;
 }

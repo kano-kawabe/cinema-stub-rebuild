@@ -10,7 +10,7 @@
     <span class="top-nav__divider" aria-hidden="true">│</span>
 
     <a
-        class="top-nav__link{% if request.endpoint == 'main.collection' %} top-nav__link--active{% endif %}"
+        class="top-nav__link{% if request.endpoint in ('main.collection', 'main.achievements') %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.collection') }}"
     >
         Collection
