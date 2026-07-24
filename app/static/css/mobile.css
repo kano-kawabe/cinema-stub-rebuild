@@ -1214,3 +1214,20 @@
 
     transform: translate(-50%, -50%);
 }
+
+/* =========================
+   Date Input Alignment
+========================= */
+
+.movie-form__group input[type="date"] {
+    text-align: left;
+}
+
+.movie-form__group input[type="date"]::-webkit-date-and-time-value {
+    width: 100%;
+    text-align: left;
+}
+
+.movie-form__group input[type="date"]::-webkit-datetime-edit {
+    text-align: left;
+}

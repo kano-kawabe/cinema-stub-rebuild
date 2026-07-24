@@ -383,7 +383,7 @@ candidateForms.forEach((button) => {
         const card = button.closest(".movie-candidate");
 
         form.dataset.submitting = "true";
-        button.textContent = "SELECTED";
+        button.textContent = "ADDING...";
         button.disabled = true;
 
         if (card) {
