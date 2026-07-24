@@ -195,11 +195,13 @@
 ======================================== */
 .start-card--collection .movie-card__header {
     display: grid;
-    grid-template-columns: 140px 120px;
+    grid-template-columns: 140px minmax(0, 1fr);
     justify-content: center;
-    gap: 14px;
+    gap: 8px;
+
+    margin-right: -5px;
     margin-bottom: 8px;
-    
+    margin-left: -5px;
 }
 
 .start-card--collection .movie-card__header-text {
@@ -210,8 +212,9 @@
 }
 
 .start-card--collection .movie-card__title {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.35;
+    letter-spacing: -0.03em;
     overflow-wrap: anywhere;
 
     display: -webkit-box;
