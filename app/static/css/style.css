@@ -5162,3 +5162,184 @@ body:has(.start-card--collection) {
     }
 }
 
+/* =========================
+   PWA Launch
+========================= */
+
+.app-launch {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background: #f8f2e8;
+    overflow: hidden;
+}
+
+.app-launch[hidden] {
+    display: none;
+}
+
+.app-launch__logo {
+    width: min(100%, 360px);
+    min-height: 92px;
+    margin: 0;
+
+    opacity: 0;
+    transform: translateY(8px) scale(0.82);
+}
+
+.app-launch .cinema-logo__beam::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.app-launch .cinema-logo__page,
+.app-launch .cinema-logo__title {
+    opacity: 0;
+}
+
+.app-launch .cinema-logo__title {
+    display: block;
+    transform: translateY(4px) scale(0.9);
+}
+
+.app-launch.is-playing .app-launch__logo {
+    animation:
+        app-launch-logo-pop
+        700ms
+        cubic-bezier(0.2, 0.8, 0.2, 1)
+        forwards;
+}
+
+.app-launch.is-playing .cinema-logo__reel--large {
+    animation:
+        app-launch-reel
+        600ms
+        ease-out
+        80ms
+        forwards;
+}
+
+.app-launch.is-playing .cinema-logo__reel--small {
+    animation:
+        app-launch-reel-reverse
+        600ms
+        ease-out
+        80ms
+        forwards;
+}
+
+.app-launch.is-playing .cinema-logo__beam::before {
+    animation:
+        app-launch-beam
+        380ms
+        ease-out
+        170ms
+        forwards;
+}
+
+.app-launch.is-playing .cinema-logo__page {
+    animation:
+        app-launch-text
+        260ms
+        ease-out
+        330ms
+        forwards;
+}
+
+.app-launch.is-playing .cinema-logo__title {
+    animation:
+        app-launch-title
+        360ms
+        cubic-bezier(0.2, 0.9, 0.3, 1.3)
+        380ms
+        forwards;
+}
+
+.app-launch.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 220ms ease;
+}
+
+@keyframes app-launch-logo-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.82);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(0) scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes app-launch-reel {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(300deg);
+    }
+}
+
+@keyframes app-launch-reel-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-300deg);
+    }
+}
+
+@keyframes app-launch-beam {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes app-launch-text {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes app-launch-title {
+    0% {
+        opacity: 0;
+        transform: translateY(4px) scale(0.9);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(0) scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

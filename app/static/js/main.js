@@ -988,3 +988,87 @@ if (!aboutPage) {
         });
     }
 }
+
+// =========================
+// PWA Launch
+// =========================
+
+(() => {
+    const launchScreen = document.querySelector(
+        "[data-app-launch]"
+    );
+
+    if (!launchScreen) {
+        return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+        launchScreen.remove();
+        return;
+    }
+
+    const launchParams = new URLSearchParams(
+        window.location.search
+    );
+
+    const isLaunchPreview =
+        launchParams.get("launch_preview") === "1";
+
+    const isStandaloneApp =
+        window.matchMedia("(display-mode: standalone)").matches
+        || window.navigator.standalone === true;
+
+    let hasPlayedInThisSession = false;
+
+    try {
+        hasPlayedInThisSession =
+            window.sessionStorage.getItem(
+                "cinemaStubLaunchPlayed"
+            ) === "true";
+    } catch {
+        hasPlayedInThisSession = false;
+    }
+
+    const shouldPlayLaunch =
+        isLaunchPreview
+        || (
+            isStandaloneApp
+            && !hasPlayedInThisSession
+        );
+
+    if (!shouldPlayLaunch) {
+        launchScreen.remove();
+        return;
+    }
+
+    if (isStandaloneApp) {
+        try {
+            window.sessionStorage.setItem(
+                "cinemaStubLaunchPlayed",
+                "true"
+            );
+        } catch {
+            // sessionStorageが使えない場合も演出は続ける
+        }
+    }
+
+    launchScreen.hidden = false;
+
+    window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+            launchScreen.classList.add("is-playing");
+        });
+    });
+
+    window.setTimeout(() => {
+        launchScreen.classList.add("is-leaving");
+    }, 950);
+
+    window.setTimeout(() => {
+        launchScreen.remove();
+    }, 1200);
+})();
