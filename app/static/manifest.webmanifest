@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "CINEMA STUB",
+  "short_name": "CINEMA STUB",
+  "description": "Keep every movie memory, one ticket at a time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f2e8",
+  "theme_color": "#f8f2e8",
+  "lang": "ja"
+}
