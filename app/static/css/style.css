@@ -4735,51 +4735,265 @@ input[type="submit"] {
 }
 
 .start-card--settings .cinema-logo {
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
-.settings-menu {
-    width: min(100%, 300px);
+.settings-console {
+    position: relative;
+
+    width: min(100%, 340px);
+    margin: 0 auto 22px;
+    padding: 24px 20px 17px;
+
+    color: #fffaf0;
+    background: #2b2926;
+
+    border: 1px solid #171614;
+    border-radius: 10px;
+}
+
+/* 操作盤のネジ */
+
+.settings-console__screw {
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    background: #c9bca8;
+    border: 1px solid #171614;
+    border-radius: 50%;
+}
+
+.settings-console__screw::after {
+    content: "";
+
+    position: absolute;
+    top: 3px;
+    left: 1px;
+
+    width: 5px;
+    height: 1px;
+
+    background: #625b52;
+    transform: rotate(-35deg);
+}
+
+.settings-console__screw--top-left {
+    top: 9px;
+    left: 9px;
+}
+
+.settings-console__screw--top-right {
+    top: 9px;
+    right: 9px;
+}
+
+.settings-console__screw--bottom-left {
+    bottom: 9px;
+    left: 9px;
+}
+
+.settings-console__screw--bottom-right {
+    right: 9px;
+    bottom: 9px;
+}
+
+/* 操作盤上部 */
+
+.settings-console__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 0 4px 15px;
+
+    text-align: left;
+
+    border-bottom: 1px solid
+        rgba(255, 250, 240, 0.34);
+}
+
+.settings-console__eyebrow {
+    margin: 0 0 4px;
+
+    color: #c6a058;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.18em;
+}
+
+.settings-console__title {
+    margin: 0;
+
+    color: #fffaf0;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.settings-console__status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    color: #d8cdbd;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.settings-console__lamp {
+    width: 13px;
+    height: 13px;
+
+    background: #c79a35;
+    border: 2px solid #fff3d7;
+    border-radius: 50%;
+}
+
+/* 操作ボタン */
+
+.settings-console__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 16px 0;
+}
+
+.settings-control {
+    min-height: 65px;
+    padding: 10px 10px 10px 13px;
+
+    display: grid;
+    grid-template-columns: 12px 1fr 55px;
+    align-items: center;
+    gap: 11px;
+
+    color: #25211e;
+    background: #f8f2e7;
+
+    border: 1px solid #171614;
+    border-radius: 5px;
+
+    text-align: left;
+    text-decoration: none;
+
+    transition:
+        background-color 0.18s ease,
+        transform 0.12s ease;
+}
+
+.settings-control:hover {
+    background: #fffaf0;
+}
+
+.settings-control:active {
+    transform: translateY(2px);
+}
+
+.settings-control__light {
+    width: 11px;
+    height: 11px;
+
+    background: #b68a2c;
+    border: 1px solid #5f4618;
+    border-radius: 50%;
+}
+
+.settings-control__text {
+    min-width: 0;
 
     display: flex;
     flex-direction: column;
-    gap: 12px;
-
-    margin: 0 auto 22px;
+    gap: 5px;
 }
 
-.settings-menu__link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 44px;
-    padding: 12px 20px;
-
-    color: #fffdf8;
-    background: #7a2e27;
-
-    border: 1px solid #7a2e27;
-    border-radius: 8px;
+.settings-control__text small {
+    color: #9a7940;
 
     font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+}
+
+.settings-control__text strong {
+    font-family: "Oswald", sans-serif;
     font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+}
+
+.settings-control__button {
+    padding: 9px 6px;
+
+    color: #fffaf0;
+    background: #3d3934;
+
+    border: 1px solid #171614;
+    border-radius: 4px;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.1em;
-    text-decoration: none;
-    text-transform: uppercase;
+    text-align: center;
 }
 
-.settings-menu__link--logout {
-    color: #25211e;
-    background: transparent;
-    border-color: #25211e;
+.settings-control--logout
+.settings-control__light {
+    background: #a94d53;
+    border-color: #6f252b;
 }
 
-.start-card--settings .page-nav--bottom {
-    justify-content: center;
+.settings-control--logout
+.settings-control__button {
+    background: #8f3f46;
+}
+
+/* 操作盤下部 */
+
+.settings-console__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 11px 4px 0;
+
+    color: #a99d8d;
+
+    border-top: 1px solid
+        rgba(255, 250, 240, 0.34);
+
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.start-card--settings .movie-form__back {
+    display: inline-block;
     margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-control {
+        transition: none;
+    }
 }
 
 /* =========================
@@ -5859,5 +6073,135 @@ body:has(.start-card--achievements) {
 @media (prefers-reduced-motion: reduce) {
     .fan-favorite-rain__heart {
         display: none;
+    }
+}
+
+/* ==================================================
+   Ticket Reprinted
+================================================== */
+
+.start-card--collection .movie-card--reprinted {
+    animation:
+        reprinted-card-clack
+        650ms
+        cubic-bezier(0.2, 0.85, 0.3, 1.15)
+        both;
+}
+
+.reprinted-effect {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+}
+
+.reprinted-effect__stamp {
+    width: min(calc(100% - 44px), 210px);
+    padding: 12px 16px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    color: #a64d50;
+    background: rgba(255, 253, 248, 0.94);
+
+    border: 4px double currentColor;
+    border-radius: 5px;
+
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 0.12em;
+    text-align: center;
+
+    opacity: 0;
+
+    animation:
+        reprinted-stamp-pop
+        1950ms
+        cubic-bezier(0.2, 0.9, 0.3, 1.12)
+        both;
+}
+
+.reprinted-effect__stamp strong {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.reprinted-effect__stamp span {
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+@keyframes reprinted-card-clack {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    22% {
+        transform: translateY(4px) rotate(-0.8deg);
+    }
+
+    48% {
+        transform: translateY(-2px) rotate(0.5deg);
+    }
+
+    70% {
+        transform: translateY(1px) rotate(-0.25deg);
+    }
+}
+
+@keyframes reprinted-stamp-pop {
+    0% {
+        opacity: 0;
+        transform:
+            translateY(-10px)
+            scale(1.3)
+            rotate(-7deg);
+    }
+
+    28% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(0.92)
+            rotate(-4deg);
+    }
+
+    44% {
+        transform:
+            scale(1.05)
+            rotate(-5deg);
+    }
+
+    78% {
+        opacity: 1;
+        transform:
+            scale(1)
+            rotate(-4deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            scale(0.98)
+            rotate(-4deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .start-card--collection .movie-card--reprinted {
+        animation: none;
+    }
+
+    .reprinted-effect__stamp {
+        animation: none;
+        opacity: 1;
     }
 }

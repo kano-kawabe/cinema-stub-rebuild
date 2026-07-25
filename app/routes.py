@@ -694,7 +694,9 @@ def edit_movie(movie_id):
 
             flash("Ticket updated.", "success")
 
-            collection_params = {}
+            collection_params = {
+                "reprinted": movie_id,
+            }
 
             if new_five_star_club:
                 collection_params["special_achievement"] = (

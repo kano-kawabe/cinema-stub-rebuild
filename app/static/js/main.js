@@ -1068,6 +1068,116 @@ if (
 }
 
 // =========================
+// Ticket Reprinted
+// =========================
+
+const reprintedMovieId = Number(
+    currentUrl.searchParams.get("reprinted")
+);
+
+if (
+    collectionPage
+    && Number.isInteger(reprintedMovieId)
+    && reprintedMovieId > 0
+) {
+    const reprintedCard = collectionPage.querySelector(
+        `.movie-card[data-movie-id="${reprintedMovieId}"]`
+    );
+
+    currentUrl.searchParams.delete("reprinted");
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    if (reprintedCard) {
+        const cardList = reprintedCard.closest("ul");
+
+        if (cardList) {
+            const targetLeft =
+                reprintedCard.offsetLeft
+                - (
+                    cardList.clientWidth
+                    - reprintedCard.clientWidth
+                ) / 2;
+
+            cardList.scrollTo({
+                left: targetLeft,
+                behavior: "smooth",
+            });
+        }
+
+        const showReprintedEffect = () => {
+            const reprintedEffect =
+                document.createElement("div");
+
+            reprintedEffect.classList.add(
+                "reprinted-effect"
+            );
+
+            reprintedEffect.setAttribute(
+                "role",
+                "status"
+            );
+
+            reprintedEffect.setAttribute(
+                "aria-live",
+                "polite"
+            );
+
+            reprintedEffect.innerHTML = `
+                <div class="reprinted-effect__stamp">
+                    <strong>REPRINTED</strong>
+                    <span>TICKET UPDATED</span>
+                </div>
+            `;
+
+            reprintedCard.appendChild(
+                reprintedEffect
+            );
+
+            reprintedCard.classList.add(
+                "movie-card--reprinted"
+            );
+
+            window.setTimeout(() => {
+                reprintedCard.classList.remove(
+                    "movie-card--reprinted"
+                );
+
+                reprintedEffect.remove();
+            }, 2100);
+        };
+
+        let reprintedEffectDelay = 350;
+
+        if (
+            achievementMilestones.includes(
+                achievementValue
+            )
+            && hasFiveStarClubUnlock
+        ) {
+            reprintedEffectDelay = 4500;
+        } else if (
+            achievementMilestones.includes(
+                achievementValue
+            )
+        ) {
+            reprintedEffectDelay = 2750;
+        } else if (hasFiveStarClubUnlock) {
+            reprintedEffectDelay = 1800;
+        }
+
+        window.setTimeout(
+            showReprintedEffect,
+            reprintedEffectDelay
+        );
+    }
+}
+
+// =========================
 // Double Feature
 // =========================
 

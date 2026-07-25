@@ -22,40 +22,130 @@ Settings | Cinema Stub
 
         <div class="cinema-logo__beam">
             <p class="cinema-logo__page">
-                ACCOUNT
+                PROJECTION ROOM
             </p>
 
             <h1 class="cinema-logo__title">
-                SETTINGS
+                CINEMA STUB
             </h1>
         </div>
     </header>
 
-    <div class="settings-menu">
+    <section
+        class="settings-console"
+        aria-labelledby="settings-console-title"
+    >
+        <span
+            class="settings-console__screw
+                   settings-console__screw--top-left"
+            aria-hidden="true"
+        ></span>
 
-        <a
-            class="settings-menu__link"
-            href="{{ url_for('main.change_password') }}"
-        >
-            CHANGE PASSWORD
-        </a>
+        <span
+            class="settings-console__screw
+                   settings-console__screw--top-right"
+            aria-hidden="true"
+        ></span>
 
-        <a
-            class="settings-menu__link settings-menu__link--logout"
-            href="{{ url_for('main.logout') }}"
-        >
-            LOG OUT
-        </a>
+        <span
+            class="settings-console__screw
+                   settings-console__screw--bottom-left"
+            aria-hidden="true"
+        ></span>
 
-    </div>
+        <span
+            class="settings-console__screw
+                   settings-console__screw--bottom-right"
+            aria-hidden="true"
+        ></span>
 
-   <a
-    class="movie-form__back"
-    href="{{ url_for('main.index') }}"
->
-    ← BACK TO TOP
-</a>
-    </nav>
+        <header class="settings-console__header">
+            <div>
+                <p class="settings-console__eyebrow">
+                    SYSTEM CONTROL
+                </p>
+
+                <h2
+                    id="settings-console-title"
+                    class="settings-console__title"
+                >
+                    SETTINGS
+                </h2>
+            </div>
+
+            <div
+                class="settings-console__status"
+                aria-label="System ready"
+            >
+                <span
+                    class="settings-console__lamp"
+                    aria-hidden="true"
+                ></span>
+
+                <span>READY</span>
+            </div>
+        </header>
+
+        <div class="settings-console__panel">
+
+            <a
+                class="settings-control"
+                href="{{ url_for('main.change_password') }}"
+            >
+                <span
+                    class="settings-control__light"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="settings-control__text">
+                    <small>SECURITY LOCK</small>
+                    <strong>CHANGE PASSWORD</strong>
+                </span>
+
+                <span
+                    class="settings-control__button"
+                    aria-hidden="true"
+                >
+                    OPEN
+                </span>
+            </a>
+
+            <a
+                class="settings-control settings-control--logout"
+                href="{{ url_for('main.logout') }}"
+            >
+                <span
+                    class="settings-control__light"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="settings-control__text">
+                    <small>END SESSION</small>
+                    <strong>LOG OUT</strong>
+                </span>
+
+                <span
+                    class="settings-control__button"
+                    aria-hidden="true"
+                >
+                    EXIT
+                </span>
+            </a>
+
+        </div>
+
+        <footer class="settings-console__footer">
+            <span>UNIT CS-01</span>
+            <span>PROJECTOR STANDBY</span>
+        </footer>
+    </section>
+
+    <a
+        class="movie-form__back"
+        href="{{ url_for('main.index') }}"
+    >
+        ← BACK TO TOP
+    </a>
 
 </section>
 
