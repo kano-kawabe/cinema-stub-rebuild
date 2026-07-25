@@ -71,7 +71,7 @@ My Collection
 
     </form>
 
-    {% if movies %}
+        {% if movies %}
 
         <ul>
             {% for movie in movies %}
@@ -81,17 +81,76 @@ My Collection
             {% endfor %}
         </ul>
 
-        <div class="collection-indicator" aria-label="半券の位置">
-    {% for movie in movies %}
-        <span class="collection-indicator__dot"></span>
-    {% endfor %}
-</div>
+        <div
+            class="collection-indicator"
+            aria-label="半券の位置"
+        >
+            {% for movie in movies %}
+                <span class="collection-indicator__dot"></span>
+            {% endfor %}
+        </div>
+
+    {% elif keyword %}
+
+        <section
+            class="no-tickets"
+            role="status"
+            aria-live="polite"
+        >
+            <div
+                class="no-tickets__tear
+                       no-tickets__tear--left"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="no-tickets__tear
+                       no-tickets__tear--right"
+                aria-hidden="true"
+            ></div>
+
+            <p class="no-tickets__label">
+                SEARCH RESULT
+            </p>
+
+            <h2 class="no-tickets__title">
+                NO TICKETS FOUND
+            </h2>
+
+            <p class="no-tickets__keyword">
+                “{{ keyword }}”
+            </p>
+
+            <div
+                class="no-tickets__divider"
+                aria-hidden="true"
+            ></div>
+
+            <p class="no-tickets__message">
+                TRY ANOTHER MOVIE TITLE
+            </p>
+
+            <div
+                class="no-tickets__barcode"
+                aria-hidden="true"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </section>
 
     {% else %}
 
         <p class="empty-state-message">
-    Your collection is empty.
-</p>
+            Your collection is empty.
+        </p>
 
     {% endif %}
 

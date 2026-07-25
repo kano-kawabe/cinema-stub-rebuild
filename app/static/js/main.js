@@ -1178,6 +1178,44 @@ if (
 }
 
 // =========================
+// Newly Issued Ticket
+// =========================
+
+const issuedMovieId = Number(
+    currentUrl.searchParams.get("issued")
+);
+
+if (
+    collectionPage
+    && Number.isInteger(issuedMovieId)
+    && issuedMovieId > 0
+) {
+    const issuedCard = collectionPage.querySelector(
+        `.movie-card[data-movie-id="${issuedMovieId}"]`
+    );
+
+    currentUrl.searchParams.delete("issued");
+
+    window.history.replaceState(
+        {},
+        "",
+        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+    );
+
+    if (issuedCard) {
+        issuedCard.classList.add(
+            "movie-card--newly-issued"
+        );
+
+        window.setTimeout(() => {
+            issuedCard.classList.remove(
+                "movie-card--newly-issued"
+            );
+        }, 900);
+    }
+}
+
+// =========================
 // Double Feature
 // =========================
 

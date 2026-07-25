@@ -246,7 +246,9 @@ def create_movie_from_candidate():
 
     flash("Added to Collection.", "success")
 
-    collection_params = {}
+    collection_params = {
+        "issued": new_movie_id,
+    }
 
     if new_achievements:
         collection_params["achievement"] = (
