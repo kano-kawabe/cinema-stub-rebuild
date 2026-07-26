@@ -1415,7 +1415,7 @@
 /* ナビカードの最終調整 */
 
 .top-nav {
-    margin-top: 4px;
+    /* margin-top: 4px; */
     margin-bottom: 20px;
 }
 
@@ -1853,4 +1853,16 @@
 .top-nav__link--active {
     border-color: #c9baa6;
     border-bottom-color: #b98d3b;
+}
+
+/* SETTINGSの歯車だけ少し下げる */
+.start-card--issue .top-nav__settings::before {
+    position: relative;
+    top: 2px;
+}
+
+/* 起動画面のロゴを少し上へ */
+.app-launch__logo {
+    position: relative;
+    top: -10svh;
 }
