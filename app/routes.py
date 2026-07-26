@@ -560,7 +560,9 @@ def watch_to_collection(movie_id):
 
             flash("Added to Collection.", "success")
 
-            collection_params = {}
+            collection_params = {
+                "issued": new_movie_id,
+            }
 
             if new_achievements:
                 collection_params["achievement"] = (

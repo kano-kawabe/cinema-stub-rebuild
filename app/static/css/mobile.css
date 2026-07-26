@@ -1143,3 +1143,702 @@
 .movie-form__group input[type="date"]::-webkit-datetime-edit {
     text-align: left;
 }
+
+/* ========================================
+   Mobile Navigation Icons
+======================================== */
+
+.top-nav {
+    gap: 2px;
+    margin-top: 2px;
+    margin-bottom: 16px;
+}
+
+.top-nav__divider {
+    display: none;
+}
+
+.top-nav__link,
+.start-card--issue .top-nav__settings {
+    position: relative;
+    top: 0;
+
+    width: 64px;
+    min-width: 64px;
+    height: auto;
+    min-height: 48px;
+    margin-left: 0;
+    padding: 6px 3px 5px;
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    color: #25211e;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+
+    box-shadow: none;
+}
+
+.top-nav__link::before {
+    width: 22px;
+    height: 19px;
+
+    display: grid;
+    place-items: center;
+
+    color: currentColor;
+
+    font-family:
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+/* ISSUE TICKET */
+.start-card:not(.start-card--issue)
+.top-nav__link:nth-of-type(1)::before {
+    content: "▭";
+    font-size: 24px;
+}
+
+/* ABOUT */
+.start-card--issue
+.top-nav__link:nth-of-type(1)::before {
+    content: "ⓘ";
+    font-size: 16px;
+}
+
+/* COLLECTION */
+.top-nav__link:nth-of-type(2)::before {
+    content: "▦";
+    font-size: 18px;
+}
+
+/* WATCH LIST */
+.top-nav__link:nth-of-type(3)::before {
+    content: "♡";
+    font-size: 21px;
+}
+
+/* 既存のCSS歯車を文字の歯車＋ラベルに切り替える */
+.start-card--issue .top-nav__settings {
+    font-size: 0px;
+    text-transform: uppercase;
+}
+
+.start-card--issue .top-nav__settings::before {
+    content: none;
+}
+
+.start-card--issue .top-nav__settings::after {
+    content: "Settings";
+
+    position: static;
+
+    width: auto;
+    height: auto;
+
+    background: transparent;
+    border-radius: 0;
+
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+
+    transform: none;
+}
+
+.top-nav__link--active {
+    padding: 6px 3px 5px;
+
+    color: #8a6a2a;
+    background: #fffdf8;
+    border: 1px solid rgba(138, 106, 42, 0.34);
+    border-bottom: 2px solid #b98d3b;
+}
+
+.start-card--about .top-nav__link {
+    color: #f4ecdf;
+}
+
+.top-nav__link:active,
+.start-card--issue .top-nav__settings:active {
+    color: #8f3f46;
+    background: rgba(255, 253, 248, 0.72);
+    border-color: rgba(37, 33, 30, 0.18);
+
+    transform: translateY(1px) scale(0.98);
+}
+
+.start-card--about .top-nav__link:active {
+    color: #d2a96c;
+    background: rgba(255, 248, 235, 0.06);
+    border-color: rgba(244, 236, 223, 0.22);
+}
+
+/* =========================
+   Mobile navigation spacing
+========================= */
+
+.top-nav {
+    gap: 9px;
+    margin-top: 6px;
+    margin-bottom: 22px;
+}
+
+.top-nav__link:nth-of-type(4)::before {
+    content: none !important;
+}
+
+.top-nav__stamp-icon {
+    transform: scale(0.9);
+    transform-origin: center bottom;
+}
+
+/* ナビをロゴと同じデザインへ寄せる */
+
+.top-nav {
+    margin-top: -6px;
+    margin-bottom: 20px;
+}
+
+.top-nav__link {
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+}
+
+.start-card--issue .top-nav__settings::after {
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+}
+
+/* =========================
+   Navigation card trial
+========================= */
+
+.top-nav {
+    gap: 8px;
+    margin-top: -6px;
+    margin-bottom: 22px;
+}
+
+.top-nav__link,
+.start-card--issue .top-nav__settings {
+    width: 68px;
+    min-width: 68px;
+    min-height: 52px;
+    padding: 6px 3px 5px;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 8px;
+
+    box-shadow: none;
+}
+
+/* 文字を前のデザインへ戻す */
+.top-nav__link {
+    color: #25211e;
+
+    font-family: inherit;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.start-card--issue .top-nav__settings::after {
+    color: #25211e;
+
+    font-family: inherit;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+/* 選択中 */
+.top-nav__link--active {
+    color: #8a6a2a;
+    background: #fffdf8;
+
+    border: 1px solid #25211e;
+    border-bottom: 3px solid #b98d3b;
+}
+
+/* ABOUTの黒背景でも白いカードにする */
+.start-card--about .top-nav__link {
+    color: #25211e;
+    background: #fffdf8;
+    border-color: #25211e;
+}
+
+/* ナビカードの黒枠を柔らかくする */
+
+.top-nav__link,
+.start-card--issue .top-nav__settings {
+    border-color: #c9baa6;
+
+    box-shadow:
+        0 2px 0 rgba(92, 74, 61, 0.10);
+}
+
+/* 選択中はゴールドの下線を残す */
+.top-nav__link--active {
+    border-color: #c9baa6;
+    border-bottom-color: #b98d3b;
+}
+
+/* ABOUTは今のかわいさを維持 */
+.start-card--about .top-nav__link {
+    border-color: transparent;
+
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* ナビカードの最終調整 */
+
+.top-nav {
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+.top-nav__link,
+.start-card--issue .top-nav__settings,
+.start-card--about .top-nav__link {
+    box-shadow: none;
+}
+
+/* =========================
+   Ticket form card
+   ISSUE・EDIT・WATCH発行 共通
+========================= */
+
+.start-card--issue .movie-form,
+.start-card--ticket-form .movie-form {
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 16px 20px;
+
+    background: #fffdf8;
+
+    border: 1px solid #c9baa6;
+    border-radius: 12px;
+
+    box-shadow: none;
+}
+
+/* 白いカードと入力欄を区別する */
+.start-card--issue
+.movie-form__group input[type="text"],
+.start-card--issue
+.movie-form__group input[type="date"],
+.start-card--issue
+.movie-form__group textarea,
+.start-card--ticket-form
+.movie-form__group input[type="text"],
+.start-card--ticket-form
+.movie-form__group input[type="date"],
+.start-card--ticket-form
+.movie-form__group textarea {
+    background: #f8f2e8;
+}
+
+/* カード内の最初の余白 */
+.start-card--issue
+.movie-form__group:first-child,
+.start-card--ticket-form
+.movie-form__group:first-child {
+    margin-top: 0;
+}
+
+/* ボタン下の余白 */
+.start-card--issue
+.movie-form button[type="submit"],
+.start-card--ticket-form
+.movie-form button[type="submit"] {
+    margin-bottom: 0;
+}
+
+/* ボタンの切り欠きを白いカードに合わせる */
+.start-card--issue
+.movie-form button[type="submit"]::before,
+.start-card--issue
+.movie-form button[type="submit"]::after,
+.start-card--ticket-form
+.movie-form button[type="submit"]::before,
+.start-card--ticket-form
+.movie-form button[type="submit"]::after {
+    background: #fffdf8;
+}
+
+.start-card--issue .top-nav {
+    margin-bottom: 14px;
+}
+
+.start-card--collection .top-nav {
+    margin-bottom: 14px;
+}
+
+/* EDIT・DELETEをCSS線画アイコンにする */
+.movie-card__edit-button,
+.movie-card__delete-button {
+    width: 22px;
+    height: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #5f564a;
+}
+
+/* 鉛筆 */
+.movie-card__edit-icon {
+    position: relative;
+
+    width: 14px;
+    height: 5px;
+
+    border: 1px solid currentColor;
+    border-radius: 1px;
+
+    transform: rotate(-45deg);
+}
+
+.movie-card__edit-icon::before {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    right: -5px;
+
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 4px solid currentColor;
+}
+
+.movie-card__edit-icon::after {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: 3px;
+
+    width: 1px;
+    height: 5px;
+
+    background: currentColor;
+}
+
+/* 消しゴム */
+.movie-card__delete-icon {
+    position: relative;
+
+    width: 14px;
+    height: 9px;
+
+    border: 1px solid currentColor;
+    border-radius: 2px;
+
+    transform: rotate(-35deg);
+}
+
+.movie-card__delete-icon::after {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: 5px;
+
+    width: 1px;
+    height: 9px;
+
+    background: currentColor;
+}
+
+/* 画面には出さず、読み上げでは残す */
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+.movie-card__edit-button {
+    position: relative;
+    top: -2px;
+}
+
+.movie-card__edit-button,
+.movie-card__delete-button {
+    color: #9d3e49;
+}
+
+.movie-card__edit-icon,
+.movie-card__delete-icon {
+    border-width: 1.5px;
+}
+
+.movie-card__edit-icon::after,
+.movie-card__delete-icon::after {
+    width: 1.5px;
+}
+
+/* Collection操作アイコン：最終調整 */
+.start-card--collection .movie-card__actions {
+    left: auto;
+    right: 14px;
+
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    line-height: 0;
+}
+
+.start-card--collection .movie-card__actions form {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-card--collection .movie-card__actions a,
+.start-card--collection .movie-card__actions button {
+    position: static;
+
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+    margin: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #5f564a;
+}
+
+/* 以前の top: -2px を解除 */
+.start-card--collection .movie-card__edit-button {
+    top: auto;
+}
+
+/* 鉛筆本体 */
+.start-card--collection .movie-card__edit-icon {
+    position: relative;
+
+    box-sizing: border-box;
+    width: 14px;
+    height: 6px;
+
+    border: 1px solid currentColor;
+    border-radius: 1px;
+
+    transform: rotate(-45deg);
+}
+
+/* ペン先を本体に重ね、隙間をなくす */
+.start-card--collection .movie-card__edit-icon::before {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    right: -4px;
+
+    width: 6px;
+    height: 6px;
+
+    border: 0;
+    background: currentColor;
+
+    clip-path: polygon(
+        0 0,
+        100% 50%,
+        0 100%
+    );
+
+    transform: translateY(-50%);
+}
+
+/* 鉛筆のおしり */
+.start-card--collection .movie-card__edit-icon::after {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: 3px;
+
+    width: 1px;
+    height: 6px;
+
+    background: currentColor;
+}
+
+/* 消しゴムを元の線画に戻す */
+.start-card--collection .movie-card__delete-icon {
+    position: relative;
+
+    box-sizing: border-box;
+    width: 14px;
+    height: 9px;
+
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    background: transparent;
+
+    transform: rotate(-35deg);
+}
+
+.start-card--collection .movie-card__delete-icon::before {
+    content: none;
+}
+
+.start-card--collection .movie-card__delete-icon::after {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: 5px;
+
+    width: 1px;
+    height: 9px;
+
+    border: 0;
+    border-radius: 0;
+    background: currentColor;
+}
+
+/* ♡も同じ線の柔らかさへ */
+.start-card--collection .movie-card__favorite-icon path {
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 鉛筆を一続きの線画にする */
+.start-card--collection .movie-card__edit-icon {
+    position: relative;
+
+    width: 17px;
+    height: 7px;
+
+    border: 0;
+    border-radius: 0;
+    background: currentColor;
+
+    clip-path: polygon(
+        0 0,
+        12px 0,
+        17px 50%,
+        12px 100%,
+        0 100%
+    );
+
+    transform: rotate(-45deg);
+}
+
+/* 内側をカード色で抜いて線画にする */
+.start-card--collection .movie-card__edit-icon::before {
+    content: "";
+
+    position: absolute;
+    top: 1px;
+    left: 1px;
+
+    width: 14px;
+    height: 5px;
+
+    border: 0;
+    background: #fffdf8;
+
+    clip-path: polygon(
+        0 0,
+        10px 0,
+        14px 50%,
+        10px 100%,
+        0 100%
+    );
+
+    transform: none;
+}
+
+/* 鉛筆のおしりの線 */
+.start-card--collection .movie-card__edit-icon::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 4px;
+
+    width: 1px;
+    height: 7px;
+
+    background: currentColor;
+}
+
+/* 3つのアイコンの見た目の下端を揃える */
+.start-card--collection .movie-card__edit-icon {
+    transform:
+        translateY(-4px)
+        rotate(-45deg);
+}
+
+.start-card--collection .movie-card__delete-icon {
+    transform:
+        translateY(-2px)
+        rotate(-35deg);
+}
+
+.start-card--collection .movie-card__favorite-icon {
+    transform: translateY(-2px);
+}
+
+/* SETTINGSアイコンをほかの3つと同じサイズにする */
+.start-card--issue .top-nav__settings {
+    color: #8a6a2a;
+}
+
+.start-card--issue .top-nav__settings::before {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    margin-bottom: 3px;
+
+    clip-path: none;
+}
+
+/* WATCH LIST・STAMP BOOKもCollectionと同じ余白にする */
+.start-card:has(.movie-form--watch-list) .top-nav,
+.start-card--achievements .top-nav {
+    margin-bottom: 14px;
+}

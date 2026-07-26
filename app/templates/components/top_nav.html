@@ -4,27 +4,64 @@
         class="top-nav__link{% if request.endpoint == 'main.index' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.index') }}"
     >
+        <span
+            class="top-nav__icon top-nav__icon--ticket"
+            aria-hidden="true"
+        ></span>
         Issue Ticket
     </a>
 
-    <span class="top-nav__divider" aria-hidden="true">│</span>
+    <span
+        class="top-nav__divider"
+        aria-hidden="true"
+    >│</span>
 
     <a
-        class="top-nav__link{% if request.endpoint in ('main.collection', 'main.achievements') %} top-nav__link--active{% endif %}"
+        class="top-nav__link{% if request.endpoint == 'main.collection' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.collection') }}"
     >
+        <span
+            class="top-nav__icon top-nav__icon--collection"
+            aria-hidden="true"
+        ></span>
         Collection
     </a>
 
-    <span class="top-nav__divider" aria-hidden="true">│</span>
+    <span
+        class="top-nav__divider"
+        aria-hidden="true"
+    >│</span>
 
     <a
         class="top-nav__link{% if request.endpoint == 'main.watch_list' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.watch_list') }}"
     >
+        <span
+            class="top-nav__icon top-nav__icon--watch"
+            aria-hidden="true"
+        ></span>
         Watch List
+    </a>
+
+    <span
+        class="top-nav__divider"
+        aria-hidden="true"
+    >│</span>
+
+    <a
+        class="top-nav__link{% if request.endpoint == 'main.achievements' %} top-nav__link--active{% endif %}"
+        href="{{ url_for('main.achievements') }}"
+    >
+        <span
+            class="top-nav__icon top-nav__icon--trophy"
+            aria-hidden="true"
+        ></span>
+        Stamp Book
     </a>
 
 </nav>
 
-    <div class="filmstrip" aria-hidden="true"></div>
+<div
+    class="filmstrip"
+    aria-hidden="true"
+></div>

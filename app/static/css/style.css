@@ -6492,3 +6492,597 @@ body:has(.start-card--achievements) {
         animation: none;
     }
 }
+
+/* ==================================================
+   Shared Desktop Stage
+================================================== */
+
+@media (min-width: 768px) {
+    :root {
+        --color-desktop-surround: #e7ded0;
+    }
+
+    body,
+    body:has(.start-card--collection),
+    body:has(.start-card--achievements) {
+        background: var(--color-desktop-surround);
+    }
+
+    body:has(.start-card--about) {
+        background: #191614;
+    }
+
+    .site-main {
+        min-height: 100vh;
+        padding: 24px;
+        align-items: stretch;
+    }
+
+    .start-card,
+    .start-card--collection,
+    .start-card--achievements,
+    .start-card--candidates,
+    .start-card--about {
+        width: min(100%, 1100px);
+        min-height: calc(100vh - 48px);
+        margin: 0 auto;
+        padding: 48px clamp(32px, 5vw, 64px);
+
+        border-radius: 14px;
+    }
+
+    /* 入力ページは紙面だけ共通化し、中身の読みやすい幅は保つ */
+    .start-card:not(.start-card--collection):not(.start-card--candidates):not(.start-card--about):not(.start-card--achievements)
+    .movie-form {
+        width: min(100%, 520px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .start-card--issue {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .start-card--issue .cinema-logo,
+    .start-card--issue .top-nav {
+        width: min(100%, 520px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .start-card--issue .ticket-stamp {
+        right: calc(50% - 238px);
+    }
+
+    /* 中くらいのPC幅では、半券の読みやすさを優先して2列 */
+    .start-card--collection > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+
+    .start-card--collection > ul > li:only-child {
+        width: min(100%, 520px);
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+}
+
+/* ==================================================
+   Collection - Desktop Sticker Book
+================================================== */
+
+@media (min-width: 1200px) {
+    .start-card--collection {
+        width: min(100%, 1320px);
+        padding: 52px clamp(44px, 4vw, 60px) 64px;
+    }
+
+    .start-card--collection .cinema-logo {
+        width: min(100%, 560px);
+        margin-bottom: 8px;
+
+        transform: scale(1.08);
+        transform-origin: center bottom;
+    }
+
+    .start-card--collection .collection-search {
+        width: min(100%, 900px);
+        margin-bottom: 34px;
+    }
+
+    .start-card--collection > ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px 24px;
+    }
+
+    .start-card--collection > ul > li {
+        position: relative;
+        z-index: 0;
+
+        transform-origin: center center;
+
+        transition:
+            transform 220ms ease,
+            filter 220ms ease;
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 1) {
+        transform: rotate(-0.65deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 2) {
+        transform: rotate(0.4deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 3) {
+        transform: rotate(-0.25deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 4) {
+        transform: rotate(0.55deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 5) {
+        transform: rotate(-0.35deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):nth-child(6n) {
+        transform: rotate(0.25deg);
+    }
+
+    .start-card--collection > ul > li:not(:only-child):hover,
+    .start-card--collection > ul > li:not(:only-child):focus-within {
+        z-index: 2;
+
+        transform:
+            translateY(-5px)
+            rotate(0deg);
+
+        filter: drop-shadow(
+            0 8px 8px rgba(77, 61, 45, 0.10)
+        );
+    }
+
+    .start-card--collection > ul > li:only-child {
+        width: min(100%, 400px);
+    }
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+    .start-card--collection > ul > li {
+        transition: none;
+    }
+}
+
+/* ==================================================
+   Desktop Navigation Icons
+================================================== */
+
+@media (min-width: 768px) {
+    .top-nav {
+        gap: 8px;
+        margin-top: 4px;
+        margin-bottom: 22px;
+    }
+
+    .top-nav__divider {
+        display: none;
+    }
+
+    .top-nav__link,
+    .top-nav__settings {
+        width: 78px;
+        min-height: 54px;
+        padding: 7px 5px 6px;
+
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        color: #25211e;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 8px;
+
+        font-size: 9px;
+        line-height: 1;
+        letter-spacing: 0.08em;
+
+        transition:
+            color 180ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease,
+            transform 180ms ease;
+    }
+
+    .top-nav__link::before {
+        width: 24px;
+        height: 22px;
+
+        display: grid;
+        place-items: center;
+
+        color: currentColor;
+
+        font-family:
+            "Helvetica Neue",
+            Arial,
+            sans-serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    /* ISSUE TICKET */
+    .start-card:not(.start-card--issue)
+    .top-nav__link:nth-of-type(1)::before {
+        content: "▭";
+        font-size: 27px;
+    }
+
+    /* ABOUT */
+    .start-card--issue
+    .top-nav__link:nth-of-type(1)::before {
+        content: "ⓘ";
+        font-size: 18px;
+    }
+
+    /* COLLECTION */
+    .top-nav__link:nth-of-type(2)::before {
+        content: "▦";
+        font-size: 20px;
+    }
+
+    /* WATCH LIST */
+    .top-nav__link:nth-of-type(3)::before {
+        content: "♡";
+        font-size: 23px;
+    }
+
+    .top-nav__settings {
+        position: relative;
+        top: 0;
+
+        margin-left: 0;
+
+        font-size: 19px;
+        text-transform: uppercase;
+    }
+
+    .top-nav__settings::after {
+        content: "Settings";
+
+        font-size: 9px;
+        line-height: 1;
+        letter-spacing: 0.08em;
+    }
+
+    .top-nav__link:hover,
+    .top-nav__settings:hover {
+        color: #8f3f46;
+        background: rgba(255, 253, 248, 0.72);
+        border-color: rgba(37, 33, 30, 0.18);
+
+        transform: translateY(-2px);
+    }
+
+    .top-nav__link--active {
+        padding: 7px 5px 6px;
+
+        color: #8a6a2a;
+        background: #fffdf8;
+        border: 1px solid rgba(138, 106, 42, 0.34);
+        border-bottom: 2px solid #b98d3b;
+    }
+
+    .start-card--about .top-nav__link,
+    .start-card--about .top-nav__settings {
+        color: #f4ecdf;
+    }
+
+    .start-card--about .top-nav__link:hover,
+    .start-card--about .top-nav__settings:hover {
+        color: #d2a96c;
+        background: rgba(255, 248, 235, 0.06);
+        border-color: rgba(244, 236, 223, 0.22);
+    }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+    .top-nav__link,
+    .top-nav__settings {
+        transition: none;
+    }
+}
+
+/* =========================
+   Navigation icon colors
+========================= */
+
+/* 表示されなかった文字の🏆を消す */
+.top-nav__link:nth-of-type(4)::before {
+    content: none !important;
+}
+
+/* CSSで作るトロフィー */
+.top-nav__stamp-icon {
+    position: relative;
+
+    width: 24px;
+    height: 10px;
+    margin-bottom: 9px;
+
+    display: block;
+
+    color: #b8871c;
+
+    border: 2px solid currentColor;
+    border-top: 0;
+    border-radius: 0 0 9px 9px;
+}
+
+.top-nav__stamp-icon::before {
+    content: "";
+
+    position: absolute;
+    left: 4px;
+    top: -2px;
+
+    width: 12px;
+    height: 10px;
+
+    background: currentColor;
+    border-radius: 2px 2px 7px 7px;
+}
+
+.top-nav__stamp-icon::after {
+    content: "";
+
+    position: absolute;
+    left: 5px;
+    top: 9px;
+
+    width: 10px;
+    height: 10px;
+
+    background:
+        linear-gradient(currentColor, currentColor)
+        center top / 2px 7px no-repeat,
+        linear-gradient(currentColor, currentColor)
+        center bottom / 10px 2px no-repeat;
+}
+
+/* ISSUE TICKET */
+.start-card:not(.start-card--issue)
+.top-nav__link:nth-of-type(1)::before {
+    color: #9d3e49;
+}
+
+/* ABOUT */
+.start-card--issue
+.top-nav__link:nth-of-type(1)::before {
+    color: #a26c42;
+}
+
+/* COLLECTION */
+.top-nav__link:nth-of-type(2)::before {
+    color: #a47b27;
+}
+
+/* WATCH LIST */
+.top-nav__link:nth-of-type(3)::before {
+    color: #b24e61;
+}
+
+/* SETTINGS */
+.start-card--issue .top-nav__settings {
+    color: #8a6a2a;
+}
+
+/* ABOUTの黒背景用 */
+.start-card--about
+.top-nav__link:nth-of-type(1)::before {
+    color: #d57980;
+}
+
+.start-card--about
+.top-nav__link:nth-of-type(2)::before,
+.start-card--about
+.top-nav__stamp-icon {
+    color: #d2a96c;
+}
+
+.start-card--about
+.top-nav__link:nth-of-type(3)::before {
+    color: #df8492;
+}
+
+.start-card--collection
+.movie-card__actions
+.movie-card__favorite-button:not(
+    .movie-card__favorite-button--active
+) {
+    color: #5f564a;
+}
+
+/* ♡の線を文房具アイコンに合わせる */
+.movie-card__favorite-icon path {
+    stroke-width: 1.4;
+}
+
+/* 鉛筆のペン先を本体にぴったり接続 */
+.movie-card__edit-icon::before {
+    top: -1.5px;
+    right: -4px;
+
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+}
+
+/* ========================================
+   Top navigation：固定CSS線画アイコン
+======================================== */
+
+/* 以前の文字記号 ▭・▦・♡ を完全に消す */
+.top-nav__link::before {
+    content: none !important;
+}
+
+/* 4アイコン共通 */
+.top-nav__icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 3px;
+
+    display: block;
+    flex: 0 0 22px;
+
+    background-color: currentColor;
+
+    -webkit-mask-image: var(--top-nav-icon);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+
+    mask-image: var(--top-nav-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* 半券 */
+.top-nav__icon--ticket {
+    color: #9d3e49;
+
+    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%207h18v3a2%202%200%200%200%200%204v3H3v-3a2%202%200%200%200%200-4V7Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* コレクション棚 */
+.top-nav__icon--collection {
+    color: #a47b27;
+
+    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%221%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M9.33%204v16M14.67%204v16M4%209.33h16M4%2014.67h16%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ハート */
+.top-nav__icon--heart {
+    color: #b24e61;
+
+    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78L12%2021.23l8.84-8.84a5.5%205.5%200%200%200%200-7.78Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* トロフィー */
+.top-nav__icon--trophy {
+    color: #b8871c;
+
+    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8%204h8v5a4%204%200%200%201-8%200V4Zm4%209v5M8%2021h8M9%2018h6M8%206H4v2a4%204%200%200%200%204%204M16%206h4v2a4%204%200%200%201-4%204%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Aboutの黒背景でも色を維持 */
+.start-card--about .top-nav__icon--ticket {
+    color: #d57980;
+}
+
+.start-card--about .top-nav__icon--collection,
+.start-card--about .top-nav__icon--trophy {
+    color: #d2a96c;
+}
+
+.start-card--about .top-nav__icon--heart {
+    color: #df8492;
+}
+
+/* ========================================
+   TOP画面専用ナビ：CSS線画アイコン
+======================================== */
+
+/* TOPのアイコン共通 */
+.start-card--issue .top-nav__link::before,
+.start-card--issue .top-nav__settings::before {
+    content: "" !important;
+
+    width: 22px;
+    height: 22px;
+    margin-bottom: 3px;
+
+    display: block;
+    flex: 0 0 22px;
+
+    background-color: currentColor;
+
+    -webkit-mask-image: var(--issue-nav-icon);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+
+    mask-image: var(--issue-nav-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* ABOUT */
+.start-card--issue
+.top-nav__link:nth-of-type(1)::before {
+    color: #a26c42;
+
+    --issue-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M12%2010.5v6M12%207.5h.01%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* COLLECTION */
+.start-card--issue
+.top-nav__link:nth-of-type(2)::before {
+    color: #a47b27;
+
+    --issue-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%221%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M9.33%204v16M14.67%204v16M4%209.33h16M4%2014.67h16%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* WATCH LIST */
+.start-card--issue
+.top-nav__link:nth-of-type(3)::before {
+    color: #b24e61;
+
+    --issue-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78L12%2021.23l8.84-8.84a5.5%205.5%200%200%200%200-7.78Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* SETTINGS：元の文字の歯車を隠す */
+.start-card--issue .top-nav__settings {
+    color: #8a6a2a;
+    font-size: 0;
+}
+
+/* SETTINGSのCSS線画 */
+.start-card--issue .top-nav__settings::before {
+    --issue-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203.5v2M12%2018.5v2M3.5%2012h2M18.5%2012h2M6%206l1.4%201.4M16.6%2016.6%2018%2018M18%206l-1.4%201.4M7.4%2016.6%206%2018%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.5%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* SETTINGSの文字サイズを戻す */
+.start-card--issue .top-nav__settings::after {
+    font-size: 8px;
+}
+
+/* WATCH LIST：CSS線画ブックマーク */
+.top-nav__icon--watch {
+    color: #b24e61;
+
+    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6.5%204h11v16l-5.5-4-5.5%204V4Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* TOP画面のWATCH LISTも同じブックマーク */
+.start-card--issue
+.top-nav__link:nth-of-type(3)::before {
+    color: #b24e61;
+
+    --issue-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6.5%204h11v16l-5.5-4-5.5%204V4Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Aboutの黒背景用 */
+.start-card--about .top-nav__icon--watch {
+    color: #df8492;
+}
