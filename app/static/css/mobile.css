@@ -1842,3 +1842,15 @@
 .start-card--achievements .top-nav {
     margin-bottom: 14px;
 }
+
+/* ナビは通常時の線を隠す */
+.top-nav__link,
+.start-card--issue .top-nav__settings {
+    border: 1px solid transparent;
+}
+
+/* 選択中だけ枠線を表示 */
+.top-nav__link--active {
+    border-color: #c9baa6;
+    border-bottom-color: #b98d3b;
+}
