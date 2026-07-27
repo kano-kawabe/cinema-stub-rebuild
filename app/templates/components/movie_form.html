@@ -41,9 +41,17 @@
         ) %}
 
         <fieldset class="viewing-method">
-            <legend>
-                WATCHED AT
-            </legend>
+            <div
+    class="viewing-method"
+    role="radiogroup"
+    aria-labelledby="viewing-method-label"
+>
+    <div
+        class="viewing-method__legend"
+        id="viewing-method-label"
+    >
+        WATCHED AT
+    </div>
 
             <div class="viewing-method__choices">
                 <input
@@ -82,7 +90,7 @@
                     <strong>STREAMING</strong>
                 </label>
             </div>
-        </fieldset>
+        </div>
     </div>
 
 <div class="movie-form__group">

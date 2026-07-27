@@ -8818,7 +8818,7 @@ body:has(.anniversary-memory)::before {
     border: 0;
 }
 
-.viewing-method legend {
+.viewing-method__legend {
     margin-bottom: 7px;
 
     color: #8a6a2a;
@@ -8981,7 +8981,7 @@ body:has(.anniversary-memory)::before {
 }
 
 /* WATCHED AT - simple checkbox row */
-.viewing-method legend {
+.viewing-method__legend {
     margin-bottom: 9px;
 
     font-size: 12px;
@@ -9039,7 +9039,7 @@ body:has(.anniversary-memory)::before {
 }
 
 /* WATCHED AT見出しをほかのラベルとそろえる */
-.viewing-method legend {
+.viewing-method__legend {
     margin: 0 0 8px;
     padding: 0;
 }
