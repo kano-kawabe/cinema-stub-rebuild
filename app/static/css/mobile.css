@@ -1932,3 +1932,107 @@
 .start-card--issue .top-nav__settings::after {
     content: none;
 }
+
+/* WATCHED AT - mobile compact */
+.start-card--issue .viewing-method__input,
+.start-card--ticket-form .viewing-method__input {
+    position: absolute !important;
+
+    width: 1px !important;
+    height: 1px !important;
+
+    margin: -1px !important;
+    padding: 0 !important;
+
+    opacity: 0 !important;
+    appearance: none;
+    pointer-events: none;
+}
+
+.start-card--issue .viewing-method,
+.start-card--ticket-form .viewing-method {
+    margin-top: 10px;
+}
+
+.start-card--issue .viewing-method__option,
+.start-card--ticket-form .viewing-method__option {
+    min-height: 40px;
+    padding: 5px 3px;
+}
+
+.start-card--issue .viewing-method__option strong,
+.start-card--ticket-form .viewing-method__option strong {
+    font-size: 9px;
+}
+
+.start-card--issue .viewing-method__option span,
+.start-card--ticket-form .viewing-method__option span {
+    margin-top: 4px;
+    font-size: 6px;
+}
+
+/* WATCHED AT - checkboxと文字の重なり修正 */
+.start-card--issue
+.viewing-method__option,
+.start-card--ticket-form
+.viewing-method__option {
+    min-height: 40px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding:
+        8px
+        8px
+        8px
+        38px;
+}
+
+.start-card--issue
+.viewing-method__option strong,
+.start-card--ticket-form
+.viewing-method__option strong {
+    display: block;
+
+    font-size: 9px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* WATCHED AT - mobile final size */
+.start-card--issue
+.viewing-method legend,
+.start-card--ticket-form
+.viewing-method legend {
+    font-size: 12px;
+}
+
+.start-card--issue
+.viewing-method__option,
+.start-card--ticket-form
+.viewing-method__option,
+.start-card--issue
+.viewing-method__input:checked
++ .viewing-method__option,
+.start-card--ticket-form
+.viewing-method__input:checked
++ .viewing-method__option {
+    min-height: 28px;
+
+    padding: 4px 4px 4px 30px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.start-card--issue
+.viewing-method__option strong,
+.start-card--ticket-form
+.viewing-method__option strong {
+    font-size: 12px;
+    font-weight: 500;
+}

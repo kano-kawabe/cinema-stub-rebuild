@@ -96,6 +96,10 @@ def login_required(view):
 
     return wrapped_view
 
+@main.route("/register")
+def register():
+    return render_template("register.html")
+
 @main.route("/login", methods=("GET", "POST"))
 def login():
     if request.method == "POST":
@@ -163,12 +167,17 @@ def index():
     if request.method == "POST":
         title = request.form["title"].strip()
         watch_date = request.form["watch_date"]
+        viewing_method = request.form.get(
+            "viewing_method",
+            "theater",
+        )
         rating = request.form["rating"]
         memory = request.form["memory"].strip()
 
         error = validate_movie_form(
             title=title,
             watch_date=watch_date,
+            viewing_method=viewing_method,
             rating=rating,
         )
 
@@ -185,6 +194,7 @@ def index():
                 movies=movies,
                 form_data={
                     "watch_date": watch_date,
+                    "viewing_method": viewing_method,
                     "rating": rating,
                     "memory": memory,
                 },
@@ -206,12 +216,17 @@ def create_movie_from_candidate():
     poster_path = request.form.get("poster_path", "").strip() or None
     release_date = request.form.get("release_date", "").strip() or None
     watch_date = request.form["watch_date"]
+    viewing_method = request.form.get(
+        "viewing_method",
+        "theater",
+    )
     rating = request.form["rating"]
     memory = request.form["memory"].strip()
 
     error = validate_movie_form(
         title=title,
         watch_date=watch_date,
+        viewing_method=viewing_method,
         rating=rating,
     )
 
@@ -229,6 +244,7 @@ def create_movie_from_candidate():
         user_id=g.user["id"],
         title=title,
         watch_date=watch_date,
+        viewing_method=viewing_method,
         rating=int(rating),
         memory=memory,
         poster_path=poster_path,
@@ -278,7 +294,12 @@ def create_movie_from_candidate():
         )
     )
 
-def validate_movie_form(title, watch_date, rating):
+def validate_movie_form(
+    title,
+    watch_date,
+    rating,
+    viewing_method="theater",
+):
     """映画登録フォームの入力内容を確認する。"""
 
     if not title:
@@ -286,6 +307,12 @@ def validate_movie_form(title, watch_date, rating):
 
     if not watch_date:
         return "鑑賞日を入力してください。"
+
+    if viewing_method not in {
+        "theater",
+        "streaming",
+    }:
+        return "Choose where you watched the movie."
 
     if not rating:
         return "評価を選択してください。"
@@ -480,6 +507,7 @@ def watch_list():
                 candidate_mode="watch_list",
                 form_data={
                     "watch_date": "",
+                    "viewing_method": "theater",
                     "rating": "",
                     "memory": "",
                 },
@@ -539,6 +567,7 @@ def watch_to_collection(movie_id):
         "poster_path": watch_movie["poster_path"],
         "release_date": watch_movie["release_date"],
         "watch_date": "",
+        "viewing_method": "theater",
         "rating": "",
         "memory": "",
     }
@@ -546,12 +575,17 @@ def watch_to_collection(movie_id):
     if request.method == "POST":
         title = request.form["title"].strip()
         watch_date = request.form["watch_date"]
+        viewing_method = request.form.get(
+            "viewing_method",
+            "theater",
+        )
         rating = request.form["rating"]
         memory = request.form["memory"].strip()
 
         error = validate_movie_form(
             title=title,
             watch_date=watch_date,
+            viewing_method=viewing_method,
             rating=rating,
         )
 
@@ -568,6 +602,7 @@ def watch_to_collection(movie_id):
                 user_id=g.user["id"],
                 title=title,
                 watch_date=watch_date,
+                viewing_method=viewing_method,
                 rating=int(rating),
                 memory=memory,
                 poster_path=movie["poster_path"],
@@ -700,12 +735,17 @@ def edit_movie(movie_id):
     if request.method == "POST":
         title = request.form["title"].strip()
         watch_date = request.form["watch_date"]
+        viewing_method = request.form.get(
+            "viewing_method",
+            "theater",
+        )
         rating = request.form["rating"]
         memory = request.form["memory"].strip()
 
         error = validate_movie_form(
             title=title,
             watch_date=watch_date,
+            viewing_method=viewing_method,
             rating=rating,
         )
 
@@ -717,6 +757,7 @@ def edit_movie(movie_id):
                 user_id=g.user["id"],
                 title=title,
                 watch_date=watch_date,
+                viewing_method=viewing_method,
                 rating=int(rating),
                 memory=memory,
             )

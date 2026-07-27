@@ -34,6 +34,15 @@ def create_app():
 
         if users_table["table_name"] is None:
             db.init_db()
+        database.execute(
+            """
+            ALTER TABLE movies
+            ADD COLUMN IF NOT EXISTS viewing_method TEXT
+                NOT NULL DEFAULT 'theater'
+            """
+        )
+
+        database.commit()
 
     from app.routes import main
 

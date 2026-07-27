@@ -105,6 +105,15 @@ Choose a Movie
                             >
 
                             <input
+    type="hidden"
+    name="viewing_method"
+    value="{{ form_data.get(
+        'viewing_method',
+        'theater'
+    ) }}"
+>
+
+                            <input
                                 type="hidden"
                                 name="rating"
                                 value="{{ form_data['rating'] }}"

@@ -294,6 +294,7 @@ def save_movie(
     watch_date,
     rating,
     memory,
+    viewing_method="theater",
     poster_path=None,
     release_date=None,
 ):
@@ -317,6 +318,7 @@ def save_movie(
             user_id,
             title,
             watch_date,
+            viewing_method,
             rating,
             memory,
             ticket_number,
@@ -324,13 +326,14 @@ def save_movie(
             poster_path,
             release_date
         )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         RETURNING id
         """,
         (
             user_id,
             title,
             watch_date,
+            viewing_method,
             rating,
             memory,
             ticket_number,
@@ -355,6 +358,7 @@ def get_movies(user_id):
             id,
             title,
             watch_date,
+            viewing_method,
             rating,
             memory,
             favorite,
@@ -669,6 +673,7 @@ def get_movie_by_id(movie_id, user_id):
             id,
             title,
             watch_date,
+            viewing_method,
             rating,
             memory,
             favorite,
@@ -694,6 +699,7 @@ def update_movie(
     watch_date,
     rating,
     memory,
+    viewing_method="theater",
 ):
     """ログイン中のユーザーの映画を更新する。"""
 
@@ -705,6 +711,7 @@ def update_movie(
         SET
             title = %s,
             watch_date = %s,
+            viewing_method = %s,
             rating = %s,
             memory = %s
         WHERE id = %s
@@ -713,6 +720,7 @@ def update_movie(
         (
             title,
             watch_date,
+            viewing_method,
             rating,
             memory,
             movie_id,

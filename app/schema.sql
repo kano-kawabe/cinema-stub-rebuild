@@ -19,6 +19,8 @@ CREATE TABLE movies (
     user_id INTEGER NOT NULL,
     title TEXT NOT NULL,
     watch_date TEXT NOT NULL,
+    viewing_method TEXT NOT NULL DEFAULT 'theater'
+        CHECK (viewing_method IN ('theater', 'streaming')),
     rating INTEGER NOT NULL
         CHECK (rating BETWEEN 1 AND 5),
     memory TEXT,

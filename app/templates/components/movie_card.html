@@ -92,8 +92,12 @@
 </div>
 
         <p class="movie-card__admit">
-            ADMIT ONE
-        </p>
+    {% if movie["viewing_method"] == "streaming" %}
+        STREAMING
+    {% else %}
+        ADMIT ONE
+    {% endif %}
+</p>
 
         <div class="movie-card__header-content">
 
@@ -152,8 +156,12 @@
         </span>
 
         <span>
-            Seat {{ movie["seat"] }}
-        </span>
+    {% if movie["viewing_method"] == "streaming" %}
+    Home Screen
+{% else %}
+    Seat {{ movie["seat"] }}
+{% endif %}
+</span>
     </div>
 
 </div>

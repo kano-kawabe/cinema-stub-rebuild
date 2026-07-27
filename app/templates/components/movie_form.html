@@ -13,9 +13,8 @@
             value="{{ request.form.get('title', movie.title if movie else '') }}"
             required
         >
-            <div id="autocomplete-results" class="autocomplete-results"></div>
-
-    </div>
+<div id="autocomplete-results" class="autocomplete-results"></div>
+</div>
 
 
     <div class="movie-form__group">
@@ -33,6 +32,57 @@
 ) }}"
             required
         >
+
+        {% set current_viewing_method = request.form.get(
+            "viewing_method",
+            movie.viewing_method
+                if movie and movie.viewing_method
+                else "theater"
+        ) %}
+
+        <fieldset class="viewing-method">
+            <legend>
+                WATCHED AT
+            </legend>
+
+            <div class="viewing-method__choices">
+                <input
+                    class="viewing-method__input"
+                    id="viewing-method-theater"
+                    name="viewing_method"
+                    type="radio"
+                    value="theater"
+                    {% if current_viewing_method == "theater" %}
+                        checked
+                    {% endif %}
+                >
+
+                <label
+                    class="viewing-method__option"
+                    for="viewing-method-theater"
+                >
+                    <strong>THEATER</strong>
+                </label>
+
+                <input
+                    class="viewing-method__input"
+                    id="viewing-method-streaming"
+                    name="viewing_method"
+                    type="radio"
+                    value="streaming"
+                    {% if current_viewing_method == "streaming" %}
+                        checked
+                    {% endif %}
+                >
+
+                <label
+                    class="viewing-method__option"
+                    for="viewing-method-streaming"
+                >
+                    <strong>STREAMING</strong>
+                </label>
+            </div>
+        </fieldset>
     </div>
 
 <div class="movie-form__group">

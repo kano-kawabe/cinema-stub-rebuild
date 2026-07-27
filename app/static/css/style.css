@@ -8485,3 +8485,561 @@ body:has(.anniversary-memory)::before {
         opacity: 1;
     }
 }
+
+/* ========================================
+   PROJECTOR LOGO - hidden animation
+======================================== */
+
+.start-card > .cinema-logo
+.cinema-logo__projector {
+    cursor: pointer;
+}
+
+.cinema-logo--projector-playing
+.cinema-logo__reel--large {
+    animation:
+        projector-secret-reel
+        900ms
+        cubic-bezier(.2, .7, .3, 1)
+        both;
+}
+
+.cinema-logo--projector-playing
+.cinema-logo__reel--small {
+    animation:
+        projector-secret-reel-reverse
+        900ms
+        cubic-bezier(.2, .7, .3, 1)
+        both;
+}
+
+.cinema-logo--projector-playing
+.cinema-logo__projector-body {
+    animation:
+        projector-secret-rumble
+        620ms
+        ease-in-out
+        both;
+}
+
+.cinema-logo--projector-playing
+.cinema-logo__projector-lens {
+    animation:
+        projector-secret-lens
+        900ms
+        ease-out
+        both;
+}
+
+.cinema-logo--projector-playing
+.cinema-logo__beam::before {
+    transform-origin: left center;
+
+    animation:
+        projector-secret-beam
+        1050ms
+        ease-out
+        both;
+}
+
+@keyframes projector-secret-reel {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes projector-secret-reel-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-720deg);
+    }
+}
+
+@keyframes projector-secret-rumble {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(-1px, 1px);
+    }
+
+    40% {
+        transform: translate(1px, -1px);
+    }
+
+    60% {
+        transform: translate(-1px, 0);
+    }
+
+    80% {
+        transform: translate(1px, 1px);
+    }
+}
+
+@keyframes projector-secret-lens {
+    0%,
+    100% {
+        background: currentColor;
+        box-shadow: none;
+    }
+
+    25%,
+    70% {
+        background: #b2872f;
+        box-shadow:
+            2px 0 3px rgba(178, 135, 47, .25);
+    }
+}
+
+@keyframes projector-secret-beam {
+    0% {
+        opacity: .25;
+        filter: brightness(1);
+        transform: scaleX(.15);
+    }
+
+    16% {
+        opacity: .9;
+        filter: brightness(1.5);
+        transform: scaleX(1);
+    }
+
+    27% {
+        opacity: .32;
+    }
+
+    39% {
+        opacity: 1;
+        filter: brightness(1.7);
+    }
+
+    52% {
+        opacity: .48;
+    }
+
+    70%,
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+        transform: scaleX(1);
+    }
+}
+
+/* マウスで押したときの黒い四角を消す */
+.cinema-logo__projector:focus {
+    outline: none;
+}
+
+/* キーボード操作時だけ控えめな枠を表示 */
+.cinema-logo__projector:focus-visible {
+    outline: 1px dashed #9b7426;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+/* ========================================
+   REGISTER - invitation ticket
+======================================== */
+
+.start-card--register .register-form {
+    position: relative;
+
+    width: min(100%, 380px);
+    padding: 22px 20px 18px;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 12px;
+}
+
+/* 半券の切り欠き */
+.start-card--register .register-form::before,
+.start-card--register .register-form::after {
+    content: "";
+
+    position: absolute;
+    top: 55%;
+
+    width: 16px;
+    height: 16px;
+
+    background: var(--color-paper);
+    border: 1px solid #25211e;
+    border-radius: 50%;
+}
+
+.start-card--register .register-form::before {
+    left: -9px;
+}
+
+.start-card--register .register-form::after {
+    right: -9px;
+}
+
+.register-form__ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.register-form__eyebrow {
+    margin: 0 0 4px;
+
+    color: #9b7426;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.register-form__heading {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.register-form__badge {
+    flex: 0 0 auto;
+
+    padding: 5px 8px;
+
+    color: #9b7426;
+    border: 1px dashed #9b7426;
+    border-radius: 999px;
+
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .1em;
+
+    transform: rotate(3deg);
+}
+
+.register-form__divider {
+    margin: 13px 0 16px;
+
+    border-top: 1px dashed #b98d3b;
+}
+
+.start-card--register
+.register-form .movie-form__group {
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.start-card--register
+.register-form .movie-form__group label {
+    font-size: 10px;
+}
+
+.start-card--register
+.register-form .movie-form__group input {
+    min-height: 42px;
+    padding: 8px 10px;
+}
+
+/* 招待コードだけ別の小さな券 */
+.start-card--register
+.register-form .movie-form__group:last-of-type {
+    margin-top: 3px;
+    padding: 11px;
+
+    background: #f7efdf;
+    border: 1px dashed #b98d3b;
+    border-radius: 8px;
+}
+
+.start-card--register
+.register-form .movie-form__group:last-of-type input {
+    background: #fffdf8;
+}
+
+.start-card--register
+.register-form .movie-form__submit {
+    min-height: 46px;
+    margin-top: 16px;
+}
+
+.start-card--register
+.register-form .movie-form__submit:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.register-form__notice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    margin: 11px 0 0;
+
+    color: #756b60;
+
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .1em;
+}
+
+.register-form__notice span {
+    width: 7px;
+    height: 7px;
+
+    background: #9b7426;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px rgba(155, 116, 38, .16);
+}
+
+.start-card--register .movie-form__back {
+    margin-top: 16px;
+}
+
+/* ========================================
+   WATCHED AT selector
+======================================== */
+
+.viewing-method {
+    min-width: 0;
+    margin: 14px 0 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.viewing-method legend {
+    margin-bottom: 7px;
+
+    color: #8a6a2a;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .18em;
+}
+
+.viewing-method__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.viewing-method__input {
+    position: absolute;
+
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.viewing-method__option {
+    min-width: 0;
+    min-height: 48px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 7px 5px;
+
+    color: #756b60;
+    background: #fffdf8;
+
+    border: 1px solid #c9baa6;
+    border-radius: 7px;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        color .18s ease,
+        background-color .18s ease,
+        border-color .18s ease,
+        transform .18s ease;
+}
+
+.viewing-method__option strong {
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: .08em;
+}
+
+.viewing-method__option span {
+    margin-top: 5px;
+
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: .1em;
+}
+
+.viewing-method__input:checked
++ .viewing-method__option {
+    color: #8a6a2a;
+    background: #f7efdf;
+    border-color: #9b7426;
+
+    box-shadow:
+        inset 0 -3px 0 rgba(155, 116, 38, .18);
+}
+
+.viewing-method__input:focus-visible
++ .viewing-method__option {
+    outline: 2px solid rgba(155, 116, 38, .3);
+    outline-offset: 2px;
+}
+
+.viewing-method__option:active {
+    transform: translateY(1px);
+}
+
+/* WATCHED AT - checkbox ticket style */
+.viewing-method__option {
+    position: relative;
+
+    min-height: 40px;
+
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 8px 10px 8px 38px;
+
+    text-align: left;
+}
+
+/* 四角いチェック欄 */
+.viewing-method__option::before {
+    content: "";
+
+    position: absolute;
+    left: 10px;
+    top: 50%;
+
+    width: 16px;
+    height: 16px;
+
+    background: #fffdf8;
+    border: 1px solid #756b60;
+    border-radius: 2px;
+
+    transform: translateY(-50%);
+}
+
+/* チェックマーク */
+.viewing-method__option::after {
+    content: "";
+
+    position: absolute;
+    left: 15px;
+    top: 50%;
+
+    width: 5px;
+    height: 9px;
+
+    border-right: 2px solid #8a6a2a;
+    border-bottom: 2px solid #8a6a2a;
+
+    opacity: 0;
+
+    transform:
+        translateY(-65%)
+        rotate(45deg);
+}
+
+.viewing-method__input:checked
++ .viewing-method__option::after {
+    opacity: 1;
+}
+
+.viewing-method__input:checked
++ .viewing-method__option::before {
+    background: #f7efdf;
+    border-color: #9b7426;
+}
+
+.viewing-method__option strong {
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: .08em;
+}
+
+/* WATCHED AT - simple checkbox row */
+.viewing-method legend {
+    margin-bottom: 9px;
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .18em;
+}
+
+.viewing-method__choices {
+    gap: 18px;
+}
+
+.viewing-method__option,
+.viewing-method__input:checked
++ .viewing-method__option {
+    min-height: 28px;
+
+    padding: 4px 4px 4px 30px;
+
+    color: #25211e;
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    transform: none;
+}
+
+.viewing-method__option::before {
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+}
+
+.viewing-method__option::after {
+    left: 6px;
+}
+
+.viewing-method__option strong {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+}
+
+.viewing-method__input:focus-visible
++ .viewing-method__option {
+    outline: none;
+}
+
+.viewing-method__input:focus-visible
++ .viewing-method__option::before {
+    outline: 2px solid rgba(155, 116, 38, .3);
+    outline-offset: 2px;
+}
+
+/* WATCHED AT見出しをほかのラベルとそろえる */
+.viewing-method legend {
+    margin: 0 0 8px;
+    padding: 0;
+}

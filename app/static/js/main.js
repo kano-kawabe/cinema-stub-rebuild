@@ -1458,3 +1458,66 @@ if (anniversaryMemory) {
         }, 350);
     });
 }
+
+// =========================
+// Projector Logo Easter Egg
+// =========================
+
+const projectorLogos = document.querySelectorAll(
+    ".start-card > .cinema-logo .cinema-logo__projector"
+);
+
+projectorLogos.forEach((projector) => {
+    const logo = projector.closest(".cinema-logo");
+
+    if (!logo) {
+        return;
+    }
+
+    projector.removeAttribute("aria-hidden");
+    projector.setAttribute("role", "button");
+    projector.setAttribute("tabindex", "0");
+    projector.setAttribute(
+        "aria-label",
+        "Play projector animation"
+    );
+
+    let animationTimer = null;
+
+    const playProjector = () => {
+        window.clearTimeout(animationTimer);
+
+        logo.classList.remove(
+            "cinema-logo--projector-playing"
+        );
+
+        void logo.offsetWidth;
+
+        logo.classList.add(
+            "cinema-logo--projector-playing"
+        );
+
+        animationTimer = window.setTimeout(() => {
+            logo.classList.remove(
+                "cinema-logo--projector-playing"
+            );
+        }, 1100);
+    };
+
+    projector.addEventListener(
+        "click",
+        playProjector
+    );
+
+    projector.addEventListener("keydown", (event) => {
+        if (
+            event.key !== "Enter"
+            && event.key !== " "
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        playProjector();
+    });
+});
