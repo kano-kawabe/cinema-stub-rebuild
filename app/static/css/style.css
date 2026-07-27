@@ -6593,8 +6593,33 @@ body:has(.start-card--achievements) {
     }
 
     .start-card--collection > ul {
+        width: min(100%, 1080px);
+        margin-right: auto;
+        margin-left: auto;
+
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 34px 24px;
+        gap: 36px 30px;
+    }
+
+    .start-card--collection .movie-card__header {
+        gap: 14px;
+        margin-bottom: 46px;
+    }
+
+    .start-card--collection .movie-card__header-text {
+        padding-top: 24px;
+    }
+
+    .start-card--collection .movie-card__title {
+        font-size: 20px;
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+
+    .start-card--collection .movie-card__poster-image,
+    .start-card--collection .movie-card__poster-placeholder {
+        width: 132px;
+        height: 198px;
     }
 
     .start-card--collection > ul > li {
@@ -6608,28 +6633,40 @@ body:has(.start-card--achievements) {
             filter 220ms ease;
     }
 
-    .start-card--collection > ul > li:not(:only-child):nth-child(6n + 1) {
-        transform: rotate(-0.65deg);
+        .start-card--collection > ul > li:not(:only-child):nth-child(6n + 1) {
+        transform:
+            translateY(3px)
+            rotate(-1deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):nth-child(6n + 2) {
-        transform: rotate(0.4deg);
+        transform:
+            translateY(-3px)
+            rotate(0.65deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):nth-child(6n + 3) {
-        transform: rotate(-0.25deg);
+        transform:
+            translateY(2px)
+            rotate(-0.45deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):nth-child(6n + 4) {
-        transform: rotate(0.55deg);
+        transform:
+            translateY(-2px)
+            rotate(0.8deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):nth-child(6n + 5) {
-        transform: rotate(-0.35deg);
+        transform:
+            translateY(3px)
+            rotate(-0.7deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):nth-child(6n) {
-        transform: rotate(0.25deg);
+        transform:
+            translateY(-1px)
+            rotate(0.45deg);
     }
 
     .start-card--collection > ul > li:not(:only-child):hover,
@@ -6647,6 +6684,43 @@ body:has(.start-card--achievements) {
 
     .start-card--collection > ul > li:only-child {
         width: min(100%, 400px);
+    }
+
+        /* PC版：コレクション帳のフィルム穴 */
+    .start-card--collection {
+        overflow: hidden;
+    }
+
+    .start-card--collection::before,
+    .start-card--collection::after {
+        content: "";
+
+        position: absolute;
+        top: 28px;
+        bottom: 28px;
+
+        width: 16px;
+
+        background-image:
+            radial-gradient(
+                ellipse at center,
+                var(--color-desktop-surround) 0 5px,
+                transparent 5.5px
+            );
+        background-size: 14px 24px;
+        background-repeat: repeat-y;
+        background-position: center top;
+
+        opacity: 0.85;
+        pointer-events: none;
+    }
+
+    .start-card--collection::before {
+        left: 14px;
+    }
+
+    .start-card--collection::after {
+        right: 14px;
     }
 }
 
@@ -7085,4 +7159,1329 @@ body:has(.start-card--achievements) {
 /* Aboutの黒背景用 */
 .start-card--about .top-nav__icon--watch {
     color: #df8492;
+}
+
+/* ==================================================
+   Watch List - Desktop Layout
+================================================== */
+
+@media (min-width: 768px) {
+    /* 検索欄 */
+    .start-card:has(.movie-form--watch-list)
+    .movie-form--watch-list {
+        width: min(100%, 620px);
+        margin: 8px auto 30px;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-list__input-row {
+        gap: 10px;
+    }
+
+    /* ADDを横長ボタンに戻す */
+    .start-card:has(.movie-form--watch-list)
+    .movie-form
+    button.watch-list__add-button {
+        flex: 0 0 76px;
+
+        width: 76px;
+        height: 42px;
+        min-height: 42px;
+
+        padding: 0 14px;
+
+        border-radius: 999px;
+
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.1em;
+    }
+
+    /* Watchカード全体 */
+    .start-card:has(.movie-form--watch-list)
+    .watch-list {
+        width: min(100%, 900px);
+        margin: 0 auto;
+    }
+
+    /* 2枚を横並び */
+    .start-card:has(.movie-form--watch-list)
+    .watch-list__page {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        gap: 24px;
+
+        margin-bottom: 24px;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-list__page:last-child {
+        margin-bottom: 0;
+    }
+
+    /* 最後に1枚だけ残った場合は中央 */
+    .start-card:has(.movie-form--watch-list)
+    .watch-list__page--single {
+        grid-template-columns: minmax(0, 430px);
+        justify-content: center;
+    }
+
+    /* 横に伸びていたカードを小さく */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 230px;
+
+        margin: 0;
+        padding: 18px;
+
+        gap: 16px;
+    }
+
+    /* ポスター */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__poster-image,
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__poster-placeholder {
+        width: 120px;
+        height: 178px;
+    }
+
+    /* カード内の文字 */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__content {
+        min-width: 0;
+        gap: 8px;
+        padding: 4px 0;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__title {
+        font-size: 18px;
+        line-height: 1.3;
+        text-wrap: balance;
+
+        -webkit-line-clamp: 3;
+    }
+
+    /* キラキラを通常時は隠す */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__coming-soon {
+        position: relative;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        opacity: 0;
+        pointer-events: none;
+    }
+
+        /* Watchカードを横長チケット風にする */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card {
+        overflow: visible;
+    }
+
+    /* ポスターと情報の間の切り取り線 */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__poster {
+        align-self: stretch;
+
+        padding-right: 18px;
+
+        display: flex;
+        align-items: center;
+
+        border-right: 1px dashed #8a6a2a;
+    }
+
+    /* チケット左右の切り欠き */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card::before,
+    .start-card:has(.movie-form--watch-list)
+    .watch-card::after {
+        content: "";
+
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+
+        width: 18px;
+        height: 18px;
+
+        background: var(--color-paper);
+        border: 1px solid #8a6a2a;
+        border-radius: 50%;
+
+        transform: translateY(-50%);
+
+        pointer-events: none;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card::before {
+        left: -9px;
+
+        clip-path: inset(0 0 0 50%);
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card::after {
+        right: -9px;
+
+        clip-path: inset(0 50% 0 0);
+    }
+
+        /* COMING SOONのキラキラ */
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle {
+        color: #8a6a2a;
+
+        font-size: 9px;
+        line-height: 1;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card--just-added
+    .watch-card__sparkle {
+        animation:
+            desktop-coming-soon-sparkle
+            0.48s
+            0.45s
+            ease-out
+            both;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle--1 {
+        --sparkle-x: -42px;
+        --sparkle-y: -20px;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle--2 {
+        --sparkle-x: -22px;
+        --sparkle-y: -30px;
+
+        font-size: 7px;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle--3 {
+        --sparkle-x: 24px;
+        --sparkle-y: -28px;
+    }
+
+    .start-card:has(.movie-form--watch-list)
+    .watch-card__sparkle--4 {
+        --sparkle-x: 42px;
+        --sparkle-y: -14px;
+
+        font-size: 7px;
+    }
+
+    @keyframes desktop-coming-soon-sparkle {
+        0% {
+            opacity: 0;
+
+            transform:
+                translate(-50%, -50%)
+                scale(0.3);
+        }
+
+        35% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+
+            transform:
+                translate(
+                    calc(-50% + var(--sparkle-x)),
+                    calc(-50% + var(--sparkle-y))
+                )
+                scale(1)
+                rotate(35deg);
+        }
+    }
+}
+
+/* ==================================================
+   Movie Candidates - Desktop Layout
+================================================== */
+
+@media (min-width: 768px) {
+    .start-card--candidates .movie-candidate-list,
+    .start-card--candidates .movie-candidate-list--single {
+        width: min(100%, 920px);
+
+        display: grid;
+        grid-template-columns:
+            repeat(3, minmax(0, 280px));
+        justify-content: center;
+        align-items: start;
+        gap: 26px 24px;
+
+        margin: 24px auto 0;
+        padding: 0 0 20px;
+
+        overflow: visible;
+    }
+
+    /* スマホ用の左右余白をPCでは消す */
+    .start-card--candidates
+    .movie-candidate-list::before,
+    .start-card--candidates
+    .movie-candidate-list::after {
+        content: none;
+        display: none;
+    }
+
+    /* 1件でも複数件でも同じカードサイズ */
+    .start-card--candidates .movie-candidate,
+    .start-card--candidates
+    .movie-candidate-list--single
+    .movie-candidate {
+        flex: none;
+
+        width: 280px;
+        min-width: 280px;
+        max-width: 280px;
+
+        margin: 0;
+        padding: 18px 14px 16px;
+
+        background: #fffdf8;
+        border: 1px solid #25211e;
+        border-radius: 10px;
+    }
+
+    .start-card--candidates
+    .movie-candidate__poster,
+    .start-card--candidates
+    .movie-candidate__poster-placeholder {
+        width: 205px;
+        aspect-ratio: 2 / 3;
+
+        margin: 0 auto;
+
+        object-fit: cover;
+    }
+
+    .start-card--candidates
+    .movie-candidate__title {
+        white-space: normal;
+        text-wrap: balance;
+
+        -webkit-line-clamp: 2;
+    }
+}
+
+/* ==================================================
+   Movie Candidates：狭いPCではトランプ風
+================================================== */
+
+@media (min-width: 768px) and (max-width: 1050px) {
+    .start-card--candidates
+    .movie-candidate-list:not(
+        .movie-candidate-list--single
+    ) {
+        width: min(100%, 720px);
+
+        grid-template-columns:
+            repeat(3, 220px);
+        column-gap: 0;
+
+        overflow: visible;
+    }
+
+    .start-card--candidates
+    .movie-candidate {
+        position: relative;
+
+        transform-origin: center bottom;
+
+        transition:
+            transform 180ms ease,
+            filter 180ms ease;
+    }
+
+    /* 後ろのカードほど手前に重なる */
+    .start-card--candidates
+    .movie-candidate:nth-child(3n + 1) {
+        z-index: 1;
+        transform: rotate(-0.5deg);
+    }
+
+    .start-card--candidates
+    .movie-candidate:nth-child(3n + 2) {
+        z-index: 2;
+        transform: rotate(0.35deg);
+    }
+
+    .start-card--candidates
+    .movie-candidate:nth-child(3n) {
+        z-index: 3;
+        transform: rotate(-0.25deg);
+    }
+
+    /* 見ているカードだけ手前へ */
+    .start-card--candidates
+    .movie-candidate:hover,
+    .start-card--candidates
+    .movie-candidate:focus-within {
+        z-index: 10;
+
+        transform:
+            translateY(-8px)
+            rotate(0);
+
+        filter:
+            drop-shadow(
+                0 10px 8px
+                rgba(77, 61, 45, 0.14)
+            );
+    }
+
+    /* 1件だけなら重ねず中央 */
+    .start-card--candidates
+    .movie-candidate-list--single {
+        grid-template-columns: 280px;
+    }
+
+    .start-card--candidates
+    .movie-candidate-list--single
+    .movie-candidate {
+        z-index: 1;
+        transform: none;
+    }
+}
+
+/* ========================================
+   TICKET FORM - PC
+======================================== */
+@media (min-width: 768px) {
+
+  .start-card--issue .movie-form,
+  .start-card--ticket-form .movie-form {
+    width: min(100%, 780px) !important;
+    margin: 24px auto 0;
+    padding: 38px 36px 30px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 0;
+    row-gap: 18px;
+
+    position: relative;
+    overflow: visible;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 10px;
+    text-align: left;
+  }
+
+  /* MOVIE */
+  .start-card--issue
+  .movie-form > .movie-form__group:nth-child(1),
+  .start-card--ticket-form
+  .movie-form > .movie-form__group:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-right: 32px;
+  }
+
+  /* DATE */
+  .start-card--issue
+  .movie-form > .movie-form__group:nth-child(2),
+  .start-card--ticket-form
+  .movie-form > .movie-form__group:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    padding-right: 32px;
+  }
+
+  /* RATING */
+  .start-card--issue
+  .movie-form > .movie-form__group:nth-child(3),
+  .start-card--ticket-form
+  .movie-form > .movie-form__group:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    padding-right: 32px;
+  }
+
+  /* MEMORY */
+  .start-card--issue
+  .movie-form > .movie-form__group:nth-child(4),
+  .start-card--ticket-form
+  .movie-form > .movie-form__group:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin: 0;
+    padding-left: 32px;
+
+    border-left: 1px dashed #9a7226;
+  }
+
+  .start-card--issue
+  .movie-form > .movie-form__group:nth-child(4) textarea,
+  .start-card--ticket-form
+  .movie-form > .movie-form__group:nth-child(4) textarea {
+    height: 100%;
+    min-height: 160px;
+    resize: none;
+  }
+
+  /* 下部ボタン */
+  .start-card--issue
+  .movie-form button[type="submit"],
+  .start-card--ticket-form
+  .movie-form button[type="submit"] {
+    grid-column: 2;
+    grid-row: 4;
+
+    width: calc(100% - 32px);
+    margin: 4px 0 0 32px;
+  }
+
+  /* 外側の切り欠き */
+  .start-card--issue .movie-form::before,
+  .start-card--issue .movie-form::after,
+  .start-card--ticket-form .movie-form::before,
+  .start-card--ticket-form .movie-form::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+
+    width: 18px;
+    height: 18px;
+
+    background: var(--color-paper);
+    border: 1px solid #25211e;
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .start-card--issue .movie-form::before,
+  .start-card--ticket-form .movie-form::before {
+    left: -10px;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .start-card--issue .movie-form::after,
+  .start-card--ticket-form .movie-form::after {
+    right: -10px;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  /* 通常発券ページの日付スタンプ */
+  .start-card--issue .ticket-stamp {
+    right: calc(50% - 370px);
+  }
+}
+
+.start-card--issue .ticket-stamp {
+  display: none;
+}
+
+/* ========================================
+   SETTINGS - PC console
+======================================== */
+@media (min-width: 768px) {
+
+  .start-card--settings .settings-console {
+    width: min(100%, 520px);
+    margin: 8px auto 24px;
+    padding: 30px 28px 21px;
+  }
+
+  .start-card--settings .settings-console__header {
+    padding: 0 6px 20px;
+  }
+
+  .start-card--settings .settings-console__eyebrow {
+    font-size: 10px;
+  }
+
+  .start-card--settings .settings-console__title {
+    font-size: 28px;
+  }
+
+  .start-card--settings .settings-console__lamp {
+    width: 15px;
+    height: 15px;
+  }
+
+  .start-card--settings .settings-console__panel {
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .start-card--settings .settings-control {
+    min-height: 82px;
+    padding: 14px 14px 14px 17px;
+
+    grid-template-columns: 14px 1fr 72px;
+    gap: 15px;
+  }
+
+  .start-card--settings .settings-control__light {
+    width: 13px;
+    height: 13px;
+  }
+
+  .start-card--settings .settings-control__text small {
+    font-size: 9px;
+  }
+
+  .start-card--settings .settings-control__text strong {
+    font-size: 15px;
+  }
+
+  .start-card--settings .settings-control__button {
+    padding: 11px 8px;
+    font-size: 10px;
+  }
+
+  .start-card--settings .settings-console__footer {
+    padding: 14px 6px 0;
+    font-size: 8px;
+  }
+}
+
+/* ========================================
+   STAMP BOOK - PC compact grid
+======================================== */
+@media (min-width: 768px) {
+
+  .start-card--achievements .stamp-book__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-top: 24px;
+  }
+
+  .start-card--achievements .achievement-sticker {
+    min-height: 178px;
+    padding: 18px 14px 15px;
+  }
+
+  .start-card--achievements .achievement-sticker__seal {
+    width: 70px;
+    height: 70px;
+  }
+
+  .start-card--achievements
+  .achievement-sticker__seal::before {
+    inset: 6px;
+  }
+
+  .start-card--achievements .achievement-sticker__text {
+    margin-top: 12px;
+  }
+
+  .start-card--achievements .achievement-sticker__description {
+    min-height: 30px;
+    margin-top: 5px;
+  }
+
+  .start-card--achievements .achievement-sticker__status {
+    margin-top: 8px;
+  }
+
+  /* 以前の「最後の奇数カードを半幅で中央」の解除 */
+  .start-card--achievements
+  .achievement-sticker:last-child:nth-child(odd) {
+    width: auto;
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  /* 3列で最後に1枚だけ余った場合は中央へ */
+  .start-card--achievements
+  .achievement-sticker:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+/* ========================================
+   LOGIN / CHANGE PASSWORD - PC
+======================================== */
+@media (min-width: 768px) {
+
+  .start-card--issue.start-card--login .movie-form {
+    width: min(100%, 420px) !important;
+    margin: 24px auto 0;
+    padding: 28px 30px 26px;
+
+    display: block;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 10px;
+  }
+
+  /* 発券フォームの左右配置を解除 */
+  .start-card--issue.start-card--login
+  .movie-form > .movie-form__group {
+    margin: 0 0 18px;
+    padding: 0;
+
+    border: 0;
+  }
+
+  .start-card--issue.start-card--login
+  .movie-form button[type="submit"] {
+    width: 100%;
+    margin: 8px auto 0;
+  }
+
+  /* 大きな半券用の外側の切り欠きを解除 */
+  .start-card--issue.start-card--login
+  .movie-form::before,
+  .start-card--issue.start-card--login
+  .movie-form::after {
+    content: none;
+  }
+
+  .start-card--login .movie-form__back {
+    margin: 18px auto 0;
+  }
+}
+
+/* ========================================
+   PC HEADER ALIGNMENT
+======================================== */
+@media (min-width: 768px) {
+
+  /* ログイン系以外のロゴを同じ幅・同じ位置へ */
+  .start-card:not(.start-card--login)
+  > .cinema-logo {
+    width: min(100%, 520px);
+    margin-right: auto;
+    margin-left: auto;
+
+    transform: none;
+    transform-origin: center;
+  }
+
+  /* ナビの基準幅もロゴと統一 */
+  .start-card:not(.start-card--login)
+  > .top-nav {
+    width: min(100%, 520px);
+    margin: 4px auto 22px;
+  }
+
+  /* Issueだけ画面中央に寄っていた配置を解除 */
+  .start-card--issue:not(.start-card--login) {
+    justify-content: flex-start;
+  }
+}
+
+/* ========================================
+   PC HEADER SCALE UP
+======================================== */
+@media (min-width: 768px) {
+
+  .start-card--issue:not(.start-card--login)
+  > .top-nav
+  .top-nav__settings {
+    position: relative;
+    top: 0;
+
+    margin: 0;
+
+    color: #25211e;
+
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  /* 歯車だけゴールド */
+  .start-card--issue:not(.start-card--login)
+  > .top-nav
+  .top-nav__settings::before {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 22px;
+
+    color: #8a6a2a;
+  }
+
+  /* 疑似要素で作っていた文字は廃止 */
+  .start-card--issue:not(.start-card--login)
+  > .top-nav
+  .top-nav__settings::after {
+    content: none;
+  }
+}
+
+/* ========================================
+   STAMP BOOK - ink stamp effect
+======================================== */
+
+.achievement-sticker--unlocked .achievement-sticker__seal {
+    isolation: isolate;
+    animation: achievement-stamp-press 700ms
+        cubic-bezier(.2, .9, .3, 1.25) both;
+}
+
+/* 紙にじみ */
+.achievement-sticker--unlocked .achievement-sticker__seal::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    inset: -5px;
+
+    background:
+        radial-gradient(
+            circle at 18% 24%,
+            rgba(166, 77, 80, .38) 0 5%,
+            transparent 7%
+        ),
+        radial-gradient(
+            circle at 84% 36%,
+            rgba(166, 77, 80, .30) 0 4%,
+            transparent 7%
+        ),
+        radial-gradient(
+            circle at 34% 88%,
+            rgba(166, 77, 80, .34) 0 5%,
+            transparent 8%
+        ),
+        rgba(166, 77, 80, .18);
+
+    border-radius: 47% 53% 49% 51%;
+    filter: blur(2px);
+
+    opacity: 0;
+    animation: achievement-ink-bleed 900ms 390ms ease-out forwards;
+}
+
+/* インク粒の土台 */
+.ink-splashes,
+.ink-splash {
+    position: absolute;
+    pointer-events: none;
+}
+
+.ink-splashes {
+    inset: 0;
+}
+
+.ink-splash {
+    top: 50%;
+    left: 50%;
+
+    width: var(--ink-size);
+    height: var(--ink-size);
+
+    background: #a64d50;
+    border-radius: 48% 52% 45% 55%;
+
+    opacity: 0;
+
+    animation: achievement-ink-splash
+        650ms
+        var(--ink-delay)
+        cubic-bezier(.15, .75, .25, 1)
+        forwards;
+}
+
+.ink-splash--1 {
+    --ink-x: -51px;
+    --ink-y: -25px;
+    --ink-size: 5px;
+    --ink-delay: 410ms;
+}
+
+.ink-splash--2 {
+    --ink-x: -39px;
+    --ink-y: 35px;
+    --ink-size: 3px;
+    --ink-delay: 440ms;
+}
+
+.ink-splash--3 {
+    --ink-x: 48px;
+    --ink-y: -31px;
+    --ink-size: 4px;
+    --ink-delay: 420ms;
+}
+
+.ink-splash--4 {
+    --ink-x: 53px;
+    --ink-y: 19px;
+    --ink-size: 3px;
+    --ink-delay: 460ms;
+}
+
+.ink-splash--5 {
+    --ink-x: 17px;
+    --ink-y: 49px;
+    --ink-size: 5px;
+    --ink-delay: 430ms;
+}
+
+.ink-splash--6 {
+    --ink-x: -13px;
+    --ink-y: -49px;
+    --ink-size: 2px;
+    --ink-delay: 470ms;
+}
+
+@keyframes achievement-stamp-press {
+    0% {
+        opacity: 0;
+        transform: translateY(-22px) rotate(-8deg) scale(1.12);
+    }
+
+    58% {
+        opacity: 1;
+        transform: translateY(3px) rotate(-5deg) scale(.91);
+    }
+
+    76% {
+        transform: translateY(-2px) rotate(-5deg) scale(1.04);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-5deg) scale(1);
+    }
+}
+
+@keyframes achievement-ink-bleed {
+    0% {
+        opacity: 0;
+        transform: scale(.72);
+    }
+
+    55% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: .62;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes achievement-ink-splash {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            translate(0, 0)
+            scale(.2);
+    }
+
+    35% {
+        opacity: .9;
+    }
+
+    75% {
+        opacity: .8;
+        transform:
+            translate(-50%, -50%)
+            translate(var(--ink-x), var(--ink-y))
+            scale(1);
+    }
+
+    100% {
+        opacity: .38;
+        transform:
+            translate(-50%, -50%)
+            translate(var(--ink-x), var(--ink-y))
+            scale(.82);
+    }
+}
+
+/* 解除済みスタンプをアンティークゴールドに */
+.achievement-sticker--unlocked .achievement-sticker__seal {
+    background: #9b7426;
+    outline-color: #9b7426;
+}
+
+.achievement-sticker--unlocked .achievement-sticker__status {
+    background: #9b7426;
+}
+
+.achievement-sticker--unlocked .ink-splash {
+    background: #9b7426;
+}
+
+.achievement-sticker--unlocked
+.achievement-sticker__seal::after {
+    background:
+        radial-gradient(
+            circle at 18% 24%,
+            rgba(155, 116, 38, .32) 0 5%,
+            transparent 7%
+        ),
+        radial-gradient(
+            circle at 84% 36%,
+            rgba(155, 116, 38, .25) 0 4%,
+            transparent 7%
+        ),
+        radial-gradient(
+            circle at 34% 88%,
+            rgba(155, 116, 38, .28) 0 5%,
+            transparent 8%
+        ),
+        rgba(155, 116, 38, .14);
+}
+
+/* ========================================
+   ON THIS DAY MEMORY
+======================================== */
+
+.anniversary-memory {
+    --memory-gold: #9b7426;
+
+    position: fixed;
+    z-index: 1200;
+    top: 50%;
+    left: 50%;
+
+    isolation: isolate;
+
+    width: min(calc(100vw - 40px), 460px);
+    padding: 28px;
+
+    color: #25211e;
+    text-align: left;
+
+    background: #fffdf8;
+    border: 1px solid #25211e;
+    border-radius: 12px;
+
+    box-shadow:
+        0 18px 45px rgba(37, 33, 30, .18);
+
+    opacity: 0;
+
+    animation: anniversary-memory-arrive
+        760ms
+        180ms
+        cubic-bezier(.18, .85, .28, 1.12)
+        forwards;
+}
+
+/* 後ろに重なった半券 */
+.anniversary-memory::before,
+.anniversary-memory::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background: #f8f0e3;
+    border: 1px solid #8a8177;
+    border-radius: 12px;
+}
+
+.anniversary-memory::before {
+    transform: translate(8px, 9px) rotate(1.4deg);
+}
+
+.anniversary-memory::after {
+    transform: translate(-6px, 7px) rotate(-1.2deg);
+}
+
+.anniversary-memory__close {
+    position: absolute;
+    top: 8px;
+    right: 11px;
+
+    padding: 4px;
+
+    color: #756b60;
+    background: transparent;
+    border: 0;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.anniversary-memory__eyebrow {
+    margin: 0;
+
+    color: var(--memory-gold);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .22em;
+}
+
+.anniversary-memory__anniversary {
+    margin: 5px 0 20px;
+
+    color: var(--memory-gold);
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.anniversary-memory__body {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+}
+
+.anniversary-memory__poster {
+    width: 105px;
+    aspect-ratio: 2 / 3;
+
+    display: block;
+    object-fit: cover;
+
+    border: 3px solid #fffdf8;
+    outline: 1px solid #c9baa6;
+
+    transform: rotate(-2deg);
+}
+
+.anniversary-memory__text {
+    min-width: 0;
+}
+
+.anniversary-memory__title {
+    margin: 0;
+
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.anniversary-memory__date {
+    margin: 7px 0 0;
+
+    color: #8a8177;
+
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.anniversary-memory__quote {
+    margin: 14px 0 0;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.anniversary-memory__link {
+    display: inline-block;
+    margin-top: 16px;
+
+    color: var(--memory-gold);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-decoration: none;
+}
+
+.anniversary-memory__more {
+    margin: 18px 0 0;
+
+    color: #8a8177;
+
+    font-size: 9px;
+    text-align: right;
+    letter-spacing: .1em;
+}
+
+/* 小さなフィルム粒 */
+.anniversary-memory__film {
+    position: absolute;
+
+    width: 7px;
+    height: 5px;
+
+    background: var(--memory-gold);
+    border-radius: 1px;
+
+    opacity: 0;
+
+    animation: anniversary-film-float
+        900ms
+        700ms
+        ease-out
+        forwards;
+}
+
+.anniversary-memory__film--1 {
+    top: 18%;
+    left: -18px;
+    --film-x: -8px;
+    --film-y: -21px;
+    --film-rotate: -35deg;
+}
+
+.anniversary-memory__film--2 {
+    top: 72%;
+    right: -17px;
+    --film-x: 9px;
+    --film-y: -17px;
+    --film-rotate: 28deg;
+}
+
+.anniversary-memory__film--3 {
+    bottom: -14px;
+    left: 38%;
+    --film-x: -5px;
+    --film-y: 12px;
+    --film-rotate: 48deg;
+}
+
+.anniversary-memory--closing {
+    animation: anniversary-memory-leave
+        340ms
+        ease-in
+        forwards;
+}
+
+@keyframes anniversary-memory-arrive {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, calc(-50% + 50px))
+            rotate(-4deg)
+            scale(.92);
+    }
+
+    70% {
+        opacity: 1;
+        transform:
+            translate(-50%, calc(-50% - 5px))
+            rotate(1deg)
+            scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            rotate(-1deg)
+            scale(1);
+    }
+}
+
+@keyframes anniversary-memory-leave {
+    from {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            rotate(-1deg);
+    }
+
+    to {
+        opacity: 0;
+        transform:
+            translate(-50%, calc(-50% - 35px))
+            rotate(3deg)
+            scale(.96);
+    }
+}
+
+@keyframes anniversary-film-float {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0);
+    }
+
+    35% {
+        opacity: .75;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--film-x), var(--film-y))
+            rotate(var(--film-rotate));
+    }
+}
+
+/* ON THIS DAY MEMORY - compact test */
+.anniversary-memory {
+    width: min(calc(100vw - 40px), 390px);
+    padding: 22px;
+}
+
+.anniversary-memory__anniversary {
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.anniversary-memory__body {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.anniversary-memory__poster {
+    width: 88px;
+}
+
+.anniversary-memory__title {
+    font-size: 18px;
+}
+
+.anniversary-memory__quote {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.anniversary-memory__link {
+    margin-top: 12px;
+    font-size: 8px;
+}
+
+/* 記念日の半券が出ている間だけ、背景を薄く暗くする */
+body:has(.anniversary-memory)::before {
+    content: "";
+
+    position: fixed;
+    z-index: 1190;
+    inset: 0;
+
+    background: rgba(37, 33, 30, .16);
+    backdrop-filter: blur(1px);
+
+    animation: anniversary-backdrop-in
+        420ms
+        ease-out
+        both;
+}
+
+@keyframes anniversary-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

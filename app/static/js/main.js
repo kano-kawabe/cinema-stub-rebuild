@@ -1434,3 +1434,27 @@ if (!aboutPage) {
         launchScreen.remove();
     }, 2550);
 })();
+
+// =========================
+// On This Day Memory
+// =========================
+
+const anniversaryMemory = document.querySelector(
+    "[data-anniversary-memory]"
+);
+
+if (anniversaryMemory) {
+    const anniversaryClose = anniversaryMemory.querySelector(
+        ".anniversary-memory__close"
+    );
+
+    anniversaryClose?.addEventListener("click", () => {
+        anniversaryMemory.classList.add(
+            "anniversary-memory--closing"
+        );
+
+        window.setTimeout(() => {
+            anniversaryMemory.remove();
+        }, 350);
+    });
+}

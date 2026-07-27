@@ -13,6 +13,7 @@ from flask import (
     g,
 )
 
+from zoneinfo import ZoneInfo
 from functools import wraps
 from werkzeug.security import (
     check_password_hash,
@@ -307,6 +308,35 @@ def collection():
 
     all_movie_rows = get_movies(g.user["id"])
 
+    today = datetime.now(
+        ZoneInfo("Asia/Tokyo")
+    ).date()
+
+    anniversary_movies = []
+
+    for movie_row in all_movie_rows:
+        try:
+            watched_on = datetime.strptime(
+                movie_row["watch_date"],
+                "%Y-%m-%d",
+            ).date()
+        except (TypeError, ValueError):
+            continue
+
+        years_ago = today.year - watched_on.year
+
+        if (
+            years_ago > 0
+            and watched_on.month == today.month
+            and watched_on.day == today.day
+        ):
+            anniversary_movie = dict(movie_row)
+            anniversary_movie["years_ago"] = years_ago
+
+            anniversary_movies.append(
+                anniversary_movie
+            )
+
     if keyword:
         movie_rows = search_movies(
             keyword,
@@ -347,6 +377,7 @@ def collection():
         page=page,
         total_pages=total_pages,
         total_movies=total_movies,
+        anniversary_movies=anniversary_movies,
     )
 
 @main.route("/achievements")

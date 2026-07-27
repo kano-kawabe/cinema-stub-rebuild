@@ -58,6 +58,18 @@ My Stamp Book
 {% else %}
     ★
 {% endif %}
+
+{% if stamp.unlocked %}
+    <span class="ink-splashes" aria-hidden="true">
+        <span class="ink-splash ink-splash--1"></span>
+        <span class="ink-splash ink-splash--2"></span>
+        <span class="ink-splash ink-splash--3"></span>
+        <span class="ink-splash ink-splash--4"></span>
+        <span class="ink-splash ink-splash--5"></span>
+        <span class="ink-splash ink-splash--6"></span>
+    </span>
+{% endif %}
+
                 </div>
 
                 <div class="achievement-sticker__text">

@@ -43,7 +43,90 @@ My Collection
 
 {% include "components/top_nav.html" %}
 
+{% if anniversary_movies and not keyword and page == 1 %}
+    {% set memory_movie = anniversary_movies[0] %}
 
+    <aside
+        class="anniversary-memory"
+        data-anniversary-memory
+        role="status"
+        aria-live="polite"
+    >
+        <button
+            class="anniversary-memory__close"
+            type="button"
+            aria-label="Close memory"
+        >
+            ×
+        </button>
+
+        <p class="anniversary-memory__eyebrow">
+            FROM THE ARCHIVE
+        </p>
+
+        <p class="anniversary-memory__anniversary">
+            {{ memory_movie["years_ago"] }}
+            YEAR{% if memory_movie["years_ago"] != 1 %}S{% endif %}
+            AGO TODAY
+        </p>
+
+        <div class="anniversary-memory__body">
+            {% if memory_movie["poster_path"] %}
+                <img
+                    class="anniversary-memory__poster"
+                    src="https://image.tmdb.org/t/p/w342{{ memory_movie['poster_path'] }}"
+                    alt=""
+                >
+            {% endif %}
+
+            <div class="anniversary-memory__text">
+                <h2 class="anniversary-memory__title">
+                    {{ memory_movie["title"] }}
+                </h2>
+
+                <p class="anniversary-memory__date">
+                    {{ memory_movie["watch_date"] | replace("-", "/") }}
+                </p>
+
+                {% if memory_movie["memory"] %}
+                    <p class="anniversary-memory__quote">
+                        “{{ memory_movie["memory"] }}”
+                    </p>
+                {% endif %}
+
+                <a
+                    class="anniversary-memory__link"
+                    href="{{ url_for(
+                        'main.collection',
+                        keyword=memory_movie['title']
+                    ) }}"
+                >
+                    VIEW THIS TICKET →
+                </a>
+            </div>
+        </div>
+
+        {% if anniversary_movies | length > 1 %}
+            <p class="anniversary-memory__more">
+                + {{ anniversary_movies | length - 1 }}
+                MORE MEMORIES
+            </p>
+        {% endif %}
+
+        <span
+            class="anniversary-memory__film anniversary-memory__film--1"
+            aria-hidden="true"
+        ></span>
+        <span
+            class="anniversary-memory__film anniversary-memory__film--2"
+            aria-hidden="true"
+        ></span>
+        <span
+            class="anniversary-memory__film anniversary-memory__film--3"
+            aria-hidden="true"
+        ></span>
+    </aside>
+{% endif %}
 
     <form
         method="get"
