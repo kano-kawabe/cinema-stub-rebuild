@@ -2036,3 +2036,70 @@
     font-size: 12px;
     font-weight: 500;
 }
+
+/* ========================================
+   Ticket form：mobile spacing final
+======================================== */
+
+/* iPhoneアプリ表示でも見出しサイズを統一 */
+.start-card--issue .movie-form,
+.start-card--ticket-form .movie-form {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.start-card--issue
+.movie-form > .movie-form__group > label,
+.start-card--ticket-form
+.movie-form > .movie-form__group > label,
+.start-card--issue
+.viewing-method legend,
+.start-card--ticket-form
+.viewing-method legend {
+    font-size: 12px !important;
+    line-height: 1;
+}
+
+/* WATCHED ATまわりの標準余白をリセット */
+.start-card--issue .viewing-method,
+.start-card--ticket-form .viewing-method {
+    min-inline-size: 0;
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.start-card--issue .viewing-method legend,
+.start-card--ticket-form .viewing-method legend {
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.start-card--issue .viewing-method__choices,
+.start-card--ticket-form .viewing-method__choices {
+    margin: 0;
+    padding: 0;
+}
+
+/* WATCHED ATからRATINGまでを詰める */
+.start-card--issue
+.movie-form > .movie-form__group:nth-child(2),
+.start-card--ticket-form
+.movie-form > .movie-form__group:nth-child(2) {
+    margin-bottom: 10px;
+}
+
+/* 星まわりも少し圧縮 */
+.start-card--issue .movie-form__rating-preview,
+.start-card--ticket-form .movie-form__rating-preview {
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+/* 30文字用にMEMORYを小さくする */
+.start-card--issue textarea#memory,
+.start-card--ticket-form textarea#memory {
+    height: 76px;
+    min-height: 76px;
+    resize: none;
+}
