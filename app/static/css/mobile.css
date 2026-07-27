@@ -2103,3 +2103,39 @@
     min-height: 76px;
     resize: none;
 }
+
+/* WATCHED AT：iPhone初回表示の高さを固定 */
+.start-card--issue .viewing-method,
+.start-card--ticket-form .viewing-method {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.start-card--issue .viewing-method__choices,
+.start-card--ticket-form .viewing-method__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.start-card--issue .viewing-method__option,
+.start-card--ticket-form .viewing-method__option,
+.start-card--issue
+.viewing-method__input:checked
++ .viewing-method__option,
+.start-card--ticket-form
+.viewing-method__input:checked
++ .viewing-method__option {
+    box-sizing: border-box;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0;
+}
