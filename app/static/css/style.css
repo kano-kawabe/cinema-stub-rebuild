@@ -9103,3 +9103,95 @@ body:has(.anniversary-memory)::before {
     margin: 0 0 8px;
     padding: 0;
 }
+
+/* ========================================
+   COLLECTION - PC header and SHARE
+======================================== */
+@media (min-width: 768px) {
+
+    /* PCの操作列は文字で統一する */
+    .start-card--collection
+    .movie-card__share-icon {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) {
+
+    /* 3列の半券に対してTOPが小さく見えない比率へ */
+    .start-card--collection
+    > .cinema-logo {
+        width: min(100%, 580px);
+        min-height: 102px;
+        margin-bottom: 8px;
+
+        transform: none;
+    }
+
+    .start-card--collection
+    > .cinema-logo
+    .cinema-logo__projector {
+        flex: 0 0 64px;
+        width: 64px;
+        height: 78px;
+
+        transform: scale(1.06);
+        transform-origin: left center;
+    }
+
+    .start-card--collection
+    > .cinema-logo
+    .cinema-logo__beam {
+        padding: 19px 12px 17px 20px;
+    }
+
+    .start-card--collection
+    > .cinema-logo
+    .cinema-logo__page {
+        font-size: 10px;
+    }
+
+    .start-card--collection
+    > .cinema-logo
+    .cinema-logo__title {
+        font-size: 38px;
+    }
+
+    .start-card--collection
+    > .top-nav {
+        width: min(100%, 580px);
+        gap: 10px;
+        margin: 4px auto 22px;
+    }
+
+    .start-card--collection
+    > .top-nav
+    .top-nav__link {
+        width: 88px;
+        min-height: 60px;
+
+        font-size: 10px;
+    }
+
+    .start-card--collection
+    > .top-nav
+    .top-nav__icon {
+        width: 25px;
+        height: 25px;
+        flex-basis: 25px;
+    }
+
+    .start-card--collection
+    .collection-search {
+        width: min(100%, 620px);
+        margin-bottom: 30px;
+    }
+
+    .start-card--collection
+    .collection-search__input {
+        max-width: 620px;
+        height: 46px;
+
+        font-size: .98rem;
+    }
+}

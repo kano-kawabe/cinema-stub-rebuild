@@ -391,6 +391,8 @@ const fitCanvasText = (
 const wrapCanvasText = (context, text, maxWidth, maxLines) => {
     const characters = Array.from(text);
     const lines = [];
+    const prohibitedLineStart =
+        /^[、。，．！？!?,.:：；」』】）\]｝}〉》”’]/;
     let currentLine = "";
     let wasTruncated = false;
 
@@ -416,8 +418,12 @@ const wrapCanvasText = (context, text, maxWidth, maxLines) => {
             currentLine &&
             context.measureText(nextLine).width > maxWidth
         ) {
-            lines.push(currentLine);
-            currentLine = character;
+            if (prohibitedLineStart.test(character)) {
+                currentLine = nextLine;
+            } else {
+                lines.push(currentLine);
+                currentLine = character;
+            }
 
             if (lines.length === maxLines) {
                 wasTruncated = true;
@@ -445,6 +451,41 @@ const wrapCanvasText = (context, text, maxWidth, maxLines) => {
     }
 
     return lines.slice(0, maxLines);
+};
+
+const fitMemoryLines = (context, text, maxWidth) => {
+    const punctuationOnly =
+        /^[\s、。，．！？!?,.:：；」』】）\]｝}〉》“”‘’]+$/;
+    let fontSize = 34;
+    let lines = [];
+
+    while (fontSize >= 28) {
+        context.font =
+            `500 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+
+        lines = wrapCanvasText(context, text, maxWidth, 2);
+
+        const hasOverwideLine = lines.some(
+            (line) =>
+                context.measureText(line).width >
+                maxWidth * 1.02
+        );
+
+        const hasOrphanedPunctuation =
+            lines.length > 1 &&
+            punctuationOnly.test(lines[lines.length - 1]);
+
+        if (!hasOverwideLine && !hasOrphanedPunctuation) {
+            break;
+        }
+
+        fontSize -= 2;
+    }
+
+    return {
+        fontSize: Math.max(fontSize, 28),
+        lines,
+    };
 };
 
 const createTicketShareFile = ({
@@ -570,18 +611,24 @@ const createTicketShareFile = ({
         context.fillText("MEMORY", 96, 350);
 
         context.fillStyle = colors.text;
-        context.font =
-            '500 34px "Helvetica Neue", Arial, sans-serif';
-
-        const memoryLines = wrapCanvasText(
+        const memoryLayout = fitMemoryLines(
             context,
             `“${memory}”`,
-            690,
-            2
+            690
         );
 
-        memoryLines.forEach((line, index) => {
-            context.fillText(line, 96, 397 + index * 46);
+        context.font =
+            `500 ${memoryLayout.fontSize}px "Helvetica Neue", Arial, sans-serif`;
+
+        const memoryLineHeight =
+            Math.round(memoryLayout.fontSize * 1.35);
+
+        memoryLayout.lines.forEach((line, index) => {
+            context.fillText(
+                line,
+                96,
+                397 + index * memoryLineHeight
+            );
         });
     }
 
