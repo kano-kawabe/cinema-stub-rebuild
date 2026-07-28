@@ -64,6 +64,25 @@
         </button>
     </form>
 
+    <button
+        type="button"
+        class="movie-card__share-button"
+        aria-label="Share ticket"
+        data-share-ticket
+        data-share-title="{{ movie['title'] | e }}"
+        data-share-date="{{ movie['watch_date'] | replace('-', '/') }}"
+        data-share-rating="{{ movie['rating'] }}"
+        data-share-memory="{{ movie['memory'] | default('', true) | e }}"
+        data-share-viewing-method="{% if movie['viewing_method'] == 'streaming' %}STREAMING{% else %}CINEMA{% endif %}"
+        data-share-ticket-number="{{ movie['ticket_number'] }}"
+    >
+        <span
+            class="movie-card__share-icon"
+            aria-hidden="true"
+        ></span>
+        <span class="visually-hidden">Share</span>
+    </button>
+
     <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
         <span
     class="movie-card__edit-icon"

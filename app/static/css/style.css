@@ -6989,6 +6989,66 @@ body:has(.start-card--achievements) {
     stroke-width: 1.4;
 }
 
+/* Collection share icon */
+.start-card--collection .movie-card__share-button {
+    color: #5f564a;
+}
+
+.movie-card__share-icon {
+    position: relative;
+
+    width: 12px;
+    height: 9px;
+
+    display: block;
+
+    box-sizing: border-box;
+    border: 1px solid currentColor;
+    border-top: 0;
+    border-radius: 1px;
+
+    transform: translateY(2px);
+}
+
+.movie-card__share-icon::before {
+    content: "";
+
+    position: absolute;
+    top: -5px;
+    left: 50%;
+
+    width: 6px;
+    height: 6px;
+
+    box-sizing: border-box;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+
+    transform:
+        translateX(-50%)
+        rotate(-45deg);
+}
+
+.movie-card__share-icon::after {
+    content: "";
+
+    position: absolute;
+    top: -6px;
+    left: 50%;
+
+    width: 1px;
+    height: 8px;
+
+    background: currentColor;
+
+    transform: translateX(-50%);
+}
+
+.movie-card__share-button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
 /* 鉛筆のペン先を本体にぴったり接続 */
 .movie-card__edit-icon::before {
     top: -1.5px;

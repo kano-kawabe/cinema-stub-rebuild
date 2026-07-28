@@ -248,6 +248,532 @@ document.querySelectorAll(".favorite-button").forEach((button) => {
 });
 
 // =========================
+// Ticket Share
+// =========================
+
+const showShareFeedback = (message) => {
+    let container = document.querySelector(".toast-container");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.classList.add("toast-container");
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+    toast.classList.add("toast-message", "toast-message--success");
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    window.setTimeout(() => {
+        toast.classList.add("toast-message--hide");
+
+        window.setTimeout(() => {
+            toast.remove();
+
+            if (!container.children.length) {
+                container.remove();
+            }
+        }, 300);
+    }, 2200);
+};
+
+const copyShareText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (error) {
+            // Use the textarea fallback below.
+        }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+
+    let copied = false;
+
+    try {
+        copied = document.execCommand("copy");
+    } catch (error) {
+        copied = false;
+    }
+
+    textarea.remove();
+
+    return copied;
+};
+
+const drawRoundedRectangle = (
+    context,
+    x,
+    y,
+    width,
+    height,
+    radius
+) => {
+    const safeRadius = Math.min(radius, width / 2, height / 2);
+
+    context.beginPath();
+    context.moveTo(x + safeRadius, y);
+    context.lineTo(x + width - safeRadius, y);
+    context.quadraticCurveTo(
+        x + width,
+        y,
+        x + width,
+        y + safeRadius
+    );
+    context.lineTo(x + width, y + height - safeRadius);
+    context.quadraticCurveTo(
+        x + width,
+        y + height,
+        x + width - safeRadius,
+        y + height
+    );
+    context.lineTo(x + safeRadius, y + height);
+    context.quadraticCurveTo(
+        x,
+        y + height,
+        x,
+        y + height - safeRadius
+    );
+    context.lineTo(x, y + safeRadius);
+    context.quadraticCurveTo(x, y, x + safeRadius, y);
+    context.closePath();
+};
+
+const fitCanvasText = (
+    context,
+    text,
+    maxWidth,
+    maximumSize,
+    minimumSize,
+    weight = 700
+) => {
+    let size = maximumSize;
+
+    while (size > minimumSize) {
+        context.font =
+            `${weight} ${size}px "Helvetica Neue", Arial, sans-serif`;
+
+        if (context.measureText(text).width <= maxWidth) {
+            return text;
+        }
+
+        size -= 2;
+    }
+
+    context.font =
+        `${weight} ${minimumSize}px "Helvetica Neue", Arial, sans-serif`;
+
+    let fittedText = text;
+
+    while (
+        fittedText.length > 1 &&
+        context.measureText(`${fittedText}…`).width > maxWidth
+    ) {
+        fittedText = fittedText.slice(0, -1);
+    }
+
+    return `${fittedText}…`;
+};
+
+const wrapCanvasText = (context, text, maxWidth, maxLines) => {
+    const characters = Array.from(text);
+    const lines = [];
+    let currentLine = "";
+    let wasTruncated = false;
+
+    characters.forEach((character) => {
+        if (wasTruncated) {
+            return;
+        }
+
+        if (character === "\n") {
+            lines.push(currentLine);
+            currentLine = "";
+
+            if (lines.length === maxLines) {
+                wasTruncated = true;
+            }
+
+            return;
+        }
+
+        const nextLine = `${currentLine}${character}`;
+
+        if (
+            currentLine &&
+            context.measureText(nextLine).width > maxWidth
+        ) {
+            lines.push(currentLine);
+            currentLine = character;
+
+            if (lines.length === maxLines) {
+                wasTruncated = true;
+            }
+        } else {
+            currentLine = nextLine;
+        }
+    });
+
+    if (!wasTruncated && currentLine && lines.length < maxLines) {
+        lines.push(currentLine);
+    }
+
+    if (wasTruncated && lines.length) {
+        let finalLine = lines[maxLines - 1].replace(/\s+$/, "");
+
+        while (
+            finalLine.length > 1 &&
+            context.measureText(`${finalLine}…`).width > maxWidth
+        ) {
+            finalLine = finalLine.slice(0, -1);
+        }
+
+        lines[maxLines - 1] = `${finalLine}…`;
+    }
+
+    return lines.slice(0, maxLines);
+};
+
+const createTicketShareFile = ({
+    title,
+    date,
+    memory,
+    viewingMethod,
+    rating,
+    ticketNumber,
+}) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) {
+        throw new Error("Canvas is not supported.");
+    }
+
+    const colors = {
+        background: "#f1e8d8",
+        paper: "#fffdf8",
+        text: "#25211e",
+        muted: "#6f655b",
+        accent: "#8f3f46",
+        gold: "#8a6a2a",
+    };
+
+    const ticket = {
+        x: 48,
+        y: 60,
+        width: 1104,
+        height: 510,
+        radius: 18,
+    };
+
+    const ticketMiddle = ticket.y + ticket.height / 2;
+    const perforationX = 842;
+
+    context.fillStyle = colors.background;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawRoundedRectangle(
+        context,
+        ticket.x,
+        ticket.y,
+        ticket.width,
+        ticket.height,
+        ticket.radius
+    );
+    context.fillStyle = colors.paper;
+    context.fill();
+    context.lineWidth = 3;
+    context.strokeStyle = colors.text;
+    context.stroke();
+
+    context.save();
+    context.beginPath();
+    context.rect(
+        ticket.x,
+        ticket.y,
+        ticket.width,
+        ticket.height
+    );
+    context.clip();
+
+    [ticket.x, ticket.x + ticket.width].forEach((notchX) => {
+        context.beginPath();
+        context.arc(notchX, ticketMiddle, 24, 0, Math.PI * 2);
+        context.fillStyle = colors.background;
+        context.fill();
+        context.lineWidth = 3;
+        context.strokeStyle = colors.text;
+        context.stroke();
+    });
+
+    context.restore();
+
+    context.save();
+    context.setLineDash([12, 11]);
+    context.lineWidth = 3;
+    context.strokeStyle = "rgba(95, 86, 74, 0.5)";
+    context.beginPath();
+    context.moveTo(perforationX, ticket.y + 26);
+    context.lineTo(
+        perforationX,
+        ticket.y + ticket.height - 26
+    );
+    context.stroke();
+    context.restore();
+
+    context.fillStyle = colors.gold;
+    context.font =
+        '600 23px "Helvetica Neue", Arial, sans-serif';
+    context.fillText("CINEMA STUB", 96, 120);
+
+    context.textAlign = "right";
+    context.fillText("ADMIT ONE", perforationX - 44, 120);
+    context.textAlign = "left";
+
+    const fittedTitle = fitCanvasText(
+        context,
+        title,
+        690,
+        64,
+        34,
+        700
+    );
+
+    context.fillStyle = colors.text;
+    context.fillText(fittedTitle, 96, 220);
+
+    context.fillStyle = colors.gold;
+    context.font =
+        '500 48px "Helvetica Neue", Arial, sans-serif';
+    context.fillText("★".repeat(rating), 96, 294);
+
+    if (memory) {
+        context.fillStyle = colors.gold;
+        context.font =
+            '600 18px "Helvetica Neue", Arial, sans-serif';
+        context.fillText("MEMORY", 96, 350);
+
+        context.fillStyle = colors.text;
+        context.font =
+            '500 34px "Helvetica Neue", Arial, sans-serif';
+
+        const memoryLines = wrapCanvasText(
+            context,
+            `“${memory}”`,
+            690,
+            2
+        );
+
+        memoryLines.forEach((line, index) => {
+            context.fillText(line, 96, 397 + index * 46);
+        });
+    }
+
+    context.fillStyle = colors.muted;
+    context.font =
+        '600 22px "Helvetica Neue", Arial, sans-serif';
+    context.fillText(viewingMethod, 96, 520);
+
+    context.textAlign = "right";
+    context.fillText(date, perforationX - 44, 520);
+    context.textAlign = "left";
+
+    context.fillStyle = colors.accent;
+    context.font =
+        '600 20px "Helvetica Neue", Arial, sans-serif';
+    context.fillText("TICKET", 890, 120);
+
+    context.fillStyle = colors.text;
+    context.font =
+        '700 29px "Helvetica Neue", Arial, sans-serif';
+    context.fillText(`#${ticketNumber}`, 890, 165);
+
+    let barcodeSeed = Array.from(
+        `${ticketNumber}${title}`
+    ).reduce(
+        (total, character) =>
+            (total + character.charCodeAt(0)) % 2147483647,
+        17
+    );
+
+    let barcodeX = 890;
+    const barcodeY = 245;
+    const barcodeHeight = 150;
+
+    context.fillStyle = colors.text;
+
+    for (let index = 0; index < 38; index += 1) {
+        barcodeSeed =
+            (barcodeSeed * 48271) % 2147483647;
+
+        const lineWidth =
+            barcodeSeed % 4 === 0 ? 5 : 2;
+
+        if (barcodeX + lineWidth > 1095) {
+            break;
+        }
+
+        context.fillRect(
+            barcodeX,
+            barcodeY,
+            lineWidth,
+            barcodeHeight
+        );
+
+        barcodeX += lineWidth + 3 + (barcodeSeed % 3);
+    }
+
+    context.fillStyle = colors.muted;
+    context.font =
+        '500 16px "Helvetica Neue", Arial, sans-serif';
+    context.fillText("A CINEMA MEMORY", 890, 430);
+
+    context.fillStyle = colors.accent;
+    context.font =
+        '700 25px "Helvetica Neue", Arial, sans-serif';
+    context.fillText("CINEMA STUB", 890, 510);
+
+    const dataUrl = canvas.toDataURL("image/png");
+    const binary = window.atob(dataUrl.split(",")[1]);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+    }
+
+    const safeTitle =
+        title
+            .replace(/[\\/:*?"<>|]/g, "")
+            .trim()
+            .slice(0, 40) || "movie";
+
+    return new File(
+        [bytes],
+        `cinema-stub-${safeTitle}.png`,
+        { type: "image/png" }
+    );
+};
+
+const downloadTicketShareFile = (file) => {
+    const downloadUrl = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = downloadUrl;
+    link.download = file.name;
+    link.hidden = true;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    window.setTimeout(() => {
+        URL.revokeObjectURL(downloadUrl);
+    }, 1000);
+};
+
+document.querySelectorAll("[data-share-ticket]").forEach((button) => {
+    button.addEventListener("click", async () => {
+        if (button.dataset.isSharing === "true") {
+            return;
+        }
+
+        const title = button.dataset.shareTitle || "Untitled";
+        const date = button.dataset.shareDate || "";
+        const memory = button.dataset.shareMemory || "";
+        const viewingMethod =
+            button.dataset.shareViewingMethod || "CINEMA";
+        const ticketNumber =
+            button.dataset.shareTicketNumber || "000000";
+
+        const rating = Math.max(
+            0,
+            Math.min(5, Number(button.dataset.shareRating) || 0)
+        );
+
+        const shareText = [
+            `🎬 ${title}`,
+            "★".repeat(rating),
+            memory ? `“${memory}”` : "",
+            [viewingMethod, date].filter(Boolean).join(" · "),
+            "#CinemaStub",
+        ]
+            .filter(Boolean)
+            .join("\n");
+
+        button.dataset.isSharing = "true";
+        button.disabled = true;
+
+        try {
+            const ticketFile = createTicketShareFile({
+                title,
+                date,
+                memory,
+                viewingMethod,
+                rating,
+                ticketNumber,
+            });
+
+            const canShareTicketFile =
+                navigator.share &&
+                navigator.canShare &&
+                navigator.canShare({
+                    files: [ticketFile],
+                });
+
+            if (canShareTicketFile) {
+                await navigator.share({
+                    title: `Cinema Stub — ${title}`,
+                    text: shareText,
+                    files: [ticketFile],
+                });
+                return;
+            }
+
+            downloadTicketShareFile(ticketFile);
+
+            const copied = await copyShareText(shareText);
+
+            showShareFeedback(
+                copied
+                    ? "TICKET SAVED · TEXT COPIED"
+                    : "TICKET IMAGE SAVED"
+            );
+        } catch (error) {
+            if (error && error.name === "AbortError") {
+                return;
+            }
+
+            const copied = await copyShareText(shareText);
+
+            showShareFeedback(
+                copied
+                    ? "SHARE TEXT COPIED"
+                    : "COULD NOT SHARE THIS TICKET"
+            );
+        } finally {
+            button.dataset.isSharing = "false";
+            button.disabled = false;
+        }
+    });
+});
+
+// =========================
 // Ticket Delete Effect
 // =========================
 
