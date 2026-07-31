@@ -121,6 +121,7 @@
 
 .start-card:not(.start-card--collection):not(.start-card--candidates) {
     padding-top: 28px;
+    
 }
 
 .page-nav {
@@ -370,13 +371,13 @@
 .start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
     display: flex;
     flex-wrap: nowrap;
-    
+
     overflow-x: auto;
     overflow-y: hidden;
 
     touch-action: pan-x;
     -webkit-overflow-scrolling: touch;
-    
+
     gap: 20px;
 
     padding: 0;
@@ -415,13 +416,6 @@
     width: 112px;
     height: 166px;
 }
-
-/* 下部余白 
-.start-card:not(.start-card--collection):not(.start-card--candidates)
-.collection-indicator {
-    margin-top: 16px;
-    margin-bottom: 16px;
-}*/
 
 .start-card .watch-card__title {
     width: 100%;
@@ -1253,9 +1247,9 @@
 ========================= */
 
 .top-nav {
-    gap: 9px;
-    margin-top: 6px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-top: -6px;
+    margin-bottom: 20px;
 }
 
 .top-nav__link:nth-of-type(4)::before {
@@ -1268,11 +1262,6 @@
 }
 
 /* ナビをロゴと同じデザインへ寄せる */
-
-.top-nav {
-    margin-top: -6px;
-    margin-bottom: 20px;
-}
 
 .top-nav__link {
     font-family: "Oswald", sans-serif;
@@ -1291,13 +1280,6 @@
 /* =========================
    Navigation card trial
 ========================= */
-
-.top-nav {
-    gap: 8px;
-    margin-top: -6px;
-    margin-bottom: 22px;
-}
-
 .top-nav__link,
 .start-card--issue .top-nav__settings {
     width: 68px;
@@ -1372,12 +1354,6 @@
 }
 
 /* ナビカードの最終調整 */
-
-.top-nav {
-    /* margin-top: 4px; */
-    margin-bottom: 20px;
-}
-
 .top-nav__link,
 .start-card--issue .top-nav__settings,
 .start-card--about .top-nav__link {
