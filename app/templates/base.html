@@ -31,11 +31,11 @@
 
     <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css', v='20260728-6') }}"
+    href="{{ url_for('static', filename='css/style.css', v='20260728-11') }}"
 >
 <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/mobile.css', v='20260728-3') }}"
+    href="{{ url_for('static', filename='css/mobile.css', v='20260728-4') }}"
     media="(max-width: 767px)"
 >
     
@@ -45,15 +45,34 @@
 
     <div class="page-transition"></div>
 
+    <div
+        id="app-status-announcer"
+        class="screen-reader-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+    <div
+        id="app-alert-announcer"
+        class="screen-reader-only"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+    ></div>
+
     <main class="site-main">
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             <div class="toast-container">
                 {% for category, message in messages %}
-                    <div class="toast-message toast-message--{{ category }}">
-    {{ message }}
-</div>
+                    <div
+                        class="toast-message toast-message--{{ category }}"
+                        data-announcement-category="{{ category }}"
+                    >
+                        {{ message }}
+                    </div>
                 {% endfor %}
             </div>
         {% endif %}
@@ -64,7 +83,7 @@
 </main>
 
     <script
-        src="{{ url_for('static', filename='js/main.js', v='20260728-4') }}"
+        src="{{ url_for('static', filename='js/main.js', v='20260728-7') }}"
         defer
     ></script>
 </body>

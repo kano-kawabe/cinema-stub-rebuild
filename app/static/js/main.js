@@ -2,6 +2,63 @@
 
 console.log("Cinema Stub is ready.");
 
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+// Announce server-rendered notifications after the live regions exist.
+const announceFlashMessages = () => {
+    const statusAnnouncer = document.querySelector(
+        "#app-status-announcer"
+    );
+
+    const alertAnnouncer = document.querySelector(
+        "#app-alert-announcer"
+    );
+
+    const messages = Array.from(
+        document.querySelectorAll(
+            ".toast-message[data-announcement-category]"
+        )
+    );
+
+    if (!statusAnnouncer || !alertAnnouncer || !messages.length) {
+        return;
+    }
+
+    messages.forEach((message, index) => {
+        const category = message.dataset.announcementCategory;
+        const announcer = category === "error"
+            ? alertAnnouncer
+            : statusAnnouncer;
+
+        window.setTimeout(() => {
+            announcer.textContent = "";
+
+            window.requestAnimationFrame(() => {
+                announcer.textContent = message.textContent.trim();
+            });
+        }, 400 + (index * 500));
+    });
+};
+
+window.addEventListener("load", announceFlashMessages);
+
+// Show strong focus rings for keyboard use, not after pointer taps.
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+        document.documentElement.classList.add(
+            "is-keyboard-navigation"
+        );
+    }
+});
+
+document.addEventListener("pointerdown", () => {
+    document.documentElement.classList.remove(
+        "is-keyboard-navigation"
+    );
+});
+
 const issueButton = document.querySelector("[data-issue-submit]");
 
 if (issueButton) {
@@ -41,6 +98,42 @@ if (editButton) {
                 editForm.submit();
             }, 500);
         }, 800);
+    });
+}
+
+const watchListSearchButton = document.querySelector(
+    "[data-watch-list-search-submit]"
+);
+
+if (watchListSearchButton) {
+    const watchListSearchForm =
+        watchListSearchButton.closest("form");
+
+    watchListSearchForm.addEventListener("submit", (event) => {
+        if (watchListSearchForm.dataset.submitting === "true") {
+            event.preventDefault();
+            return;
+        }
+
+        event.preventDefault();
+
+        watchListSearchForm.dataset.submitting = "true";
+        watchListSearchButton.disabled = true;
+        watchListSearchButton.setAttribute("aria-busy", "true");
+        watchListSearchButton.textContent = "ADD…";
+
+        const statusAnnouncer = document.querySelector(
+            "#app-status-announcer"
+        );
+
+        if (statusAnnouncer) {
+            statusAnnouncer.textContent =
+                "Searching for movies.";
+        }
+
+        window.setTimeout(() => {
+            watchListSearchForm.submit();
+        }, 650);
     });
 }
 
@@ -986,6 +1079,23 @@ const normalizeMovieTitle = (text) => {
 
 if (titleInput && autocompleteResults) {
 
+    const closeAutocomplete = () => {
+        autocompleteResults.replaceChildren();
+        autocompleteResults.style.display = "none";
+        titleInput.setAttribute("aria-expanded", "false");
+    };
+
+    const openAutocomplete = () => {
+        autocompleteResults.style.display = "block";
+        titleInput.setAttribute("aria-expanded", "true");
+    };
+
+    const selectAutocompleteMovie = (movie) => {
+        titleInput.value = movie.title;
+        closeAutocomplete();
+        titleInput.focus();
+    };
+
     titleInput.addEventListener("input", async () => {
 
         const keyword = titleInput.value.trim();
@@ -995,8 +1105,7 @@ if (titleInput && autocompleteResults) {
         }
 
         if (keyword.length < 2) {
-            autocompleteResults.style.display = "none";
-            autocompleteResults.innerHTML = "";
+            closeAutocomplete();
             return;
         }
 
@@ -1038,27 +1147,62 @@ if (titleInput && autocompleteResults) {
                 );
             });
 
-            autocompleteResults.innerHTML = "";
+            autocompleteResults.replaceChildren();
 
-            filteredMovies.forEach((movie) => {
+            filteredMovies.forEach((movie, index) => {
 
-                const item = document.createElement("div");
+                const item = document.createElement("button");
 
                 item.className = "autocomplete-item";
+                item.type = "button";
+                item.id = `movie-suggestion-${index}`;
+                item.setAttribute("role", "option");
                 item.textContent = movie.title;
 
                 item.addEventListener("click", () => {
-                    titleInput.value = movie.title;
-                    autocompleteResults.innerHTML = "";
-                    autocompleteResults.style.display = "none";
+                    selectAutocompleteMovie(movie);
+                });
+
+                item.addEventListener("keydown", (event) => {
+                    const items = Array.from(
+                        autocompleteResults.querySelectorAll(
+                            ".autocomplete-item"
+                        )
+                    );
+
+                    const itemIndex = items.indexOf(item);
+
+                    if (event.key === "ArrowDown") {
+                        event.preventDefault();
+                        items[itemIndex + 1]?.focus();
+                    }
+
+                    if (event.key === "ArrowUp") {
+                        event.preventDefault();
+
+                        if (itemIndex === 0) {
+                            titleInput.focus();
+                        } else {
+                            items[itemIndex - 1]?.focus();
+                        }
+                    }
+
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        closeAutocomplete();
+                        titleInput.focus();
+                    }
                 });
 
                 autocompleteResults.appendChild(item);
 
             });
 
-            autocompleteResults.style.display =
-                filteredMovies.length > 0 ? "block" : "none";
+            if (filteredMovies.length > 0) {
+                openAutocomplete();
+            } else {
+                closeAutocomplete();
+            }
 
         } catch (error) {
             if (error.name === "AbortError") {
@@ -1067,10 +1211,35 @@ if (titleInput && autocompleteResults) {
 
             console.error(error);
 
-            autocompleteResults.innerHTML = "";
-            autocompleteResults.style.display = "none";
+            closeAutocomplete();
         }
 
+    });
+
+    titleInput.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+            const firstItem = autocompleteResults.querySelector(
+                ".autocomplete-item"
+            );
+
+            if (firstItem) {
+                event.preventDefault();
+                firstItem.focus();
+            }
+        }
+
+        if (event.key === "Escape") {
+            closeAutocomplete();
+        }
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+        if (
+            event.target !== titleInput
+            && !autocompleteResults.contains(event.target)
+        ) {
+            closeAutocomplete();
+        }
     });
 
 }
@@ -1678,7 +1847,9 @@ if (
 
             cardList.scrollTo({
                 left: targetLeft,
-                behavior: "smooth",
+                behavior: prefersReducedMotion
+                    ? "auto"
+                    : "smooth",
             });
         }
 
@@ -2092,5 +2263,23 @@ projectorLogos.forEach((projector) => {
 
         event.preventDefault();
         playProjector();
+    });
+});
+
+// =========================
+// Achievement Stamp Replay
+// =========================
+
+const replayableStamps = document.querySelectorAll(
+    "[data-stamp-replay]"
+);
+
+replayableStamps.forEach((stamp) => {
+    stamp.addEventListener("click", () => {
+        stamp.classList.remove("is-replaying");
+
+        void stamp.offsetWidth;
+
+        stamp.classList.add("is-replaying");
     });
 });

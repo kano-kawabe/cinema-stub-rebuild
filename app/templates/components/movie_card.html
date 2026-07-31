@@ -32,7 +32,7 @@
         <button
             type="submit"
             class="movie-card__favorite-button favorite-button{% if movie['favorite'] %} movie-card__favorite-button--active{% endif %}"
-            aria-label="Favorite"
+            aria-label="{% if movie['favorite'] %}Remove from favorites{% else %}Add to favorites{% endif %}"
         >
             <svg
     class="movie-card__favorite-icon"

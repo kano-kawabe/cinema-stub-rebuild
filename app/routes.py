@@ -21,6 +21,12 @@ from werkzeug.security import (
 )
 from datetime import datetime
 
+from app.achievement_catalog import (
+    DOUBLE_FEATURE_ACHIEVEMENT,
+    FAN_FAVORITE_ACHIEVEMENT,
+    FIVE_STAR_CLUB_ACHIEVEMENT,
+    build_achievement_stamps,
+)
 
 from app.services import (
     delete_movie_by_id,
@@ -37,15 +43,13 @@ from app.services import (
     search_tmdb_movies,
     unlock_new_achievements,
     get_unlocked_achievements,
-    DOUBLE_FEATURE_ACHIEVEMENT,
     unlock_special_achievement,
     count_movie_watches,
     get_unlocked_special_achievements,
     sync_double_feature_achievement,
-    FIVE_STAR_CLUB_ACHIEVEMENT,
     sync_five_star_club_achievement,
-    FAN_FAVORITE_ACHIEVEMENT,
     sync_fan_favorite_achievement,
+    MovieSearchError,
 )
 
 def create_barcode(ticket_number):
@@ -154,10 +158,19 @@ def autocomplete_movies():
     if len(keyword) < 2:
         return jsonify([])
 
-    movies = search_tmdb_movies(
-        title=keyword,
-        token=current_app.config["TMDB_TOKEN"],
-    )
+    try:
+        movies = search_tmdb_movies(
+            title=keyword,
+            token=current_app.config["TMDB_TOKEN"],
+        )
+    except MovieSearchError:
+        return jsonify(
+            {
+                "error": (
+                    "Movie search could not be completed."
+                )
+            }
+        ), 503
 
     return jsonify(movies[:8])
 
@@ -184,14 +197,22 @@ def index():
         if error is not None:
             flash(error, "error")
         else:
-            movies = search_tmdb_movies(
-                title=title,
-                token=current_app.config["TMDB_TOKEN"],
-            )
+            search_error = False
+
+            try:
+                movies = search_tmdb_movies(
+                    title=title,
+                    token=current_app.config["TMDB_TOKEN"],
+                )
+            except MovieSearchError:
+                movies = []
+                search_error = True
 
             return render_template(
                 "movie_candidates.html",
                 movies=movies,
+                search_error=search_error,
+                search_query=title,
                 form_data={
                     "watch_date": watch_date,
                     "viewing_method": viewing_method,
@@ -425,62 +446,10 @@ def achievements():
         get_unlocked_special_achievements(user_id)
     )
 
-    stamps = [
-        {
-            "key": "double_feature",
-            "name": "DOUBLE FEATURE",
-            "description": "Watched the same movie twice.",
-            "unlocked": (
-                DOUBLE_FEATURE_ACHIEVEMENT
-                in unlocked_special
-            ),
-        },
-
-        {
-            "key": "five_star_club",
-            "name": "FIVE STAR CLUB",
-            "description": "Gave 10 movies a five-star rating.",
-            "unlocked": (
-                FIVE_STAR_CLUB_ACHIEVEMENT
-                in unlocked_special
-            ),
-        },
-
-        {
-            "key": "fan_favorite",
-            "name": "FAN FAVORITE",
-            "description": "Saved 50 favorite movie memories.",
-            "unlocked": (
-                FAN_FAVORITE_ACHIEVEMENT
-                in unlocked_special
-            ),
-        },
-
-        {
-            "key": "first_reel",
-            "name": "FIRST REEL",
-            "description": "Collected 10 ticket stubs.",
-            "unlocked": 10 in unlocked_milestones,
-        },
-        {
-            "key": "feature_presentation",
-            "name": "FEATURE PRESENTATION",
-            "description": "Collected 30 ticket stubs.",
-            "unlocked": 30 in unlocked_milestones,
-        },
-        {
-            "key": "silver_screen",
-            "name": "SILVER SCREEN",
-            "description": "Collected 50 ticket stubs.",
-            "unlocked": 50 in unlocked_milestones,
-        },
-        {
-            "key": "grand_finale",
-            "name": "GRAND FINALE",
-            "description": "Collected 100 ticket stubs.",
-            "unlocked": 100 in unlocked_milestones,
-        },
-    ]
+    stamps = build_achievement_stamps(
+        unlocked_milestones,
+        unlocked_special,
+    )
 
     return render_template(
         "achievements.html",
@@ -496,14 +465,22 @@ def watch_list():
         if not title:
             flash("Enter a movie title.", "error")
         else:
-            movies = search_tmdb_movies(
-                title=title,
-                token=current_app.config["TMDB_TOKEN"],
-            )
+            search_error = False
+
+            try:
+                movies = search_tmdb_movies(
+                    title=title,
+                    token=current_app.config["TMDB_TOKEN"],
+                )
+            except MovieSearchError:
+                movies = []
+                search_error = True
 
             return render_template(
                 "movie_candidates.html",
                 movies=movies,
+                search_error=search_error,
+                search_query=title,
                 candidate_mode="watch_list",
                 form_data={
                     "watch_date": "",
@@ -566,7 +543,9 @@ def watch_to_collection(movie_id):
         "title": watch_movie["title"],
         "poster_path": watch_movie["poster_path"],
         "release_date": watch_movie["release_date"],
-        "watch_date": "",
+        "watch_date": datetime.now(
+            ZoneInfo("Asia/Tokyo")
+        ).strftime("%Y-%m-%d"),
         "viewing_method": "theater",
         "rating": "",
         "memory": "",

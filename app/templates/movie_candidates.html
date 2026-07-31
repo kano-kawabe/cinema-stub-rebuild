@@ -141,7 +141,10 @@ Choose a Movie
 
         </ul>
 
-<div class="collection-indicator">
+<div
+    class="collection-indicator"
+    aria-label="Movie candidate position"
+>
     {% for movie in movies %}
         <span
             class="collection-indicator__dot{% if loop.first %} is-active{% endif %}"
@@ -151,9 +154,31 @@ Choose a Movie
 
     {% else %}
 
-        <p>
-            映画の候補が見つかりませんでした。
-        </p>
+        {% if search_error %}
+            {% set empty_variant = "jam" %}
+            {% set empty_role = "alert" %}
+            {% set empty_live = "assertive" %}
+            {% set empty_eyebrow = "BOX OFFICE ERROR" %}
+            {% set empty_title = "TICKET JAM" %}
+            {% set empty_keyword = search_query %}
+            {% set empty_message = "MOVIE SEARCH INTERRUPTED." %}
+            {% set empty_action_label = "← TRY AGAIN" %}
+        {% else %}
+            {% set empty_variant = "not-found" %}
+            {% set empty_eyebrow = "SEARCH RESULT" %}
+            {% set empty_title = "FILM NOT FOUND" %}
+            {% set empty_keyword = search_query %}
+            {% set empty_message = "TRY ANOTHER MOVIE TITLE." %}
+            {% set empty_action_label = "← TRY ANOTHER TITLE" %}
+        {% endif %}
+
+        {% set empty_action_url = url_for(
+            "main.watch_list"
+        ) if candidate_mode == "watch_list" else url_for(
+            "main.index"
+        ) %}
+
+        {% include "components/empty_state.html" %}
 
         {% endif %}
 

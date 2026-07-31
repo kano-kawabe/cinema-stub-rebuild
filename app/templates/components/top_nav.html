@@ -3,6 +3,9 @@
     <a
         class="top-nav__link{% if request.endpoint == 'main.index' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.index') }}"
+        {% if request.endpoint == 'main.index' %}
+            aria-current="page"
+        {% endif %}
     >
         <span
             class="top-nav__icon top-nav__icon--ticket"
@@ -19,6 +22,9 @@
     <a
         class="top-nav__link{% if request.endpoint == 'main.collection' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.collection') }}"
+        {% if request.endpoint == 'main.collection' %}
+            aria-current="page"
+        {% endif %}
     >
         <span
             class="top-nav__icon top-nav__icon--collection"
@@ -35,6 +41,9 @@
     <a
         class="top-nav__link{% if request.endpoint == 'main.watch_list' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.watch_list') }}"
+        {% if request.endpoint == 'main.watch_list' %}
+            aria-current="page"
+        {% endif %}
     >
         <span
             class="top-nav__icon top-nav__icon--watch"
@@ -51,6 +60,9 @@
     <a
         class="top-nav__link{% if request.endpoint == 'main.achievements' %} top-nav__link--active{% endif %}"
         href="{{ url_for('main.achievements') }}"
+        {% if request.endpoint == 'main.achievements' %}
+            aria-current="page"
+        {% endif %}
     >
         <span
             class="top-nav__icon top-nav__icon--trophy"

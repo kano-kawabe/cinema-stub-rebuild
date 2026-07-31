@@ -11,9 +11,18 @@
             type="text"
             placeholder="Search for a movie..."
             value="{{ request.form.get('title', movie.title if movie else '') }}"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="autocomplete-results"
+            aria-expanded="false"
             required
         >
-<div id="autocomplete-results" class="autocomplete-results"></div>
+<div
+    id="autocomplete-results"
+    class="autocomplete-results"
+    role="listbox"
+    aria-label="Movie suggestions"
+></div>
 </div>
 
 

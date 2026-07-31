@@ -9,19 +9,24 @@ import re
 import unicodedata
 
 from app.db import get_db
+from app.achievement_catalog import (
+    ACHIEVEMENT_MILESTONES,
+    DOUBLE_FEATURE_ACHIEVEMENT,
+    FAN_FAVORITE_ACHIEVEMENT,
+    FIVE_STAR_CLUB_ACHIEVEMENT,
+)
 
 
 SEAT_ROWS = "ABCDEFGHIJK"
 
-ACHIEVEMENT_MILESTONES = (10, 30, 50, 100)
-DOUBLE_FEATURE_ACHIEVEMENT = "double_feature"
-FIVE_STAR_CLUB_ACHIEVEMENT = "five_star_club"
-FAN_FAVORITE_ACHIEVEMENT = "fan_favorite"
-
-
 TMDB_SEARCH_URL = "https://api.themoviedb.org/3/search/movie"
 TMDB_GENRE_URL = "https://api.themoviedb.org/3/genre/movie/list"
 TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie"
+
+
+class MovieSearchError(RuntimeError):
+    """Raised when movie search could not be completed."""
+
 
 def search_tmdb_movie(title, token):
     """TMDBから映画を検索し、最初の1件を返す。"""
@@ -73,16 +78,19 @@ def get_tmdb_genres(token):
         "language": "ja-JP",
     }
 
-    response = requests.get(
-        TMDB_GENRE_URL,
-        headers=headers,
-        params=params,
-        timeout=10,
-    )
+    try:
+        response = requests.get(
+            TMDB_GENRE_URL,
+            headers=headers,
+            params=params,
+            timeout=10,
+        )
 
-    response.raise_for_status()
+        response.raise_for_status()
+        genres = response.json().get("genres", [])
 
-    genres = response.json().get("genres", [])
+    except (requests.RequestException, ValueError):
+        return {}
 
     return {
         genre["id"]: genre["name"]
@@ -138,8 +146,13 @@ def normalize_movie_title(title):
 def search_tmdb_movies(title, token):
     """TMDBから映画候補を最大5件取得する。"""
 
-    if not title or not token:
+    if not title:
         return []
+
+    if not token:
+        raise MovieSearchError(
+            "Movie search is not configured."
+        )
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -160,11 +173,12 @@ def search_tmdb_movies(title, token):
         )
 
         response.raise_for_status()
+        results = response.json().get("results", [])
 
-    except requests.RequestException:
-        return []
-
-    results = response.json().get("results", [])
+    except (requests.RequestException, ValueError) as error:
+        raise MovieSearchError(
+            "Movie search could not be completed."
+        ) from error
 
     normalized_query = normalize_movie_title(title)
 
@@ -195,19 +209,25 @@ def search_tmdb_movies(title, token):
             "language": "ja-JP",
         }
 
-        fallback_response = requests.get(
-            TMDB_SEARCH_URL,
-            headers=headers,
-            params=fallback_params,
-            timeout=10,
-        )
+        try:
+            fallback_response = requests.get(
+                TMDB_SEARCH_URL,
+                headers=headers,
+                params=fallback_params,
+                timeout=10,
+            )
 
-        fallback_response.raise_for_status()
+            fallback_response.raise_for_status()
 
-        fallback_results = fallback_response.json().get(
-            "results",
-            [],
-        )
+            fallback_results = fallback_response.json().get(
+                "results",
+                [],
+            )
+
+        except (requests.RequestException, ValueError) as error:
+            raise MovieSearchError(
+                "Movie search could not be completed."
+            ) from error
 
         combined_results = results + fallback_results
         unique_results = {}

@@ -2057,7 +2057,7 @@
 .start-card--ticket-form
 .movie-form > .movie-form__group > label,
 .start-card--issue
-.viewing-method__legend
+.viewing-method__legend,
 .start-card--ticket-form
 .viewing-method__legend {
     font-size: 12px !important;
@@ -2106,4 +2106,8 @@
     height: 76px;
     min-height: 76px;
     resize: none;
+}
+
+.start-card--collection .collection-pagination {
+    display: none;
 }

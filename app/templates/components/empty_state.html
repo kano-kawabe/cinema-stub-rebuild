@@ -1,0 +1,46 @@
+<section
+    class="
+        cinema-empty
+        cinema-empty--{{ empty_variant }}
+    "
+    role="{{ empty_role | default('status') }}"
+    aria-live="{{ empty_live | default('polite') }}"
+>
+    <div
+        class="cinema-empty__visual"
+        aria-hidden="true"
+    >
+        <span class="cinema-empty__symbol">
+            <span class="cinema-empty__line cinema-empty__line--1"></span>
+            <span class="cinema-empty__line cinema-empty__line--2"></span>
+            <span class="cinema-empty__line cinema-empty__line--3"></span>
+        </span>
+    </div>
+
+    <p class="cinema-empty__eyebrow">
+        {{ empty_eyebrow }}
+    </p>
+
+    <h2 class="cinema-empty__title">
+        {{ empty_title }}
+    </h2>
+
+    {% if empty_keyword %}
+        <p class="cinema-empty__keyword">
+            “{{ empty_keyword }}”
+        </p>
+    {% endif %}
+
+    <p class="cinema-empty__message">
+        {{ empty_message }}
+    </p>
+
+    {% if empty_action_url and empty_action_label %}
+        <a
+            class="cinema-empty__action"
+            href="{{ empty_action_url }}"
+        >
+            {{ empty_action_label }}
+        </a>
+    {% endif %}
+</section>

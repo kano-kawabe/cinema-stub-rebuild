@@ -45,20 +45,30 @@ Watch List
         type="text"
         name="title"
         placeholder="Search for a movie..."
+        aria-label="Search for a movie"
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-controls="watch-autocomplete-results"
+        aria-expanded="false"
         required
     >
 <!-- ボタン -->
     <button
-    type="submit"
-    class="watch-list__add-button"
->
-    ADD
-</button>
+        type="submit"
+        class="watch-list__add-button"
+        data-watch-list-search-submit
+    >
+        ADD
+    </button>
 
 </div>
 <!-- ７・１７ -->
-<div id="watch-autocomplete-results"
-     class="autocomplete-results">
+<div
+    id="watch-autocomplete-results"
+    class="autocomplete-results"
+    role="listbox"
+    aria-label="Movie suggestions"
+>
 </div>
 
     </div>
@@ -164,7 +174,10 @@ Watch List
 
 </div>
 
-<div class="collection-indicator" aria-label="ページ位置">
+<div
+    class="collection-indicator"
+    aria-label="Watch List page position"
+>
 
     {% for movie in movies %}
 
@@ -178,9 +191,11 @@ Watch List
 
 {% else %}
 
-    <p class="empty-state-message">
-    Your Watch List is empty.
-</p>
+    {% set empty_variant = "lineup" %}
+    {% set empty_eyebrow = "NOW SCHEDULING" %}
+    {% set empty_title = "NO MOVIES IN THE LINEUP" %}
+    {% set empty_message = "SEARCH A TITLE ABOVE." %}
+    {% include "components/empty_state.html" %}
 
 {% endif %}
 

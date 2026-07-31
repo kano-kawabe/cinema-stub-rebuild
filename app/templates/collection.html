@@ -138,6 +138,7 @@ My Collection
             name="keyword"
             value="{{ keyword }}"
             placeholder="Search your tickets..."
+            aria-label="Search your tickets"
         >
 
     </form>
@@ -160,6 +161,62 @@ My Collection
                 <span class="collection-indicator__dot"></span>
             {% endfor %}
         </div>
+
+        {% if total_pages > 1 %}
+            <nav
+                class="collection-pagination"
+                aria-label="Collection pages"
+            >
+                {% if page > 1 %}
+                    <a
+                        class="collection-pagination__link"
+                        href="{{ url_for(
+                            'main.collection',
+                            page=page - 1,
+                            keyword=keyword
+                        ) }}"
+                        rel="prev"
+                    >
+                        ← PREVIOUS
+                    </a>
+                {% else %}
+                    <span
+                        class="collection-pagination__link collection-pagination__link--disabled"
+                        aria-disabled="true"
+                    >
+                        ← PREVIOUS
+                    </span>
+                {% endif %}
+
+                <span
+                    class="collection-pagination__current"
+                    aria-current="page"
+                >
+                    PAGE {{ page }} / {{ total_pages }}
+                </span>
+
+                {% if page < total_pages %}
+                    <a
+                        class="collection-pagination__link"
+                        href="{{ url_for(
+                            'main.collection',
+                            page=page + 1,
+                            keyword=keyword
+                        ) }}"
+                        rel="next"
+                    >
+                        NEXT →
+                    </a>
+                {% else %}
+                    <span
+                        class="collection-pagination__link collection-pagination__link--disabled"
+                        aria-disabled="true"
+                    >
+                        NEXT →
+                    </span>
+                {% endif %}
+            </nav>
+        {% endif %}
 
     {% elif keyword %}
 
@@ -219,9 +276,13 @@ My Collection
 
     {% else %}
 
-        <p class="empty-state-message">
-            Your collection is empty.
-        </p>
+        {% set empty_variant = "ticket" %}
+        {% set empty_eyebrow = "BOX OFFICE READY" %}
+        {% set empty_title = "NO TICKETS ISSUED" %}
+        {% set empty_message = "YOUR FIRST MOVIE MEMORY STARTS HERE." %}
+        {% set empty_action_url = url_for("main.index") %}
+        {% set empty_action_label = "ISSUE YOUR FIRST TICKET →" %}
+        {% include "components/empty_state.html" %}
 
     {% endif %}
 

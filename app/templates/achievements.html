@@ -45,32 +45,83 @@ My Stamp Book
                     {% endif %}
                 "
             >
-                <div
-                    class="achievement-sticker__seal"
-                    aria-hidden="true"
+                <button
+                    class="
+                        achievement-sticker__seal
+                        achievement-sticker__seal--{{ stamp.seal_type }}
+                    "
+                    type="button"
+                    {% if stamp.unlocked %}
+                        data-stamp-replay
+                        aria-label="Replay {{ stamp.name }} stamp"
+                    {% else %}
+                        disabled
+                        aria-hidden="true"
+                        tabindex="-1"
+                    {% endif %}
                 >
-                    {% if stamp.key == "double_feature" %}
-    2×
-{% elif stamp.key == "five_star_club" %}
-    5★
-{% elif stamp.key == "fan_favorite" %}
-    50♥
-{% else %}
-    ★
-{% endif %}
+                    <span
+                        class="achievement-sticker__art"
+                        aria-hidden="true"
+                    >
+                        {% if stamp.seal_type == "double-ticket" %}
+                            <span
+                                class="
+                                    achievement-seal__ticket
+                                    achievement-seal__ticket--back
+                                "
+                            ></span>
+                            <span
+                                class="
+                                    achievement-seal__ticket
+                                    achievement-seal__ticket--front
+                                "
+                            ></span>
+                        {% elif stamp.seal_type == "star" %}
+                            <span class="achievement-seal__star"></span>
+                        {% elif stamp.seal_type == "heart" %}
+                            <svg
+                                class="achievement-seal__heart"
+                                viewBox="0 0 100 90"
+                            >
+                                <path
+                                    d="
+                                        M50 84
+                                        C42 75 12 55 12 30
+                                        C12 10 36 4 50 22
+                                        C64 4 88 10 88 30
+                                        C88 55 58 75 50 84Z
+                                    "
+                                />
+                            </svg>
+                        {% else %}
+                            <span class="achievement-seal__reel">
+                                <span class="achievement-seal__reel-hole achievement-seal__reel-hole--1"></span>
+                                <span class="achievement-seal__reel-hole achievement-seal__reel-hole--2"></span>
+                                <span class="achievement-seal__reel-hole achievement-seal__reel-hole--3"></span>
+                                <span class="achievement-seal__reel-hole achievement-seal__reel-hole--4"></span>
+                            </span>
+                        {% endif %}
 
-{% if stamp.unlocked %}
-    <span class="ink-splashes" aria-hidden="true">
-        <span class="ink-splash ink-splash--1"></span>
-        <span class="ink-splash ink-splash--2"></span>
-        <span class="ink-splash ink-splash--3"></span>
-        <span class="ink-splash ink-splash--4"></span>
-        <span class="ink-splash ink-splash--5"></span>
-        <span class="ink-splash ink-splash--6"></span>
-    </span>
-{% endif %}
+                        <span class="achievement-sticker__mark">
+                            {{ stamp.seal_label }}
+                        </span>
+                    </span>
 
-                </div>
+                    {% if stamp.unlocked %}
+                        <span
+                            class="ink-splashes"
+                            aria-hidden="true"
+                        >
+                            <span class="ink-splash ink-splash--1"></span>
+                            <span class="ink-splash ink-splash--2"></span>
+                            <span class="ink-splash ink-splash--3"></span>
+                            <span class="ink-splash ink-splash--4"></span>
+                            <span class="ink-splash ink-splash--5"></span>
+                            <span class="ink-splash ink-splash--6"></span>
+                        </span>
+                    {% endif %}
+                </button>
 
                 <div class="achievement-sticker__text">
                     <h3 class="achievement-sticker__name">
