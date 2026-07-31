@@ -261,15 +261,6 @@
     font-size: 12px;
 }
 
-/* Collection上部の余白を12pxで統一 */
-.start-card--collection .page-nav {
-    margin: 0 0 12px;
-}
-
-
-
-
-
 .start-card--collection .movie-card__actions {
     top: -6px;
     left: 0;
@@ -307,7 +298,6 @@
     scroll-snap-align: center;
 }
 
-.start-card--collection .page-nav a,
 .start-card:not(.start-card--collection):not(.start-card--candidates) .page-nav a {
     min-height: auto;
     padding: 4px 8px;
@@ -896,37 +886,6 @@
 .page-nav--bottom .page-nav__divider {
     color: #b8aa96;
     font-size: 10px;
-}
-
-/* Collection pagination */
-
-.collection-pagination__link {
-    min-width: 68px;
-    padding: 6px 10px;
-
-    color: #25211e;
-    background: #fffdf8;
-
-    border: 1.5px solid #25211e;
-    box-shadow: none;
-
-    font-family: inherit;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-}
-
-.collection-pagination__link.is-disabled {
-    opacity: 0.25;
-}
-
-.collection-pagination__status {
-    color: #756b60;
-
-    font-family: inherit;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
 }
 
 /* =========================
