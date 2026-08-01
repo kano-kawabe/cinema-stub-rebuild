@@ -34,17 +34,6 @@ Cinema Stub
 </div>
 
 <section class="start-card start-card--issue">
-        <!-- <p class="start-card__label"> 
-        ISSUE A TICKET
-    </p>
-
-    <h1 class="start-card__title">
-        Cinema Stub
-    </h1>
-
-    <p class="start-card__description">
-        Collect your movie memories.
-    </p>-->
 
     <header class="cinema-logo">
     <div
@@ -69,7 +58,7 @@ Cinema Stub
     </div>
 </header>
 
-    <div class="ticket-stamp">
+<div class="ticket-stamp">
     <span class="ticket-stamp__day">
         {{ today.strftime("%d %b").upper() }}
     </span>
@@ -81,11 +70,10 @@ Cinema Stub
 
     {% include "components/issue_top_nav.html" %}
 
-{% set movie = None %}
-{% set button_text = "ISSUE TICKET" %}
+    {% set movie = None %}
+    {% set button_text = "ISSUE TICKET" %}
 
-{% include "components/movie_form.html" %}
-
+    {% include "components/movie_form.html" %}
 </section>
 
 {% endblock %}

@@ -48,56 +48,6 @@
 /* ========================================
    Issue Ticket
 ======================================== */
-
-.start-card--issue .start-card__label {
-    margin-bottom: 8px;
-
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.start-card--issue .start-card__title {
-    margin: 0;
-
-    font-size: 2rem;
-    line-height: 1.1;
-    letter-spacing: 0;
-}
-
-.start-card--issue .start-card__description {
-    margin-top: 6px;
-    margin-bottom: 18px;
-
-    font-size: 13px;
-}
-
-
-
-
-
-.start-card--issue .start-card__label::before,
-.start-card--issue .start-card__label::after {
-    content: "";
-
-    width: 20px;
-    height: 1px;
-
-    background: rgba(139, 115, 85, 0.45);
-}
-
-/* 入力欄の枠 */
-.movie-form__group input[type="text"],
-.movie-form__group input[type="date"],
-.movie-form__group textarea {
-    border: 1px solid #25211e;
-}
-
 .movie-form__group input[type="date"] {
     display: block;
 
@@ -112,11 +62,17 @@
     -webkit-min-logical-width: 0;
 
     box-sizing: border-box;
+
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .movie-form button[type="submit"] {
     width: 100%;
     max-width: none;
+    margin-top: 24px;
+
+    font-size: 1rem;
 }
 
 .start-card:not(.start-card--collection):not(.start-card--candidates) {
@@ -141,14 +97,6 @@
     min-height: 92px;
 }
 
-.movie-form button[type="submit"] {
-    margin-top: 24px;
-}
-
-.movie-form button[type="submit"] {
-    font-size: 1rem;
-}
-
 /* お星さまの配置 */
 .movie-form__rating-preview {
     justify-content: center;
@@ -158,33 +106,12 @@
     margin-bottom: 15px;
 }
 
-/* 日付の高さ */
-.movie-form__group input[type="date"] {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    height: 48px;
-    min-height: 48px;
-}
-
-/* 懲りずに日付の高さ */
+/* フォーム幅を画面内に収める */
 .movie-form,
 .movie-form__group {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-}
-
-.movie-form__group input[type="date"] {
-    display: block;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box;
-
-    -webkit-appearance: none;
-    appearance: none;
-    
 }
 
 .start-card--issue .ticket-stamp {
@@ -1071,11 +998,6 @@
 /* =========================
    Date Input Alignment
 ========================= */
-
-.movie-form__group input[type="date"] {
-    text-align: left;
-}
-
 .movie-form__group input[type="date"]::-webkit-date-and-time-value {
     width: 100%;
     text-align: left;
