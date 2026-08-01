@@ -2185,29 +2185,6 @@ body {
     transform: translateY(-2px);
 }
 
-.movie-form button.watch-list__add-button {
-    position: static;
-
-    flex: 0 0 42px;
-    width: 66px;
-    max-width: none;
-    height: 34px;
-    min-height: 34px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    margin: 0;
-    padding: 0;
-
-    border-radius: 50%;
-
-    font-size: 24px;
-    line-height: 1;
-    letter-spacing: 0;
-}
-
 .movie-form button.watch-list__add-button::before,
 .movie-form button.watch-list__add-button::after {
     content: none;

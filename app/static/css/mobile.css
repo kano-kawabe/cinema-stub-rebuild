@@ -365,7 +365,11 @@
 }
 
 .movie-form--watch-list {
-    margin-top: 0;
+    margin: 0 auto 16px;
+}
+
+.movie-form--watch-list .movie-form__group {
+    margin-bottom: 0;
 }
 
 .start-card:not(.start-card--collection):not(.start-card--candidates) .watch-list {
@@ -463,14 +467,6 @@
     margin-top: 24px;
 }
 
-.collection-header + .movie-form--watch-list {
-    margin: 4px auto 16px;
-}
-
-.collection-header + .movie-form--watch-list .movie-form__group {
-    margin-bottom: 0;
-}
-
 .watch-list__input-row {
     align-items: center;
     gap: 6px;
@@ -507,10 +503,6 @@
     
     margin: 0;
     align-self: center;
-}
-
-.watch-list__input-row {
-    align-items: center;
 }
 
 .watch-card--just-added {
