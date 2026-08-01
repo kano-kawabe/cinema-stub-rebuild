@@ -682,7 +682,7 @@ body {
     width: min(100%, 520px);
 
     margin: 20px auto;
-    padding: 14px;
+    padding: 26px 14px;
 
     list-style: none;
 
@@ -777,7 +777,7 @@ body {
 .watch-card__release-year {
     margin: -2px 0 0;
 
-    color: #8b8174;
+    color: rgba(37, 33, 30, 0.58);
 
     font-size: 12px;
     font-weight: 600;
@@ -875,10 +875,7 @@ body {
 }
 
 .start-card .watch-card {
-    margin: 20px auto;
-
     border: 1px solid #25211e;
-    box-shadow: none;
 }
 
 /* Popcorn effect */
@@ -2172,16 +2169,8 @@ body {
 /* =========================
    Watch List spacing polish
 ========================= */
-
-.watch-card {
-    padding-top: 26px;
-    padding-bottom: 26px;
-}
-
 .watch-card__content {
     gap: 8px;
-    padding-top: 6px;
-    padding-bottom: 6px;
     padding: 4px 2px;
 }
 
@@ -2192,7 +2181,7 @@ body {
 .watch-card .movie-card__admit {
     margin-bottom: -2px;
 
-    color: #8b8174;
+    color: rgba(37, 33, 30, 0.58);
 
     font-size: 10px;
     font-weight: 600;
@@ -2214,25 +2203,6 @@ body {
 
 .watch-card__actions form {
     margin: 0;
-}
-
-/* =========================
-   Watch List Colors
-========================= */
-
-.watch-card {
-    color: #25211e;
-    border-color: rgba(37, 33, 30, 0.18);
-}
-
-/* COMING SOON */
-.watch-card .movie-card__admit {
-    color: rgba(37, 33, 30, 0.58);
-}
-
-/* 公開日 */
-.watch-card__release-year {
-    color: rgba(37, 33, 30, 0.58);
 }
 
 .about-section {
