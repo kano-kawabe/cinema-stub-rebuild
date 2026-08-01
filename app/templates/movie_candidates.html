@@ -8,7 +8,7 @@ Choose a Movie
 
 <section class="start-card start-card--candidates">
 
-    <header class="cinema-logo">
+<header class="cinema-logo">
     <div
         class="cinema-logo__projector"
         aria-hidden="true"
@@ -60,16 +60,12 @@ Choose a Movie
                             {{ movie["title"] }}
                         </h2>
 
-                        <p class="movie-candidate__year">
+<p class="movie-candidate__year">
     {% if movie["release_date"] %}
         {{ movie["release_date"] | replace("-", "/") }}
     {% else %}
         Release date unknown
     {% endif %}
-
-    <!-- {% if movie["genre"] %}
-        ・ {{ movie["genre"] }}
-    {% endif %} -->
 
     {% if movie["runtime"] %}
         ・ {{ movie["runtime"] }}m
@@ -104,7 +100,7 @@ Choose a Movie
                                 value="{{ form_data['watch_date'] }}"
                             >
 
-                            <input
+<input
     type="hidden"
     name="viewing_method"
     value="{{ form_data.get(
@@ -125,7 +121,7 @@ Choose a Movie
                                 value="{{ form_data['memory'] }}"
                             >
 
-                           <button
+<button
     type="submit"
     class="movie-candidate__select movie-form__submit"
 >
