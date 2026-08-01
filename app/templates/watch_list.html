@@ -33,47 +33,44 @@ Watch List
 
 {% include "components/top_nav.html" %}
 
-
-    <form method="post" class="movie-form movie-form--watch-list">
-
-    <div class="movie-form__group">
-
-        <div class="watch-list__input-row">
-
-    <input
-        id="title"
-        type="text"
-        name="title"
-        placeholder="Search for a movie..."
-        aria-label="Search for a movie"
-        autocomplete="off"
-        aria-autocomplete="list"
-        aria-controls="watch-autocomplete-results"
-        aria-expanded="false"
-        required
-    >
-<!-- ボタン -->
-    <button
-        type="submit"
-        class="watch-list__add-button"
-        data-watch-list-search-submit
-    >
-        ADD
-    </button>
-
-</div>
-<!-- ７・１７ -->
-<div
-    id="watch-autocomplete-results"
-    class="autocomplete-results"
-    role="listbox"
-    aria-label="Movie suggestions"
+<form
+    method="post"
+    class="movie-form movie-form--watch-list"
 >
-</div>
+    <div class="movie-form__group">
+        <div class="watch-list__input-row">
+            <input
+                id="title"
+                type="text"
+                name="title"
+                placeholder="Search for a movie..."
+                aria-label="Search for a movie"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="watch-autocomplete-results"
+                aria-expanded="false"
+                required
+            >
 
+            <button
+                type="submit"
+                class="watch-list__add-button"
+                data-watch-list-search-submit
+            >
+                ADD
+            </button>
+        </div>
+
+        <div
+            id="watch-autocomplete-results"
+            class="autocomplete-results"
+            role="listbox"
+            aria-label="Movie suggestions"
+        >
+        </div>
     </div>
-
 </form>
+    
 
         {% if movies %}
 

@@ -395,10 +395,6 @@ body {
     transform: translateY(-1px);
 }
 
-/* .movie-form button[type="submit"]:active { 
-    transform: translateY(0);
-}*/
-
 .movie-form {
     width: min(100%, 340px);
     margin: 12px auto 0;
@@ -412,7 +408,7 @@ body {
     position: relative;
     margin-bottom: 20px;
 }
-/* ７・１７追加 */
+/* Autocomplete results */
 .autocomplete-results {
     display: none;
     position: absolute;
@@ -696,7 +692,6 @@ body {
 
     box-shadow: none;
 
-    /* transform: rotate(-0.5deg);  */
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -704,7 +699,6 @@ body {
 
 .watch-card:hover {
     transform: rotate(-0.5deg) translateY(-4px);
-    /* box-shadow: 0 12px 24px rgba(0, 0, 0, 0.13); */
 }
 
 .watch-card__poster {
@@ -845,32 +839,9 @@ body {
 
 .watch-card__watched:hover {
     color: #fffdf8;
-    background: #842f3a;
+    background: #7f353d;
     border-color: #842f3a;
     transform: translateY(-1px);
-}
-
-.watch-card__delete:hover {
-    color: #25211e;
-    background: rgba(37, 33, 30, 0.05);
-    border-color: #25211e;
-    transform: translateY(-1px);
-}
-
-.watch-card__delete {
-    color: #25211e;
-    background: transparent;
-    border: 1px solid #25211e;
-}
-
-.watch-card__watched:hover,
-.watch-card__delete:hover {
-    transform: translateY(-1px);
-}
-
-.watch-card__watched:hover {
-    background: #7f353d;
-    /* box-shadow: 0 6px 14px rgba(143, 63, 70, 0.26); */
 }
 
 .watch-card__delete:hover {
