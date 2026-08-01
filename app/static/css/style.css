@@ -854,7 +854,7 @@ body {
 
 .watch-list {
     width: 100%;
-    margin: 24px 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -7755,19 +7755,19 @@ body:has(.start-card--achievements) {
 
 @media (min-width: 768px) {
     /* 検索欄 */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .movie-form--watch-list {
         width: min(100%, 620px);
         margin: 8px auto 30px;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-list__input-row {
         gap: 10px;
     }
 
     /* ADDを横長ボタンに戻す */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .movie-form
     button.watch-list__add-button {
         flex: 0 0 76px;
@@ -7786,14 +7786,14 @@ body:has(.start-card--achievements) {
     }
 
     /* Watchカード全体 */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-list {
         width: min(100%, 900px);
         margin: 0 auto;
     }
 
     /* 2枚を横並び */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-list__page {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7803,20 +7803,20 @@ body:has(.start-card--achievements) {
         margin-bottom: 24px;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-list__page:last-child {
         margin-bottom: 0;
     }
 
     /* 最後に1枚だけ残った場合は中央 */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-list__page--single {
         grid-template-columns: minmax(0, 430px);
         justify-content: center;
     }
 
     /* 横に伸びていたカードを小さく */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card {
         width: 100%;
         min-width: 0;
@@ -7829,23 +7829,23 @@ body:has(.start-card--achievements) {
     }
 
     /* ポスター */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__poster-image,
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__poster-placeholder {
         width: 120px;
         height: 178px;
     }
 
     /* カード内の文字 */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__content {
         min-width: 0;
         gap: 8px;
         padding: 4px 0;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__title {
         font-size: 18px;
         line-height: 1.3;
@@ -7855,12 +7855,12 @@ body:has(.start-card--achievements) {
     }
 
     /* キラキラを通常時は隠す */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__coming-soon {
         position: relative;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle {
         position: absolute;
         top: 50%;
@@ -7871,13 +7871,13 @@ body:has(.start-card--achievements) {
     }
 
         /* Watchカードを横長チケット風にする */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card {
         overflow: visible;
     }
 
     /* ポスターと情報の間の切り取り線 */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__poster {
         align-self: stretch;
 
@@ -7890,9 +7890,9 @@ body:has(.start-card--achievements) {
     }
 
     /* チケット左右の切り欠き */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card::before,
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card::after {
         content: "";
 
@@ -7912,14 +7912,14 @@ body:has(.start-card--achievements) {
         pointer-events: none;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card::before {
         left: -9px;
 
         clip-path: inset(0 0 0 50%);
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card::after {
         right: -9px;
 
@@ -7927,7 +7927,7 @@ body:has(.start-card--achievements) {
     }
 
         /* COMING SOONのキラキラ */
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle {
         color: #8a6a2a;
 
@@ -7935,7 +7935,7 @@ body:has(.start-card--achievements) {
         line-height: 1;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card--just-added
     .watch-card__sparkle {
         animation:
@@ -7946,13 +7946,13 @@ body:has(.start-card--achievements) {
             both;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle--1 {
         --sparkle-x: -42px;
         --sparkle-y: -20px;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle--2 {
         --sparkle-x: -22px;
         --sparkle-y: -30px;
@@ -7960,13 +7960,13 @@ body:has(.start-card--achievements) {
         font-size: 7px;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle--3 {
         --sparkle-x: 24px;
         --sparkle-y: -28px;
     }
 
-    .start-card:has(.movie-form--watch-list)
+    .start-card--watch-list
     .watch-card__sparkle--4 {
         --sparkle-x: 42px;
         --sparkle-y: -14px;
