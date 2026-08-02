@@ -27,80 +27,74 @@
 
 
     <div class="movie-form__group">
-        <label for="watch_date">
-            DATE
-        </label>
+    <label for="watch_date">
+        DATE
+    </label>
 
-        <input
-            id="watch_date"
-            name="watch_date"
-            type="date"
-            value="{{ request.form.get(
-    'watch_date',
-    movie.watch_date if movie else today.strftime('%Y-%m-%d')
-) }}"
-            required
-        >
-
-        {% set current_viewing_method = request.form.get(
-            "viewing_method",
-            movie.viewing_method
-                if movie and movie.viewing_method
-                else "theater"
-        ) %}
-
-        <fieldset class="viewing-method">
-            <div
-    class="viewing-method"
-    role="radiogroup"
-    aria-labelledby="viewing-method-label"
->
-    <div
-        class="viewing-method__legend"
-        id="viewing-method-label"
+    <input
+        id="watch_date"
+        name="watch_date"
+        type="date"
+        value="{{ request.form.get(
+            'watch_date',
+            movie.watch_date if movie else today.strftime('%Y-%m-%d')
+        ) }}"
+        required
     >
-        WATCHED AT
-    </div>
+</div>
 
-            <div class="viewing-method__choices">
-                <input
-                    class="viewing-method__input"
-                    id="viewing-method-theater"
-                    name="viewing_method"
-                    type="radio"
-                    value="theater"
-                    {% if current_viewing_method == "theater" %}
-                        checked
-                    {% endif %}
-                >
+{% set current_viewing_method = request.form.get(
+    "viewing_method",
+    movie.viewing_method
+        if movie and movie.viewing_method
+        else "theater"
+) %}
 
-                <label
-                    class="viewing-method__option"
-                    for="viewing-method-theater"
-                >
-                    <strong>THEATER</strong>
-                </label>
+<div class="movie-form__group">
+    <fieldset class="viewing-method">
+        <legend class="viewing-method__legend">
+            WATCHED AT
+        </legend>
 
-                <input
-                    class="viewing-method__input"
-                    id="viewing-method-streaming"
-                    name="viewing_method"
-                    type="radio"
-                    value="streaming"
-                    {% if current_viewing_method == "streaming" %}
-                        checked
-                    {% endif %}
-                >
+        <div class="viewing-method__choices">
+            <input
+                class="viewing-method__input"
+                id="viewing-method-theater"
+                name="viewing_method"
+                type="radio"
+                value="theater"
+                {% if current_viewing_method == "theater" %}
+                    checked
+                {% endif %}
+            >
 
-                <label
-                    class="viewing-method__option"
-                    for="viewing-method-streaming"
-                >
-                    <strong>STREAMING</strong>
-                </label>
-            </div>
+            <label
+                class="viewing-method__option"
+                for="viewing-method-theater"
+            >
+                <strong>THEATER</strong>
+            </label>
+
+            <input
+                class="viewing-method__input"
+                id="viewing-method-streaming"
+                name="viewing_method"
+                type="radio"
+                value="streaming"
+                {% if current_viewing_method == "streaming" %}
+                    checked
+                {% endif %}
+            >
+
+            <label
+                class="viewing-method__option"
+                for="viewing-method-streaming"
+            >
+                <strong>STREAMING</strong>
+            </label>
         </div>
-    </div>
+    </fieldset>
+</div>
 
 <div class="movie-form__group">
     <label>

@@ -9715,7 +9715,7 @@ body:has(.anniversary-memory)::before {
 
 .viewing-method {
     min-width: 0;
-    margin: 14px 0 0;
+    margin: 0;
     padding: 0;
 
     border: 0;

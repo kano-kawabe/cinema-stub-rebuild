@@ -2000,3 +2000,38 @@
     margin-right: 0;
     margin-left: 0;
 }
+
+/* Ticket form：各項目の余白を16pxに統一 */
+.start-card--issue
+.movie-form > .movie-form__group:nth-child(n),
+.start-card--ticket-form
+.movie-form > .movie-form__group:nth-child(n) {
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+/* WATCHED AT固有の余白をリセット */
+.start-card--issue .viewing-method,
+.start-card--ticket-form .viewing-method {
+    margin: 0;
+}
+
+/* ラベルから選択肢までの間隔 */
+.start-card--issue .viewing-method__legend,
+.start-card--ticket-form .viewing-method__legend {
+    margin: 0 0 8px;
+}
+
+/* 星に付いていた個別余白を解除 */
+.start-card--issue .movie-form__rating-preview,
+.start-card--ticket-form .movie-form__rating-preview {
+    margin: 0;
+}
+
+/* MEMORYと発券ボタンの間はボタン側の余白だけ使う */
+.start-card--issue
+.movie-form > .movie-form__group:last-of-type,
+.start-card--ticket-form
+.movie-form > .movie-form__group:last-of-type {
+    margin-bottom: 0;
+}
