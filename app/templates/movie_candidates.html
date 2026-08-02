@@ -31,7 +31,6 @@ Choose a Movie
     </div>
 </header>
 
-    <div class="filmstrip" aria-hidden="true"></div>
 
 
     {% if movies %}
@@ -133,20 +132,24 @@ Choose a Movie
 
                 </li>
 
+
+
             {% endfor %}
 
         </ul>
 
-<div
-    class="collection-indicator"
-    aria-label="Movie candidate position"
->
-    {% for movie in movies %}
-        <span
-            class="collection-indicator__dot{% if loop.first %} is-active{% endif %}"
-        ></span>
-    {% endfor %}
-</div>
+{% if movies|length > 1 %}
+    <div
+        class="collection-indicator"
+        aria-label="Movie candidate position"
+    >
+        {% for movie in movies %}
+            <span
+                class="collection-indicator__dot{% if loop.first %} is-active{% endif %}"
+            ></span>
+        {% endfor %}
+    </div>
+{% endif %}
 
     {% else %}
 
