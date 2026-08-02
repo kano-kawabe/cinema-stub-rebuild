@@ -697,10 +697,6 @@ body {
         box-shadow 0.2s ease;
 }
 
-.watch-card:hover {
-    transform: rotate(-0.5deg) translateY(-4px);
-}
-
 .watch-card__poster {
     flex-shrink: 0;
 }
@@ -10316,4 +10312,23 @@ html.is-keyboard-navigation
     .ink-splashes {
         display: none !important;
     }
+}
+
+/* Watch List：REMOVE処理中 */
+.watch-card__delete[aria-busy="true"] {
+    color: #8f3f46;
+    background: rgba(143, 63, 70, 0.06);
+    border-color: rgba(143, 63, 70, 0.55);
+
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+/* REMOVEの文字が変わっても位置を固定 */
+.watch-card__delete {
+    box-sizing: border-box;
+    width: 80px;
+    padding-right: 6px;
+    padding-left: 6px;
 }

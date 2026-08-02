@@ -139,19 +139,22 @@ Watch List
                             WATCHED
                         </a>
 
-                        <form
-                            method="post"
-                            action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
-                        >
-                            <button
-                                type="submit"
-                                class="watch-card__delete"
-                                aria-label="Remove from Watch List"
-                                title="Remove from Watch List"
-                            >
-                                REMOVE
-                            </button>
-                        </form>
+<form
+    method="post"
+    action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
+    data-watch-remove-form
+>
+<button
+    type="submit"
+    class="watch-card__delete"
+    aria-label="Remove from Watch List"
+    title="Remove from Watch List"
+    data-watch-remove-button
+>
+    REMOVE
+</button>
+
+</form>
 
                     </div>
 

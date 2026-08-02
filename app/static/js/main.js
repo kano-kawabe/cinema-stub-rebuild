@@ -280,6 +280,53 @@ document.querySelectorAll(".watch-button").forEach((button) => {
     });
 });
 
+// =========================
+// Watch List Remove
+// =========================
+
+document.querySelectorAll("[data-watch-remove-form]").forEach(
+    (form) => {
+        const button = form.querySelector(
+            "[data-watch-remove-button]"
+        );
+
+        if (!button) {
+            return;
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (form.dataset.submitting === "true") {
+                return;
+            }
+
+            form.dataset.submitting = "true";
+
+            button.disabled = true;
+            button.setAttribute("aria-busy", "true");
+            button.setAttribute(
+                "aria-label",
+                "Removing from Watch List"
+            );
+            button.textContent = "REMOVE…";
+
+            const statusAnnouncer = document.querySelector(
+                "#app-status-announcer"
+            );
+
+            if (statusAnnouncer) {
+                statusAnnouncer.textContent =
+                    "Removing movie from Watch List.";
+            }
+
+            window.setTimeout(() => {
+                form.submit();
+            }, 350);
+        });
+    }
+);
+
 document.querySelectorAll(".favorite-button").forEach((button) => {
     button.addEventListener("click", (event) => {
         const isFavorite = button.classList.contains(
