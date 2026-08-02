@@ -3331,8 +3331,74 @@ body {
 
 .movie-candidate__select {
     width: 100%;
-    margin-top: 4px;
+    margin-top: 0px;
+
+    border-radius: 6px;
+
     cursor: pointer;
+}
+
+.movie-candidate__select::before,
+.movie-candidate__select::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+
+    width: 14px;
+    height: 14px;
+
+    background: #fffdf8;
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.movie-candidate__select::before {
+    left: -7px;
+}
+
+.movie-candidate__select::after {
+    right: -7px;
+}
+
+.start-card--candidates .movie-candidate__content form {
+    position: relative;
+
+    padding-top: 12px;
+
+    border-top: 1px dashed rgba(138, 106, 42, 0.65);
+}
+
+.start-card--candidates .movie-candidate__content form::before,
+.start-card--candidates .movie-candidate__content form::after {
+    content: "";
+
+    position: absolute;
+    top: -7px;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--color-paper);
+    border: 1px solid #25211e;
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.start-card--candidates .movie-candidate__content form::before {
+    left: -21px;
+
+    clip-path: inset(0 0 0 50%);
+}
+
+.start-card--candidates .movie-candidate__content form::after {
+    right: -21px;
+
+    clip-path: inset(0 50% 0 0);
 }
 
 .movie-candidate__select:hover {
@@ -4860,6 +4926,123 @@ input[type="submit"] {
     .settings-control {
         transition: none;
     }
+}
+
+/* ========================================
+   COLLECTION TICKET ACTION MENU
+======================================== */
+
+.movie-card__header-text {
+    position: relative;
+}
+
+.movie-card__more-button,
+.movie-card__more-button:focus {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+}
+
+.movie-card__more-icon {
+    width: 2px;
+    height: 2px;
+
+    display: block;
+
+    color: currentColor;
+    background: currentColor;
+    border-radius: 50%;
+    box-shadow:
+        0 -5px currentColor,
+        0 5px currentColor;
+
+    transform: translateY(-1px);
+}
+
+.movie-card__ticket-menu {
+    position: absolute;
+    z-index: 20;
+    top: 30px;
+    left: calc(50% + 20px);
+
+    width: 124px;
+    padding: 3px 5px;
+
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+
+    background: #8f3f46;
+    border: 1px solid #6f3036;
+    border-radius: 5px;
+
+    transform: translateX(-50%);
+}
+
+.movie-card__ticket-menu::before,
+.movie-card__ticket-menu::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    background: #fffdf8;
+    border: 1px solid #6f3036;
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.movie-card__ticket-menu::before {
+    left: -5px;
+    clip-path: inset(0 0 0 50%);
+}
+
+.movie-card__ticket-menu::after {
+    right: -5px;
+    clip-path: inset(0 50% 0 0);
+}
+
+.movie-card__ticket-menu[hidden] {
+    display: none;
+}
+
+.movie-card__ticket-menu form {
+    margin: 0;
+    border-left: 1px dashed rgba(255, 253, 248, 0.5);
+}
+
+.movie-card__menu-action {
+    width: 100%;
+    min-height: 22px;
+    padding: 4px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fffdf8;
+    background: transparent;
+    border: 0;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+.movie-card__menu-action:hover {
+    color: #8f3f46;
+    background: transparent;
+    transform: none;
 }
 
 /* ========================================
@@ -8055,7 +8238,7 @@ body:has(.start-card--achievements) {
     .movie-candidate__poster,
     .start-card--candidates
     .movie-candidate__poster-placeholder {
-        width: 205px;
+        width: 190px;
         aspect-ratio: 2 / 3;
 
         margin: 0 auto;
@@ -8070,6 +8253,12 @@ body:has(.start-card--achievements) {
 
         -webkit-line-clamp: 2;
     }
+}
+
+.start-card--candidates .movie-candidate__content form {
+    padding-top: 12px;
+
+    border-top: 1px dashed rgba(138, 106, 42, 0.65);
 }
 
 /* ==================================================

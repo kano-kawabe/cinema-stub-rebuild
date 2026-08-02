@@ -914,6 +914,160 @@ document.querySelectorAll("[data-share-ticket]").forEach((button) => {
 });
 
 // =========================
+// Ticket Action Menu
+// =========================
+
+const ticketMenuButtons = document.querySelectorAll(
+    "[data-ticket-menu-button]"
+);
+
+function closeTicketMenus(exceptButton = null) {
+    ticketMenuButtons.forEach((button) => {
+        if (button === exceptButton) {
+            return;
+        }
+
+        const menuId = button.getAttribute("aria-controls");
+        const menu = menuId
+            ? document.getElementById(menuId)
+            : null;
+
+        button.setAttribute("aria-expanded", "false");
+
+        if (menu) {
+            menu.hidden = true;
+        }
+    });
+}
+
+ticketMenuButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const menuId = button.getAttribute("aria-controls");
+        const menu = menuId
+            ? document.getElementById(menuId)
+            : null;
+
+        if (!menu) {
+            return;
+        }
+
+        const willOpen = menu.hidden;
+
+        closeTicketMenus();
+
+        menu.hidden = !willOpen;
+        button.setAttribute(
+            "aria-expanded",
+            String(willOpen)
+        );
+    });
+});
+
+document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-ticket-menu]")) {
+        return;
+    }
+
+    closeTicketMenus();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    const openButton = Array.from(ticketMenuButtons).find(
+        (button) =>
+            button.getAttribute("aria-expanded") === "true"
+    );
+
+    closeTicketMenus();
+
+    /* キーボード操作時は︙ボタンへ戻す */
+    openButton?.focus();
+});
+
+/* 横スワイプ・スクロール開始時にメニューを閉じる */
+const ticketMenuCollectionList = document.querySelector(
+    ".start-card--collection ul"
+);
+
+if (ticketMenuCollectionList) {
+    let menuTouchStartX = null;
+    let menuTouchStartY = null;
+
+    const resetMenuTouchPosition = () => {
+        menuTouchStartX = null;
+        menuTouchStartY = null;
+    };
+
+    ticketMenuCollectionList.addEventListener(
+        "touchstart",
+        (event) => {
+            if (event.touches.length !== 1) {
+                resetMenuTouchPosition();
+                return;
+            }
+
+            menuTouchStartX = event.touches[0].clientX;
+            menuTouchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+    );
+
+    ticketMenuCollectionList.addEventListener(
+        "touchmove",
+        (event) => {
+            if (
+                menuTouchStartX === null
+                || menuTouchStartY === null
+                || event.touches.length !== 1
+            ) {
+                return;
+            }
+
+            const distanceX =
+                event.touches[0].clientX - menuTouchStartX;
+
+            const distanceY =
+                event.touches[0].clientY - menuTouchStartY;
+
+            const isHorizontalSwipe =
+                Math.abs(distanceX) >= 8
+                && Math.abs(distanceX) > Math.abs(distanceY);
+
+            if (isHorizontalSwipe) {
+                closeTicketMenus();
+                resetMenuTouchPosition();
+            }
+        },
+        { passive: true }
+    );
+
+    ticketMenuCollectionList.addEventListener(
+        "touchend",
+        resetMenuTouchPosition,
+        { passive: true }
+    );
+
+    ticketMenuCollectionList.addEventListener(
+        "touchcancel",
+        resetMenuTouchPosition,
+        { passive: true }
+    );
+
+    ticketMenuCollectionList.addEventListener(
+        "scroll",
+        () => {
+            closeTicketMenus();
+        },
+        { passive: true }
+    );
+}
+
+// =========================
 // Ticket Delete Effect
 // =========================
 
@@ -927,7 +1081,7 @@ document.querySelectorAll(".movie-card__delete-form").forEach((form) => {
 
         const card = form.closest(".movie-card");
         const deleteButton = form.querySelector(
-            ".movie-card__delete-button"
+            ".movie-card__menu-action--delete"
         );
 
         if (!card || !deleteButton) {

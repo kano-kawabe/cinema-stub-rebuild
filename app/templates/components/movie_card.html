@@ -83,32 +83,52 @@
         <span class="visually-hidden">Share</span>
     </button>
 
-    <a href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}">
-        <span
-    class="movie-card__edit-icon"
-    aria-hidden="true"
-></span>
-<span class="visually-hidden">Edit</span>
-    </a>
-
-    <form
-    method="post"
-    action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
-    class="movie-card__delete-form"
->
     <button
-        type="submit"
-        class="movie-card__delete-button"
+        type="button"
+        class="movie-card__more-button"
+        aria-label="More ticket actions"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="ticket-menu-{{ movie['id'] }}"
+        data-ticket-menu-button
     >
         <span
-    class="movie-card__delete-icon"
-    aria-hidden="true"
-></span>
-<span class="visually-hidden">Delete</span>
+            class="movie-card__more-icon"
+            aria-hidden="true"
+        ></span>
     </button>
-</form>
 
 </div>
+
+        <div
+            id="ticket-menu-{{ movie['id'] }}"
+            class="movie-card__ticket-menu"
+            role="menu"
+            data-ticket-menu
+            hidden
+        >
+            <a
+                class="movie-card__menu-action"
+                href="{{ url_for('main.edit_movie', movie_id=movie['id']) }}"
+                role="menuitem"
+            >
+                EDIT
+            </a>
+
+            <form
+                method="post"
+                action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
+                class="movie-card__delete-form"
+            >
+                <button
+                    type="submit"
+                    class="movie-card__menu-action movie-card__menu-action--delete"
+                    role="menuitem"
+                >
+                    DELETE
+                </button>
+            </form>
+        </div>
 
         <p class="movie-card__admit">
     {% if movie["viewing_method"] == "streaming" %}

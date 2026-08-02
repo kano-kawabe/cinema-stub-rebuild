@@ -887,7 +887,7 @@
 .start-card--candidates .movie-candidate__poster-placeholder {
     display: block;
 
-    width: 205px;
+    width: 190px;
     margin: 0 auto;
 
     position: relative;
@@ -910,6 +910,11 @@
 .start-card--watch-list .watch-list::-webkit-scrollbar,
 .start-card--candidates .movie-candidate-list::-webkit-scrollbar {
     display: none;
+}
+
+.start-card--candidates
+.movie-candidate-list--single + .movie-form__back {
+    margin-top: 20px;
 }
 
 /* =========================
@@ -1456,12 +1461,12 @@
 
 /* Collection操作アイコン：最終調整 */
 .start-card--collection .movie-card__actions {
-    left: auto;
-    right: 14px;
+    left: 0;
+    right: 0;
 
     align-items: center;
-    justify-content: flex-end;
-    gap: 7px;
+    justify-content: center;
+    gap: 12px;
 
     line-height: 0;
 }
@@ -1955,4 +1960,43 @@
 
 .start-card--collection .collection-pagination {
     display: none;
+}
+
+/* Collection：右側の文字位置を全カードで統一 */
+.start-card--collection .movie-card__header-text {
+    justify-content: flex-start;
+    padding-top: 32px;
+}
+
+/* ADMIT ONE の位置を固定 */
+.start-card--collection .movie-card__header-text .movie-card__admit {
+    margin: 8px 0 6px;
+}
+
+/* タイトル・日付・星の並び */
+.start-card--collection .movie-card__header-content {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+/* タイトルは3行分の高さを必ず確保 */
+.start-card--collection .movie-card__title {
+    min-height: calc(1.35em * 3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+
+    -webkit-line-clamp: 3;
+}
+
+/* 日付と星もタイトルの長さに左右されなくする */
+.start-card--collection .movie-card__date,
+.start-card--collection .movie-card__rating {
+    margin-right: 0;
+    margin-left: 0;
 }
