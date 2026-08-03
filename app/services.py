@@ -8,6 +8,8 @@ import re
 
 import unicodedata
 
+from datetime import datetime
+
 from app.db import get_db
 from app.achievement_catalog import (
     ACHIEVEMENT_MILESTONES,
@@ -61,6 +63,7 @@ def search_tmdb_movie(title, token):
     movie = results[0]
 
     return {
+    "tmdb_id": movie.get("id"),
     "title": movie.get("title", title),
     "poster_path": movie.get("poster_path"),
     "release_date": movie.get("release_date"),
@@ -125,6 +128,114 @@ def get_tmdb_runtime(movie_id, token):
     movie = response.json()
 
     return movie.get("runtime")
+
+
+def get_tmdb_movie_details(movie_id, token):
+    """TMDBから統計に使う映画情報を取得する。"""
+
+    if movie_id is None or not token:
+        return None
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+    params = {
+        "language": "ja-JP",
+    }
+
+    try:
+        response = requests.get(
+            f"{TMDB_MOVIE_URL}/{movie_id}",
+            headers=headers,
+            params=params,
+            timeout=10,
+        )
+        response.raise_for_status()
+        movie = response.json()
+    except (requests.RequestException, ValueError):
+        return None
+
+    genres = [
+        genre["name"].strip()
+        for genre in movie.get("genres", [])
+        if isinstance(genre, dict)
+        and isinstance(genre.get("name"), str)
+        and genre["name"].strip()
+    ]
+
+    return {
+        "tmdb_id": movie.get("id"),
+        "runtime_minutes": movie.get("runtime"),
+        "genres": genres,
+    }
+
+
+def find_tmdb_movie_metadata(
+    title,
+    release_date,
+    token,
+):
+    """保存済みのタイトルと公開日から同じTMDB作品を探す。"""
+
+    if not title or not token:
+        return None
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+    params = {
+        "query": title,
+        "language": "ja-JP",
+    }
+
+    try:
+        response = requests.get(
+            TMDB_SEARCH_URL,
+            headers=headers,
+            params=params,
+            timeout=10,
+        )
+        response.raise_for_status()
+        candidates = response.json().get("results", [])
+    except (requests.RequestException, ValueError):
+        return None
+
+    normalized_title = normalize_movie_title(title)
+    title_matches = [
+        candidate
+        for candidate in candidates
+        if normalized_title
+        in {
+            normalize_movie_title(candidate.get("title", "")),
+            normalize_movie_title(
+                candidate.get("original_title", "")
+            ),
+        }
+    ]
+
+    if release_date:
+        exact_matches = [
+            candidate
+            for candidate in title_matches
+            if candidate.get("release_date") == release_date
+        ]
+
+        if len(exact_matches) != 1:
+            return None
+
+        selected_movie = exact_matches[0]
+    else:
+        if len(title_matches) != 1:
+            return None
+
+        selected_movie = title_matches[0]
+
+    return get_tmdb_movie_details(
+        selected_movie.get("id"),
+        token,
+    )
 
 def normalize_movie_title(title):
     """検索用に映画タイトルを正規化する。"""
@@ -286,6 +397,11 @@ def search_tmdb_movies(title, token):
                     if movie.get("genre_ids")
                     else None
                 ),
+                "genres": [
+                    genre_map[genre_id]
+                    for genre_id in movie.get("genre_ids", [])
+                    if genre_id in genre_map
+                ],
                 "runtime": runtime,
             }
         )
@@ -317,6 +433,9 @@ def save_movie(
     viewing_method="theater",
     poster_path=None,
     release_date=None,
+    tmdb_id=None,
+    runtime_minutes=None,
+    genres=None,
 ):
     """ログイン中のユーザーのCollectionへ映画を保存する。"""
 
@@ -344,9 +463,15 @@ def save_movie(
             ticket_number,
             seat,
             poster_path,
-            release_date
+            release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres
         )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        VALUES (
+            %s, %s, %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s, %s
+        )
         RETURNING id
         """,
         (
@@ -360,6 +485,9 @@ def save_movie(
             seat,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres or [],
         ),
     ).fetchone()
 
@@ -386,6 +514,9 @@ def get_movies(user_id):
             seat,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
             created_at
         FROM movies
         WHERE user_id = %s
@@ -398,6 +529,7 @@ def count_movie_watches(
     user_id,
     title,
     release_date=None,
+    tmdb_id=None,
 ):
     """同じ作品をCollectionへ登録済みの回数を返す。"""
 
@@ -409,6 +541,12 @@ def count_movie_watches(
     watch_count = 0
 
     for movie in get_movies(user_id):
+        if tmdb_id is not None and movie["tmdb_id"] is not None:
+            if movie["tmdb_id"] == tmdb_id:
+                watch_count += 1
+
+            continue
+
         if (
             normalize_movie_title(movie["title"])
             != normalized_title
@@ -427,6 +565,312 @@ def count_movie_watches(
         watch_count += 1
 
     return watch_count
+
+
+def group_movie_watches(movie_rows):
+    """同じ作品の鑑賞記録を、新しい鑑賞を先頭にまとめる。"""
+
+    groups = []
+
+    for movie in movie_rows:
+        normalized_title = normalize_movie_title(movie["title"])
+        release_date = movie["release_date"]
+        tmdb_id = movie["tmdb_id"]
+        matched_group = None
+
+        for group in groups:
+            same_tmdb_movie = (
+                tmdb_id is not None
+                and tmdb_id in group["tmdb_ids"]
+            )
+            release_dates_match = (
+                not release_date
+                or not group["release_dates"]
+                or release_date in group["release_dates"]
+            )
+            same_legacy_movie = (
+                normalized_title == group["normalized_title"]
+                and release_dates_match
+            )
+
+            if same_tmdb_movie or same_legacy_movie:
+                matched_group = group
+                break
+
+        if matched_group is None:
+            matched_group = {
+                "normalized_title": normalized_title,
+                "release_dates": set(),
+                "tmdb_ids": set(),
+                "movies": [],
+            }
+            groups.append(matched_group)
+
+        if release_date:
+            matched_group["release_dates"].add(release_date)
+
+        if tmdb_id is not None:
+            matched_group["tmdb_ids"].add(tmdb_id)
+
+        matched_group["movies"].append(movie)
+
+    return [group["movies"] for group in groups]
+
+
+def build_viewing_stats(movie_rows, selected_year):
+    """鑑賞記録から月別・年別の本数グラフ用データを作る。"""
+
+    month_labels = (
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC",
+    )
+    valid_watch_records = []
+
+    for movie in movie_rows:
+        try:
+            watched_on = datetime.strptime(
+                movie["watch_date"],
+                "%Y-%m-%d",
+            ).date()
+        except (TypeError, ValueError):
+            continue
+
+        valid_watch_records.append((movie, watched_on))
+
+    watch_dates = [
+        watched_on
+        for _, watched_on in valid_watch_records
+    ]
+
+    yearly_totals = {}
+    genre_totals = {}
+    metadata_missing_count = 0
+
+    for movie, watched_on in valid_watch_records:
+        yearly_totals[watched_on.year] = (
+            yearly_totals.get(watched_on.year, 0) + 1
+        )
+
+        genres = movie.get("genres") or []
+
+        if not genres:
+            metadata_missing_count += 1
+            continue
+
+        for genre in set(genres):
+            if not isinstance(genre, str) or not genre.strip():
+                continue
+
+            genre_name = genre.strip()
+            genre_totals[genre_name] = (
+                genre_totals.get(genre_name, 0) + 1
+            )
+
+    available_years = sorted(
+        set(yearly_totals) | {selected_year}
+    )
+    selected_year_index = available_years.index(selected_year)
+    previous_year = (
+        available_years[selected_year_index - 1]
+        if selected_year_index > 0
+        else None
+    )
+    next_year = (
+        available_years[selected_year_index + 1]
+        if selected_year_index < len(available_years) - 1
+        else None
+    )
+
+    monthly_totals = [0] * 12
+
+    for watched_on in watch_dates:
+        if watched_on.year == selected_year:
+            monthly_totals[watched_on.month - 1] += 1
+
+    monthly_max = max(monthly_totals, default=0)
+    yearly_max = max(yearly_totals.values(), default=0)
+    genre_max = max(genre_totals.values(), default=0)
+
+    def bar_height(count, maximum):
+        if count <= 0 or maximum <= 0:
+            return 0
+
+        return max(8, round((count / maximum) * 100))
+
+    monthly_counts = [
+        {
+            "month": month_number,
+            "label": month_labels[month_number - 1],
+            "count": count,
+            "height": bar_height(count, monthly_max),
+        }
+        for month_number, count in enumerate(
+            monthly_totals,
+            start=1,
+        )
+    ]
+    annual_counts = [
+        {
+            "year": year,
+            "count": yearly_totals.get(year, 0),
+            "height": bar_height(
+                yearly_totals.get(year, 0),
+                yearly_max,
+            ),
+        }
+        for year in available_years
+    ]
+    genre_counts = [
+        {
+            "genre": genre,
+            "count": count,
+            "width": bar_height(count, genre_max),
+        }
+        for genre, count in sorted(
+            genre_totals.items(),
+            key=lambda item: (-item[1], item[0]),
+        )[:8]
+    ]
+
+    busiest_month_count = monthly_max
+    busiest_month = None
+
+    if busiest_month_count > 0:
+        busiest_month_index = monthly_totals.index(
+            busiest_month_count
+        )
+        busiest_month = month_labels[busiest_month_index]
+
+    return {
+        "selected_year": selected_year,
+        "selected_year_count": sum(monthly_totals),
+        "all_time_count": len(watch_dates),
+        "busiest_month": busiest_month,
+        "busiest_month_count": busiest_month_count,
+        "previous_year": previous_year,
+        "next_year": next_year,
+        "monthly_counts": monthly_counts,
+        "annual_counts": annual_counts,
+        "genre_counts": genre_counts,
+        "metadata_missing_count": metadata_missing_count,
+        "metadata_complete_count": (
+            len(watch_dates) - metadata_missing_count
+        ),
+    }
+
+
+def sync_missing_movie_metadata(user_id, token):
+    """既存のCollectionへTMDB ID・上映時間・ジャンルを補完する。"""
+
+    if not token:
+        return 0, 0
+
+    db = get_db()
+    missing_rows = db.execute(
+        """
+        SELECT id, title, release_date, tmdb_id
+        FROM movies
+        WHERE user_id = %s
+          AND (
+              tmdb_id IS NULL
+              OR COALESCE(cardinality(genres), 0) = 0
+          )
+        ORDER BY id DESC
+        """,
+        (user_id,),
+    ).fetchall()
+
+    grouped_rows = {}
+
+    for movie in missing_rows:
+        if movie["tmdb_id"] is not None:
+            key = ("tmdb", movie["tmdb_id"])
+        else:
+            key = (
+                "title",
+                normalize_movie_title(movie["title"]),
+                movie["release_date"] or "",
+            )
+
+        grouped_rows.setdefault(key, []).append(movie)
+
+    def fetch_group(item):
+        key, movies = item
+        example = movies[0]
+
+        if example["tmdb_id"] is not None:
+            metadata = get_tmdb_movie_details(
+                example["tmdb_id"],
+                token,
+            )
+        else:
+            metadata = find_tmdb_movie_metadata(
+                title=example["title"],
+                release_date=example["release_date"],
+                token=token,
+            )
+
+        return key, metadata
+
+    fetched_metadata = []
+
+    if grouped_rows:
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            fetched_metadata = list(
+                executor.map(
+                    fetch_group,
+                    grouped_rows.items(),
+                )
+            )
+
+    updated_count = 0
+    skipped_count = 0
+
+    for key, metadata in fetched_metadata:
+        movies = grouped_rows[key]
+
+        if metadata is None or not metadata["genres"]:
+            skipped_count += len(movies)
+            continue
+
+        movie_ids = [movie["id"] for movie in movies]
+
+        db.execute(
+            """
+            UPDATE movies
+            SET
+                tmdb_id = %s,
+                runtime_minutes = COALESCE(
+                    %s,
+                    runtime_minutes
+                ),
+                genres = %s
+            WHERE user_id = %s
+              AND id = ANY(%s)
+            """,
+            (
+                metadata["tmdb_id"],
+                metadata["runtime_minutes"],
+                metadata["genres"],
+                user_id,
+                movie_ids,
+            ),
+        )
+        updated_count += len(movies)
+
+    db.commit()
+
+    return updated_count, skipped_count
 
 def unlock_new_achievements(user_id):
     """ログイン中のユーザーが新しく満たした鑑賞本数実績を保存する。"""
@@ -701,6 +1145,9 @@ def get_movie_by_id(movie_id, user_id):
             seat,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
             created_at
         FROM movies
         WHERE id = %s
@@ -762,6 +1209,9 @@ def get_watch_list(user_id):
             title,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
             created_at
         FROM watch_list
         WHERE user_id = %s
@@ -782,6 +1232,9 @@ def get_watch_movie_by_id(movie_id, user_id):
             title,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
             created_at
         FROM watch_list
         WHERE id = %s
@@ -845,6 +1298,9 @@ def save_watch_movie(
     title,
     poster_path=None,
     release_date=None,
+    tmdb_id=None,
+    runtime_minutes=None,
+    genres=None,
 ):
     """ログイン中のユーザーのWatch Listへ映画を追加する。"""
 
@@ -856,15 +1312,21 @@ def save_watch_movie(
             user_id,
             title,
             poster_path,
-            release_date
+            release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres
         )
-        VALUES (%s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
         """,
         (
             user_id,
             title,
             poster_path,
             release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres or [],
         ),
     )
 

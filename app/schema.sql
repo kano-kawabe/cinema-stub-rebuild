@@ -27,6 +27,10 @@ CREATE TABLE movies (
     favorite INTEGER NOT NULL DEFAULT 0,
     poster_path TEXT,
     release_date TEXT,
+    tmdb_id BIGINT,
+    runtime_minutes INTEGER
+        CHECK (runtime_minutes IS NULL OR runtime_minutes > 0),
+    genres TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
     ticket_number TEXT NOT NULL UNIQUE,
     seat TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -44,6 +48,10 @@ CREATE TABLE watch_list (
     title TEXT NOT NULL,
     poster_path TEXT,
     release_date TEXT,
+    tmdb_id BIGINT,
+    runtime_minutes INTEGER
+        CHECK (runtime_minutes IS NULL OR runtime_minutes > 0),
+    genres TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT watch_list_user_id_fkey

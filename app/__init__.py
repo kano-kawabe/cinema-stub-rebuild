@@ -42,6 +42,26 @@ def create_app():
             """
         )
 
+        database.execute(
+            """
+            ALTER TABLE movies
+                ADD COLUMN IF NOT EXISTS tmdb_id BIGINT,
+                ADD COLUMN IF NOT EXISTS runtime_minutes INTEGER,
+                ADD COLUMN IF NOT EXISTS genres TEXT[]
+                    NOT NULL DEFAULT '{}'::TEXT[]
+            """
+        )
+
+        database.execute(
+            """
+            ALTER TABLE watch_list
+                ADD COLUMN IF NOT EXISTS tmdb_id BIGINT,
+                ADD COLUMN IF NOT EXISTS runtime_minutes INTEGER,
+                ADD COLUMN IF NOT EXISTS genres TEXT[]
+                    NOT NULL DEFAULT '{}'::TEXT[]
+            """
+        )
+
         database.commit()
 
     from app.routes import main

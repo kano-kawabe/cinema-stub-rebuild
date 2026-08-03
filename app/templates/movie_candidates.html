@@ -95,6 +95,24 @@ Choose a Movie
 
                             <input
                                 type="hidden"
+                                name="tmdb_id"
+                                value="{{ movie['tmdb_id'] or '' }}"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="runtime_minutes"
+                                value="{{ movie['runtime'] or '' }}"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="genres"
+                                value="{{ movie['genres'] | tojson | forceescape }}"
+                            >
+
+                            <input
+                                type="hidden"
                                 name="watch_date"
                                 value="{{ form_data['watch_date'] }}"
                             >

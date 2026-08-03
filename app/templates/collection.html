@@ -145,10 +145,28 @@ My Collection
 
         {% if movies %}
 
-        <ul>
-            {% for movie in movies %}
-                <li>
-                    {% include "components/movie_card.html" %}
+        <ul class="collection-list">
+            {% for movie_group in movies %}
+                <li{% if movie_group | length > 1 %} class="movie-stack"{% endif %}>
+                    <div
+                        class="movie-stack__deck"
+                        {% if movie_group | length > 1 %}
+                            data-ticket-stack
+                            data-ticket-stack-total="{{ movie_group | length }}"
+                        {% endif %}
+                    >
+                        {% for movie in movie_group %}
+                            {% set rewatch_total = movie_group | length %}
+                            {% set rewatch_position = loop.index %}
+                            <div
+                                class="movie-stack__ticket{% if loop.first %} is-active{% endif %}"
+                                data-ticket-stack-card
+                                {% if not loop.first %}hidden{% endif %}
+                            >
+                                {% include "components/movie_card.html" %}
+                            </div>
+                        {% endfor %}
+                    </div>
                 </li>
             {% endfor %}
         </ul>

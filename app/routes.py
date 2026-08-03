@@ -1,3 +1,4 @@
+import json
 import random
 
 from flask import (
@@ -46,6 +47,9 @@ from app.services import (
     unlock_special_achievement,
     count_movie_watches,
     get_unlocked_special_achievements,
+    group_movie_watches,
+    build_viewing_stats,
+    sync_missing_movie_metadata,
     sync_double_feature_achievement,
     sync_five_star_club_achievement,
     sync_fan_favorite_achievement,
@@ -68,6 +72,27 @@ def create_barcode(ticket_number):
             barcode.append("thick")
 
     return barcode
+
+
+def parse_candidate_genres(raw_genres):
+    """候補画面から送られたジャンルを安全な文字列配列にする。"""
+
+    if not raw_genres:
+        return []
+
+    try:
+        genres = json.loads(raw_genres)
+    except (TypeError, ValueError):
+        return []
+
+    if not isinstance(genres, list):
+        return []
+
+    return [
+        genre.strip()
+        for genre in genres
+        if isinstance(genre, str) and genre.strip()
+    ]
 
 main = Blueprint("main", __name__)
 
@@ -236,6 +261,11 @@ def create_movie_from_candidate():
     title = request.form["title"].strip()
     poster_path = request.form.get("poster_path", "").strip() or None
     release_date = request.form.get("release_date", "").strip() or None
+    tmdb_id = request.form.get("tmdb_id", type=int)
+    runtime_minutes = request.form.get("runtime_minutes", type=int)
+    genres = parse_candidate_genres(
+        request.form.get("genres", "")
+    )
     watch_date = request.form["watch_date"]
     viewing_method = request.form.get(
         "viewing_method",
@@ -259,6 +289,7 @@ def create_movie_from_candidate():
         user_id=g.user["id"],
         title=title,
         release_date=release_date,
+        tmdb_id=tmdb_id,
     )
 
     new_movie_id = save_movie(
@@ -270,6 +301,9 @@ def create_movie_from_candidate():
         memory=memory,
         poster_path=poster_path,
         release_date=release_date,
+        tmdb_id=tmdb_id,
+        runtime_minutes=runtime_minutes,
+        genres=genres,
     )
 
     new_achievements = unlock_new_achievements(
@@ -393,8 +427,10 @@ def collection():
     else:
         movie_rows = all_movie_rows
 
+    grouped_movie_rows = group_movie_watches(movie_rows)
+
     per_page = 10
-    total_movies = len(movie_rows)
+    total_movies = len(grouped_movie_rows)
     total_pages = max(
         1,
         (total_movies + per_page - 1) // per_page,
@@ -405,18 +441,23 @@ def collection():
     start_index = (page - 1) * per_page
     end_index = start_index + per_page
 
-    page_movie_rows = movie_rows[
+    page_movie_groups = grouped_movie_rows[
         start_index:end_index
     ]
 
     movies = []
 
-    for movie_row in page_movie_rows:
-        movie = dict(movie_row)
-        movie["barcode"] = create_barcode(
-            movie["ticket_number"]
-        )
-        movies.append(movie)
+    for movie_group_rows in page_movie_groups:
+        movie_group = []
+
+        for movie_row in movie_group_rows:
+            movie = dict(movie_row)
+            movie["barcode"] = create_barcode(
+                movie["ticket_number"]
+            )
+            movie_group.append(movie)
+
+        movies.append(movie_group)
 
     return render_template(
         "collection.html",
@@ -432,6 +473,24 @@ def collection():
 @login_required
 def achievements():
     user_id = g.user["id"]
+    active_view = request.args.get("view", "stamps")
+
+    if active_view not in {"stamps", "stats"}:
+        active_view = "stamps"
+
+    current_year = datetime.now(
+        ZoneInfo("Asia/Tokyo")
+    ).year
+    requested_year = request.args.get(
+        "year",
+        type=int,
+    )
+    selected_year = (
+        requested_year
+        if requested_year is not None
+        and 1900 <= requested_year <= 2100
+        else current_year
+    )
 
     # 機能追加前に達成していたDOUBLE FEATUREも補完する
     sync_double_feature_achievement(user_id)
@@ -450,10 +509,73 @@ def achievements():
         unlocked_milestones,
         unlocked_special,
     )
+    stats = build_viewing_stats(
+        get_movies(user_id),
+        selected_year,
+    )
 
     return render_template(
         "achievements.html",
         stamps=stamps,
+        active_view=active_view,
+        stats=stats,
+    )
+
+
+@main.route("/stats/sync-metadata", methods=("POST",))
+@login_required
+def sync_stats_metadata():
+    requested_year = request.form.get("year", type=int)
+    current_year = datetime.now(
+        ZoneInfo("Asia/Tokyo")
+    ).year
+    selected_year = (
+        requested_year
+        if requested_year is not None
+        and 1900 <= requested_year <= 2100
+        else current_year
+    )
+
+    tmdb_token = current_app.config["TMDB_TOKEN"]
+
+    if not tmdb_token:
+        flash("FILM DATA SYNC IS NOT AVAILABLE", "error")
+        return redirect(
+            url_for(
+                "main.achievements",
+                view="stats",
+                year=selected_year,
+            )
+        )
+
+    updated_count, skipped_count = (
+        sync_missing_movie_metadata(
+            g.user["id"],
+            tmdb_token,
+        )
+    )
+
+    if updated_count:
+        message = f"FILM DATA SYNCED — {updated_count} TICKETS"
+
+        if skipped_count:
+            message += f" / {skipped_count} SKIPPED"
+
+        flash(message, "success")
+    elif skipped_count:
+        flash(
+            "NO FILM DATA UPDATED — TRY AGAIN OR CHECK TITLES",
+            "error",
+        )
+    else:
+        flash("FILM DATA IS ALREADY UP TO DATE", "success")
+
+    return redirect(
+        url_for(
+            "main.achievements",
+            view="stats",
+            year=selected_year,
+        )
     )
 
 @main.route("/watch-list", methods=("GET", "POST"))
@@ -503,6 +625,11 @@ def create_watch_movie_from_candidate():
     title = request.form["title"].strip()
     poster_path = request.form.get("poster_path", "").strip() or None
     release_date = request.form.get("release_date", "").strip() or None
+    tmdb_id = request.form.get("tmdb_id", type=int)
+    runtime_minutes = request.form.get("runtime_minutes", type=int)
+    genres = parse_candidate_genres(
+        request.form.get("genres", "")
+    )
 
     if not title:
         flash("Enter a movie title.", "error")
@@ -513,6 +640,9 @@ def create_watch_movie_from_candidate():
         title=title,
         poster_path=poster_path,
         release_date=release_date,
+        tmdb_id=tmdb_id,
+        runtime_minutes=runtime_minutes,
+        genres=genres,
     )
 
     flash("Added to Watch List.", "success")
@@ -543,6 +673,9 @@ def watch_to_collection(movie_id):
         "title": watch_movie["title"],
         "poster_path": watch_movie["poster_path"],
         "release_date": watch_movie["release_date"],
+        "tmdb_id": watch_movie["tmdb_id"],
+        "runtime_minutes": watch_movie["runtime_minutes"],
+        "genres": watch_movie["genres"],
         "watch_date": datetime.now(
             ZoneInfo("Asia/Tokyo")
         ).strftime("%Y-%m-%d"),
@@ -575,6 +708,7 @@ def watch_to_collection(movie_id):
                 user_id=g.user["id"],
                 title=title,
                 release_date=movie["release_date"],
+                tmdb_id=movie["tmdb_id"],
             )            
             
             new_movie_id = save_movie(
@@ -586,6 +720,9 @@ def watch_to_collection(movie_id):
                 memory=memory,
                 poster_path=movie["poster_path"],
                 release_date=movie["release_date"],
+                tmdb_id=movie["tmdb_id"],
+                runtime_minutes=movie["runtime_minutes"],
+                genres=movie["genres"],
             )
         
             new_achievements = unlock_new_achievements(

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}
+{% if active_view == "stats" %}
+Viewing Stats
+{% else %}
 My Stamp Book
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -22,7 +26,11 @@ My Stamp Book
 
         <div class="cinema-logo__beam">
             <p class="cinema-logo__page">
-                STAMP BOOK
+                {% if active_view == "stats" %}
+                    VIEWING STATS
+                {% else %}
+                    STAMP BOOK
+                {% endif %}
             </p>
 
             <h1 class="cinema-logo__title">
@@ -32,6 +40,36 @@ My Stamp Book
     </header>
 
     {% include "components/top_nav.html" %}
+
+    <nav
+        class="archive-tabs"
+        aria-label="Collection archive views"
+    >
+        <a
+            class="archive-tabs__link{% if active_view == 'stamps' %} archive-tabs__link--active{% endif %}"
+            href="{{ url_for('main.achievements') }}"
+            {% if active_view == "stamps" %}
+                aria-current="page"
+            {% endif %}
+        >
+            STAMPS
+        </a>
+        <a
+            class="archive-tabs__link{% if active_view == 'stats' %} archive-tabs__link--active{% endif %}"
+            href="{{ url_for(
+                'main.achievements',
+                view='stats',
+                year=stats['selected_year']
+            ) }}"
+            {% if active_view == "stats" %}
+                aria-current="page"
+            {% endif %}
+        >
+            STATS
+        </a>
+    </nav>
+
+    {% if active_view == "stamps" %}
 
     <ul class="stamp-book__grid">
         {% for stamp in stamps %}
@@ -143,6 +181,257 @@ My Stamp Book
             </li>
         {% endfor %}
     </ul>
+
+    {% else %}
+
+    <div class="viewing-stats">
+        <section
+            class="stats-summary"
+            aria-label="Viewing summary"
+        >
+            <div class="stats-summary__ticket">
+                <span>{{ stats["selected_year"] }}</span>
+                <strong>{{ stats["selected_year_count"] }}</strong>
+                <small>TICKETS</small>
+            </div>
+
+            <div class="stats-summary__ticket">
+                <span>ALL TIME</span>
+                <strong>{{ stats["all_time_count"] }}</strong>
+                <small>TICKETS</small>
+            </div>
+
+            <div class="stats-summary__ticket">
+                <span>TOP MONTH</span>
+                <strong class="stats-summary__month">
+                    {{ stats["busiest_month"] or "—" }}
+                </strong>
+                <small>
+                    {% if stats["busiest_month_count"] %}
+                        {{ stats["busiest_month_count"] }} TICKETS
+                    {% else %}
+                        NO TICKETS
+                    {% endif %}
+                </small>
+            </div>
+        </section>
+
+        <div class="stats-panels">
+            <section class="stats-panel">
+                <header class="stats-panel__header">
+                    <div>
+                        <p class="stats-panel__eyebrow">
+                            MONTH BY MONTH
+                        </p>
+                        <h2 class="stats-panel__title">
+                            {{ stats["selected_year"] }} VIEWINGS
+                        </h2>
+                    </div>
+
+                    <nav
+                        class="stats-year-switch"
+                        aria-label="Monthly chart year"
+                    >
+                        {% if stats["previous_year"] %}
+                            <a
+                                href="{{ url_for(
+                                    'main.achievements',
+                                    view='stats',
+                                    year=stats['previous_year']
+                                ) }}"
+                                aria-label="Show {{ stats['previous_year'] }}"
+                            >←</a>
+                        {% else %}
+                            <span aria-hidden="true">←</span>
+                        {% endif %}
+
+                        <strong>{{ stats["selected_year"] }}</strong>
+
+                        {% if stats["next_year"] %}
+                            <a
+                                href="{{ url_for(
+                                    'main.achievements',
+                                    view='stats',
+                                    year=stats['next_year']
+                                ) }}"
+                                aria-label="Show {{ stats['next_year'] }}"
+                            >→</a>
+                        {% else %}
+                            <span aria-hidden="true">→</span>
+                        {% endif %}
+                    </nav>
+                </header>
+
+                <div
+                    class="stats-chart stats-chart--monthly"
+                    role="list"
+                    aria-label="{{ stats['selected_year'] }} monthly movie viewing counts"
+                >
+                    <div class="stats-chart__plot">
+                        {% for month in stats["monthly_counts"] %}
+                            <div
+                                class="stats-bar{% if month['count'] == 0 %} stats-bar--empty{% endif %}"
+                                style="--bar-size: {{ month['height'] }}%; --bar-index: {{ loop.index0 }};"
+                                role="listitem"
+                                aria-label="{{ month['label'] }}: {{ month['count'] }} tickets"
+                            >
+                                <span class="stats-bar__value">
+                                    {{ month["count"] }}
+                                </span>
+                                <span class="stats-bar__column">
+                                    <span class="stats-bar__fill"></span>
+                                </span>
+                                <span class="stats-bar__label">
+                                    {{ month["label"] }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-panel">
+                <header class="stats-panel__header">
+                    <div>
+                        <p class="stats-panel__eyebrow">
+                            YEAR BY YEAR
+                        </p>
+                        <h2 class="stats-panel__title">
+                            ANNUAL VIEWINGS
+                        </h2>
+                    </div>
+
+                    <p class="stats-panel__total">
+                        {{ stats["all_time_count"] }} TOTAL
+                    </p>
+                </header>
+
+                <div
+                    class="stats-chart stats-chart--annual"
+                    role="list"
+                    aria-label="Annual movie viewing counts"
+                >
+                    <div
+                        class="stats-chart__plot"
+                        style="--year-count: {{ stats['annual_counts'] | length }};"
+                    >
+                        {% for year in stats["annual_counts"] %}
+                            <div
+                                class="stats-bar stats-bar--annual{% if year['count'] == 0 %} stats-bar--empty{% endif %}"
+                                style="--bar-size: {{ year['height'] }}%; --bar-index: {{ loop.index0 }};"
+                                role="listitem"
+                                aria-label="{{ year['year'] }}: {{ year['count'] }} tickets"
+                            >
+                                <span class="stats-bar__value">
+                                    {{ year["count"] }}
+                                </span>
+                                <span class="stats-bar__column">
+                                    <span class="stats-bar__fill"></span>
+                                </span>
+                                <span class="stats-bar__label">
+                                    {{ year["year"] }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-panel stats-panel--genre">
+                <header class="stats-panel__header">
+                    <div>
+                        <p class="stats-panel__eyebrow">
+                            YOUR TASTE
+                        </p>
+                        <h2 class="stats-panel__title">
+                            GENRE MIX
+                        </h2>
+                    </div>
+
+                    <p class="stats-panel__total">
+                        ALL TIME
+                    </p>
+                </header>
+
+                {% if stats["metadata_missing_count"] %}
+                    <div class="genre-sync">
+                        <div>
+                            <p class="genre-sync__title">
+                                COMPLETE YOUR FILM DATA
+                            </p>
+                            <p class="genre-sync__copy">
+                                {{ stats["metadata_missing_count"] }}
+                                {% if stats["metadata_missing_count"] == 1 %}
+                                    TICKET NEEDS
+                                {% else %}
+                                    TICKETS NEED
+                                {% endif %}
+                                GENRE INFO
+                            </p>
+                        </div>
+
+                        <form
+                            action="{{ url_for('main.sync_stats_metadata') }}"
+                            method="post"
+                            data-stats-sync-form
+                        >
+                            <input
+                                type="hidden"
+                                name="year"
+                                value="{{ stats['selected_year'] }}"
+                            >
+                            <button
+                                class="genre-sync__button"
+                                type="submit"
+                                data-stats-sync-button
+                            >
+                                SYNC FILM DATA
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+                {% if stats["genre_counts"] %}
+                    <div
+                        class="genre-chart"
+                        role="list"
+                        aria-label="All-time movie viewing counts by genre"
+                    >
+                        {% for genre in stats["genre_counts"] %}
+                            <div
+                                class="genre-row"
+                                role="listitem"
+                                aria-label="{{ genre['genre'] }}: {{ genre['count'] }} tickets"
+                            >
+                                <span class="genre-row__label">
+                                    {{ genre["genre"] }}
+                                </span>
+                                <span class="genre-row__track" aria-hidden="true">
+                                    <span
+                                        class="genre-row__fill"
+                                        style="--genre-size: {{ genre['width'] }}%; --genre-index: {{ loop.index0 }};"
+                                    ></span>
+                                </span>
+                                <strong class="genre-row__count">
+                                    {{ genre["count"] }}
+                                </strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <p class="genre-chart__note">
+                        A MOVIE MAY APPEAR IN MORE THAN ONE GENRE.
+                    </p>
+                {% elif not stats["metadata_missing_count"] %}
+                    <p class="genre-chart__empty">
+                        NO GENRE DATA YET
+                    </p>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+
+    {% endif %}
 
     <a
         class="stamp-book__back"

@@ -1446,6 +1446,113 @@ if (titleInput && autocompleteResults) {
 }
 
 // =========================
+// Rewatch Ticket Stack
+// =========================
+
+document.querySelectorAll("[data-ticket-stack]").forEach((stack) => {
+    const ticketCards = Array.from(
+        stack.querySelectorAll("[data-ticket-stack-card]")
+    );
+    const nextButtons = Array.from(
+        stack.querySelectorAll("[data-ticket-stack-next]")
+    );
+    const positionLabels = Array.from(
+        stack.querySelectorAll("[data-ticket-stack-position]")
+    );
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    if (ticketCards.length < 2 || !nextButtons.length) {
+        return;
+    }
+
+    let activeTicketIndex = 0;
+    let isTurningTicket = false;
+
+    const updateTicketPosition = () => {
+        positionLabels.forEach((label, index) => {
+            label.textContent = `${index + 1} / ${ticketCards.length}`;
+        });
+
+        nextButtons.forEach((button, index) => {
+            const title = ticketCards[index]
+                ?.querySelector(".movie-card")
+                ?.dataset.movieTitle;
+
+            button.setAttribute(
+                "aria-label",
+                title
+                    ? `Show another viewing of ${title}`
+                    : "Show another viewing"
+            );
+        });
+    };
+
+    const showNextTicket = () => {
+        if (isTurningTicket) {
+            return;
+        }
+
+        isTurningTicket = true;
+
+        const currentTicket = ticketCards[activeTicketIndex];
+        const nextTicketIndex = (
+            activeTicketIndex + 1
+        ) % ticketCards.length;
+        const nextTicket = ticketCards[nextTicketIndex];
+
+        const revealNextTicket = () => {
+            currentTicket.hidden = true;
+            currentTicket.classList.remove(
+                "is-active",
+                "is-turning"
+            );
+
+            activeTicketIndex = nextTicketIndex;
+            nextTicket.hidden = false;
+            nextTicket.classList.add(
+                "is-active",
+                "is-revealing"
+            );
+
+            updateTicketPosition();
+
+            window.setTimeout(() => {
+                nextTicket.classList.remove("is-revealing");
+                isTurningTicket = false;
+            }, reducedMotion.matches ? 0 : 220);
+        };
+
+        if (reducedMotion.matches) {
+            revealNextTicket();
+            return;
+        }
+
+        currentTicket.classList.add("is-turning");
+        window.setTimeout(revealNextTicket, 170);
+    };
+
+    nextButtons.forEach((button) => {
+        button.addEventListener("click", showNextTicket);
+    });
+
+    stack.addEventListener("click", (event) => {
+        if (
+            event.target.closest(
+                "a, button, input, textarea, select, form, [role='menu']"
+            )
+        ) {
+            return;
+        }
+
+        showNextTicket();
+    });
+
+    updateTicketPosition();
+});
+
+// =========================
 // Collection Indicator
 // =========================
 
@@ -2482,5 +2589,34 @@ replayableStamps.forEach((stamp) => {
         void stamp.offsetWidth;
 
         stamp.classList.add("is-replaying");
+    });
+});
+
+// =========================
+// Stats Film Data Sync
+// =========================
+
+const statsSyncForms = document.querySelectorAll(
+    "[data-stats-sync-form]"
+);
+
+statsSyncForms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        const button = form.querySelector(
+            "[data-stats-sync-button]"
+        );
+
+        if (!button) {
+            return;
+        }
+
+        if (button.disabled) {
+            event.preventDefault();
+            return;
+        }
+
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        button.textContent = "SYNCING...";
     });
 });
