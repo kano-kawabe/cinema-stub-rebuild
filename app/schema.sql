@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS annual_best;
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS watch_list;
 DROP TABLE IF EXISTS special_achievements;
@@ -31,6 +32,8 @@ CREATE TABLE movies (
     runtime_minutes INTEGER
         CHECK (runtime_minutes IS NULL OR runtime_minutes > 0),
     genres TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
+    cast_ids BIGINT[] NOT NULL DEFAULT '{}'::BIGINT[],
+    cast_names TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
     ticket_number TEXT NOT NULL UNIQUE,
     seat TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -52,6 +55,8 @@ CREATE TABLE watch_list (
     runtime_minutes INTEGER
         CHECK (runtime_minutes IS NULL OR runtime_minutes > 0),
     genres TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
+    cast_ids BIGINT[] NOT NULL DEFAULT '{}'::BIGINT[],
+    cast_names TEXT[] NOT NULL DEFAULT '{}'::TEXT[],
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT watch_list_user_id_fkey
@@ -85,5 +90,28 @@ CREATE TABLE special_achievements (
     CONSTRAINT special_achievements_user_id_fkey
         FOREIGN KEY (user_id)
         REFERENCES users (id)
+        ON DELETE CASCADE
+);
+
+
+CREATE TABLE annual_best (
+    user_id INTEGER NOT NULL,
+    best_year INTEGER NOT NULL
+        CHECK (best_year BETWEEN 1900 AND 2100),
+    rank_position INTEGER NOT NULL
+        CHECK (rank_position BETWEEN 1 AND 5),
+    movie_id INTEGER NOT NULL,
+
+    PRIMARY KEY (user_id, best_year, rank_position),
+    UNIQUE (user_id, best_year, movie_id),
+
+    CONSTRAINT annual_best_user_id_fkey
+        FOREIGN KEY (user_id)
+        REFERENCES users (id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT annual_best_movie_id_fkey
+        FOREIGN KEY (movie_id)
+        REFERENCES movies (id)
         ON DELETE CASCADE
 );

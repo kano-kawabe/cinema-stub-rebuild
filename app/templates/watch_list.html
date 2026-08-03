@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 
+{% block html_attributes %} class="page-lock-scroll"{% endblock %}
+{% block body_attributes %} class="page-lock-scroll"{% endblock %}
+
 {% block title %}
 Watch List
 {% endblock %}
@@ -33,49 +36,87 @@ Watch List
 
 {% include "components/top_nav.html" %}
 
-<form
-    method="post"
-    class="movie-form movie-form--watch-list"
->
-    <div class="movie-form__group">
-        <div class="watch-list__input-row">
-            <input
-                id="title"
-                type="text"
-                name="title"
-                placeholder="Search for a movie..."
-                aria-label="Search for a movie"
-                autocomplete="off"
-                aria-autocomplete="list"
-                aria-controls="watch-autocomplete-results"
-                aria-expanded="false"
-                required
-            >
+<div class="watch-list-tools" data-watch-list-tools>
+    <button
+        type="button"
+        class="watch-list__pick-button"
+        data-random-pick-button
+        aria-haspopup="dialog"
+        aria-controls="random-pick-dialog"
+        {% if not pickable_movie_ids %}
+            disabled
+            title="No released movies available"
+        {% else %}
+            title="Pick a released movie"
+        {% endif %}
+    >
+        <span class="watch-list__pick-symbol" aria-hidden="true">★</span>
+        <span class="watch-list__pick-label">PICK</span>
+    </button>
 
-            <button
-                type="submit"
-                class="watch-list__add-button"
-                data-watch-list-search-submit
-            >
-                ADD
-            </button>
-        </div>
+    <button
+        type="button"
+        class="watch-list__search-trigger"
+        data-watch-list-search-open
+        aria-expanded="false"
+        aria-controls="watch-list-search-form"
+    >
+        <span class="watch-list__search-icon" aria-hidden="true"></span>
+        <span>Search for a movie...</span>
+    </button>
 
-        <div
-            id="watch-autocomplete-results"
-            class="autocomplete-results"
-            role="listbox"
-            aria-label="Movie suggestions"
-        >
+    <form
+        id="watch-list-search-form"
+        method="post"
+        class="movie-form movie-form--watch-list"
+        data-watch-list-search-form
+    >
+        <div class="movie-form__group">
+            <div class="watch-list__input-row">
+                <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    placeholder="Search for a movie..."
+                    aria-label="Search for a movie"
+                    autocomplete="off"
+                    aria-autocomplete="list"
+                    aria-controls="watch-autocomplete-results"
+                    aria-expanded="false"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="watch-list__add-button"
+                    data-watch-list-search-submit
+                >
+                    ADD
+                </button>
+
+                <button
+                    type="button"
+                    class="watch-list__search-close"
+                    data-watch-list-search-close
+                    aria-label="Close movie search"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div
+                id="watch-autocomplete-results"
+                class="autocomplete-results"
+                role="listbox"
+                aria-label="Movie suggestions"
+            >
+            </div>
         </div>
-    </div>
-</form>
+    </form>
+</div>
     
 
 {% if movies %}
-
-
-    </div>
 
 <div class="watch-list">
 
@@ -85,8 +126,11 @@ Watch List
 <div class="watch-list__page{% if loop.last %} watch-list__page--single{% endif %}">        {% endif %}
 
             <article
-    class="watch-card{% if request.args.get('added') == '1' and loop.first %} watch-card--just-added{% endif %}"
->
+                class="watch-card{% if request.args.get('added') == '1' and loop.first %} watch-card--just-added{% endif %}"
+                {% if movie["id"] in pickable_movie_ids %}
+                    data-random-pick-eligible="true"
+                {% endif %}
+            >
 
                 
                 <div class="watch-card__poster">
@@ -200,6 +244,65 @@ Watch List
     {% include "components/empty_state.html" %}
 
 {% endif %}
+
+<dialog
+    id="random-pick-dialog"
+    class="random-pick-dialog"
+    data-random-pick-dialog
+    aria-labelledby="random-pick-title"
+>
+    <button
+        type="button"
+        class="random-pick-dialog__close"
+        data-random-pick-close
+        aria-label="Close random pick"
+    >
+        ×
+    </button>
+
+    <p class="random-pick-dialog__eyebrow">TONIGHT'S PICK</p>
+
+    <div class="random-pick-dialog__ticket">
+        <div class="random-pick-dialog__poster-wrap">
+            <img
+                class="random-pick-dialog__poster"
+                data-random-pick-poster
+                alt=""
+                hidden
+            >
+            <div
+                class="random-pick-dialog__poster-placeholder"
+                data-random-pick-poster-placeholder
+            >
+                NO POSTER
+            </div>
+        </div>
+
+        <div class="random-pick-dialog__details">
+            <span class="random-pick-dialog__admit">ADMIT ONE</span>
+            <h2 id="random-pick-title" data-random-pick-title></h2>
+            <p data-random-pick-date></p>
+        </div>
+    </div>
+
+    <div class="random-pick-dialog__actions">
+        <button
+            type="button"
+            class="random-pick-dialog__again"
+            data-random-pick-again
+        >
+            PICK AGAIN
+        </button>
+
+        <a
+            class="random-pick-dialog__watched"
+            data-random-pick-watched
+            href="#"
+        >
+            WATCHED
+        </a>
+    </div>
+</dialog>
 
 </section>
 

@@ -113,6 +113,18 @@ Choose a Movie
 
                             <input
                                 type="hidden"
+                                name="cast_ids"
+                                value="{{ movie['cast_ids'] | tojson | forceescape }}"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="cast_names"
+                                value="{{ movie['cast_names'] | tojson | forceescape }}"
+                            >
+
+                            <input
+                                type="hidden"
                                 name="watch_date"
                                 value="{{ form_data['watch_date'] }}"
                             >

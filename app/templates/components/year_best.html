@@ -1,0 +1,235 @@
+{% set selected_best_ids = annual_best | map(attribute='id') | list %}
+
+<div
+    class="year-best"
+    data-year-best
+    data-year-best-limit="5"
+>
+    <section class="year-best__panel">
+        <header class="year-best__award-header">
+            <div
+                class="year-best-emblem year-best-emblem--hero"
+                aria-label="{{ stats['selected_year'] }} year's best five"
+            >
+                <span class="year-best-emblem__ribbon year-best-emblem__ribbon--left" aria-hidden="true"></span>
+                <span class="year-best-emblem__ribbon year-best-emblem__ribbon--right" aria-hidden="true"></span>
+                <span class="year-best-emblem__inner">
+                    <span class="year-best-emblem__star" aria-hidden="true">★</span>
+                    <span class="year-best-emblem__year">
+                        {{ stats["selected_year"] }}
+                    </span>
+                    <h2>BEST 5</h2>
+                    <small>PERSONAL FILM AWARDS</small>
+                </span>
+            </div>
+
+            <nav
+                class="stats-year-switch"
+                aria-label="Year's best year"
+            >
+                {% if stats["previous_year"] %}
+                    <a
+                        href="{{ url_for(
+                            'main.achievements',
+                            view='best',
+                            year=stats['previous_year']
+                        ) }}"
+                        aria-label="Show {{ stats['previous_year'] }}"
+                    >←</a>
+                {% else %}
+                    <span aria-hidden="true">←</span>
+                {% endif %}
+
+                <strong>{{ stats["selected_year"] }}</strong>
+
+                {% if stats["next_year"] %}
+                    <a
+                        href="{{ url_for(
+                            'main.achievements',
+                            view='best',
+                            year=stats['next_year']
+                        ) }}"
+                        aria-label="Show {{ stats['next_year'] }}"
+                    >→</a>
+                {% else %}
+                    <span aria-hidden="true">→</span>
+                {% endif %}
+            </nav>
+        </header>
+
+        {% if annual_best_candidates %}
+            <form
+                class="year-best__form"
+                action="{{ url_for('main.update_annual_best') }}"
+                method="post"
+                data-year-best-form
+            >
+                <input
+                    type="hidden"
+                    name="year"
+                    value="{{ stats['selected_year'] }}"
+                >
+
+                <ol
+                    class="year-best__list"
+                    data-year-best-list
+                    aria-label="{{ stats['selected_year'] }} year's best ranking"
+                >
+                    {% for movie in annual_best %}
+                        <li
+                            class="year-best-card"
+                            data-year-best-item
+                            data-movie-id="{{ movie['id'] }}"
+                        >
+                            <input
+                                type="hidden"
+                                name="movie_ids"
+                                value="{{ movie['id'] }}"
+                            >
+
+                            <span
+                                class="year-best-card__rank"
+                                data-year-best-rank
+                            >{{ loop.index }}</span>
+
+                            <div class="year-best-card__poster">
+                                {% if movie["poster_path"] %}
+                                    <img
+                                        src="https://image.tmdb.org/t/p/w185{{ movie['poster_path'] }}"
+                                        alt=""
+                                    >
+                                {% else %}
+                                    <span aria-hidden="true">FILM</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="year-best-card__details">
+                                <h3>{{ movie["title"] }}</h3>
+                                <p>
+                                    WATCHED {{ movie["watch_date"] }}
+                                </p>
+                            </div>
+
+                            <div class="year-best-card__controls">
+                                <button
+                                    type="button"
+                                    data-year-best-up
+                                    aria-label="Move {{ movie['title'] }} up"
+                                >↑</button>
+                                <button
+                                    type="button"
+                                    data-year-best-down
+                                    aria-label="Move {{ movie['title'] }} down"
+                                >↓</button>
+                                <button
+                                    class="year-best-card__remove"
+                                    type="button"
+                                    data-year-best-remove
+                                    aria-label="Remove {{ movie['title'] }}"
+                                >×</button>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+
+                <div class="year-best__picker">
+                    <label for="year-best-movie">
+                        ADD A FILM
+                    </label>
+
+                    <div class="year-best__picker-row">
+                        <select
+                            id="year-best-movie"
+                            data-year-best-select
+                        >
+                            <option value="">SELECT A FILM...</option>
+                            {% for movie in annual_best_candidates %}
+                                <option
+                                    value="{{ movie['id'] }}"
+                                    data-title="{{ movie['title'] }}"
+                                    data-watch-date="{{ movie['watch_date'] }}"
+                                    data-poster-path="{{ movie['poster_path'] or '' }}"
+                                    {% if movie['id'] in selected_best_ids %}
+                                        disabled
+                                    {% endif %}
+                                >
+                                    {{ movie["title"] }} — {{ movie["watch_date"] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <button
+                            type="button"
+                            data-year-best-add
+                            disabled
+                        >
+                            ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="year-best__footer">
+                    <p class="year-best__count">
+                        <strong data-year-best-count>
+                            {{ annual_best | length }}
+                        </strong>
+                        / 5 SELECTED
+                    </p>
+
+                    <button
+                        class="year-best__save"
+                        type="submit"
+                        data-year-best-save
+                    >
+                        SAVE YEAR'S BEST
+                    </button>
+                </div>
+            </form>
+
+            <template data-year-best-template>
+                <li
+                    class="year-best-card"
+                    data-year-best-item
+                >
+                    <input
+                        type="hidden"
+                        name="movie_ids"
+                    >
+
+                    <span
+                        class="year-best-card__rank"
+                        data-year-best-rank
+                    ></span>
+
+                    <div class="year-best-card__poster">
+                        <img alt="" hidden>
+                        <span aria-hidden="true">FILM</span>
+                    </div>
+
+                    <div class="year-best-card__details">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+
+                    <div class="year-best-card__controls">
+                        <button type="button" data-year-best-up>↑</button>
+                        <button type="button" data-year-best-down>↓</button>
+                        <button
+                            class="year-best-card__remove"
+                            type="button"
+                            data-year-best-remove
+                        >×</button>
+                    </div>
+                </li>
+            </template>
+        {% else %}
+            <div class="year-best__no-films">
+                <span aria-hidden="true">★</span>
+                <h3>NO TICKETS FOR {{ stats["selected_year"] }}</h3>
+                <p>
+                    ISSUE A TICKET, THEN COME BACK TO PICK YOUR BEST.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+</div>

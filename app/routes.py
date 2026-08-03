@@ -49,6 +49,9 @@ from app.services import (
     get_unlocked_special_achievements,
     group_movie_watches,
     build_viewing_stats,
+    get_annual_best,
+    get_annual_best_candidates,
+    save_annual_best,
     sync_missing_movie_metadata,
     sync_double_feature_achievement,
     sync_five_star_club_achievement,
@@ -93,6 +96,41 @@ def parse_candidate_genres(raw_genres):
         for genre in genres
         if isinstance(genre, str) and genre.strip()
     ]
+
+
+def parse_candidate_cast(raw_cast_ids, raw_cast_names):
+    """候補画面から送られた主要キャストを安全な配列にする。"""
+
+    try:
+        cast_ids = json.loads(raw_cast_ids or "[]")
+        cast_names = json.loads(raw_cast_names or "[]")
+    except (TypeError, ValueError):
+        return [], []
+
+    if not isinstance(cast_ids, list) or not isinstance(cast_names, list):
+        return [], []
+
+    safe_cast_ids = []
+    safe_cast_names = []
+    seen_cast_ids = set()
+
+    for cast_id, cast_name in zip(cast_ids, cast_names):
+        if (
+            not isinstance(cast_id, int)
+            or cast_id in seen_cast_ids
+            or not isinstance(cast_name, str)
+            or not cast_name.strip()
+        ):
+            continue
+
+        seen_cast_ids.add(cast_id)
+        safe_cast_ids.append(cast_id)
+        safe_cast_names.append(cast_name.strip())
+
+        if len(safe_cast_ids) == 5:
+            break
+
+    return safe_cast_ids, safe_cast_names
 
 main = Blueprint("main", __name__)
 
@@ -266,6 +304,10 @@ def create_movie_from_candidate():
     genres = parse_candidate_genres(
         request.form.get("genres", "")
     )
+    cast_ids, cast_names = parse_candidate_cast(
+        request.form.get("cast_ids", ""),
+        request.form.get("cast_names", ""),
+    )
     watch_date = request.form["watch_date"]
     viewing_method = request.form.get(
         "viewing_method",
@@ -304,6 +346,8 @@ def create_movie_from_candidate():
         tmdb_id=tmdb_id,
         runtime_minutes=runtime_minutes,
         genres=genres,
+        cast_ids=cast_ids,
+        cast_names=cast_names,
     )
 
     new_achievements = unlock_new_achievements(
@@ -474,8 +518,13 @@ def collection():
 def achievements():
     user_id = g.user["id"]
     active_view = request.args.get("view", "stamps")
+    legacy_book_view = request.args.get("book")
 
-    if active_view not in {"stamps", "stats"}:
+    if active_view == "faces":
+        active_view = "stats"
+    elif active_view == "stamps" and legacy_book_view == "best":
+        active_view = "best"
+    elif active_view not in {"stamps", "stats", "best"}:
         active_view = "stamps"
 
     current_year = datetime.now(
@@ -509,9 +558,19 @@ def achievements():
         unlocked_milestones,
         unlocked_special,
     )
+    movie_rows = get_movies(user_id)
     stats = build_viewing_stats(
-        get_movies(user_id),
+        movie_rows,
         selected_year,
+    )
+    annual_best = get_annual_best(
+        user_id,
+        selected_year,
+    )
+    annual_best_candidates = get_annual_best_candidates(
+        movie_rows,
+        selected_year,
+        [movie["id"] for movie in annual_best],
     )
 
     return render_template(
@@ -519,6 +578,49 @@ def achievements():
         stamps=stamps,
         active_view=active_view,
         stats=stats,
+        annual_best=annual_best,
+        annual_best_candidates=annual_best_candidates,
+    )
+
+
+@main.route("/achievements/year-best", methods=("POST",))
+@login_required
+def update_annual_best():
+    selected_year = request.form.get("year", type=int)
+    current_year = datetime.now(
+        ZoneInfo("Asia/Tokyo")
+    ).year
+
+    if (
+        selected_year is None
+        or not 1900 <= selected_year <= 2100
+    ):
+        selected_year = current_year
+
+    raw_movie_ids = request.form.getlist("movie_ids")
+
+    try:
+        movie_ids = [
+            int(movie_id)
+            for movie_id in raw_movie_ids
+            if movie_id
+        ]
+        save_annual_best(
+            g.user["id"],
+            selected_year,
+            movie_ids,
+        )
+    except (TypeError, ValueError):
+        flash("YEAR'S BEST COULD NOT BE SAVED", "error")
+    else:
+        flash("YEAR'S BEST SAVED", "success")
+
+    return redirect(
+        url_for(
+            "main.achievements",
+            view="best",
+            year=selected_year,
+        )
     )
 
 
@@ -526,6 +628,10 @@ def achievements():
 @login_required
 def sync_stats_metadata():
     requested_year = request.form.get("year", type=int)
+    return_view = request.form.get("view", "stats")
+
+    if return_view != "stats":
+        return_view = "stats"
     current_year = datetime.now(
         ZoneInfo("Asia/Tokyo")
     ).year
@@ -543,7 +649,7 @@ def sync_stats_metadata():
         return redirect(
             url_for(
                 "main.achievements",
-                view="stats",
+                view=return_view,
                 year=selected_year,
             )
         )
@@ -573,7 +679,7 @@ def sync_stats_metadata():
     return redirect(
         url_for(
             "main.achievements",
-            view="stats",
+            view=return_view,
             year=selected_year,
         )
     )
@@ -614,9 +720,27 @@ def watch_list():
 
     movies = get_watch_list(g.user["id"])
 
+    today = datetime.now(
+        ZoneInfo("Asia/Tokyo")
+    ).date()
+    pickable_movie_ids = set()
+
+    for movie in movies:
+        try:
+            release_date = datetime.strptime(
+                movie["release_date"],
+                "%Y-%m-%d",
+            ).date()
+        except (TypeError, ValueError):
+            continue
+
+        if release_date <= today:
+            pickable_movie_ids.add(movie["id"])
+
     return render_template(
         "watch_list.html",
         movies=movies,
+        pickable_movie_ids=pickable_movie_ids,
     )
 
 @main.route("/watch-list/from-candidate", methods=("POST",))
@@ -629,6 +753,10 @@ def create_watch_movie_from_candidate():
     runtime_minutes = request.form.get("runtime_minutes", type=int)
     genres = parse_candidate_genres(
         request.form.get("genres", "")
+    )
+    cast_ids, cast_names = parse_candidate_cast(
+        request.form.get("cast_ids", ""),
+        request.form.get("cast_names", ""),
     )
 
     if not title:
@@ -643,6 +771,8 @@ def create_watch_movie_from_candidate():
         tmdb_id=tmdb_id,
         runtime_minutes=runtime_minutes,
         genres=genres,
+        cast_ids=cast_ids,
+        cast_names=cast_names,
     )
 
     flash("Added to Watch List.", "success")
@@ -676,6 +806,8 @@ def watch_to_collection(movie_id):
         "tmdb_id": watch_movie["tmdb_id"],
         "runtime_minutes": watch_movie["runtime_minutes"],
         "genres": watch_movie["genres"],
+        "cast_ids": watch_movie["cast_ids"],
+        "cast_names": watch_movie["cast_names"],
         "watch_date": datetime.now(
             ZoneInfo("Asia/Tokyo")
         ).strftime("%Y-%m-%d"),
@@ -723,6 +855,8 @@ def watch_to_collection(movie_id):
                 tmdb_id=movie["tmdb_id"],
                 runtime_minutes=movie["runtime_minutes"],
                 genres=movie["genres"],
+                cast_ids=movie["cast_ids"],
+                cast_names=movie["cast_names"],
             )
         
             new_achievements = unlock_new_achievements(

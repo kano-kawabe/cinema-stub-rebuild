@@ -1670,6 +1670,396 @@ body {
     -webkit-line-clamp: 2;
 }
 
+/* ==================================================
+   Watch List - Expandable Search + Random Pick
+================================================== */
+
+.watch-list-tools {
+    position: relative;
+    z-index: 5;
+
+    width: min(100%, 620px);
+    margin: 8px auto 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.watch-list-tools .movie-form--watch-list {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+.watch-list-tools .movie-form__group {
+    width: 100%;
+    margin: 0;
+}
+
+.watch-list__pick-button {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+
+    color: #ffffff;
+    background: #8f3f46;
+    border: 1px solid #8f3f46;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 0 3px #8f3f46,
+        inset 0 0 0 4px rgba(255, 255, 255, 0.78);
+
+    cursor: pointer;
+    transform: rotate(-4deg);
+    transition:
+        transform var(--motion-fast) ease,
+        opacity var(--motion-fast) ease;
+}
+
+.watch-list__pick-button:hover:not(:disabled) {
+    background: #81373e;
+    transform: rotate(2deg) scale(1.04);
+}
+
+.watch-list__pick-button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.watch-list__pick-symbol {
+    font-size: 11px;
+    line-height: 1;
+}
+
+.watch-list__pick-label {
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.watch-list__search-trigger {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 42px;
+    padding: 0 16px;
+
+    display: none;
+    align-items: center;
+    gap: 10px;
+
+    color: #756b60;
+    background: var(--color-surface);
+    border: 1px solid #25211e;
+    border-radius: 999px;
+
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: text;
+}
+
+.watch-list__search-icon {
+    position: relative;
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    border: 1.4px solid currentColor;
+    border-radius: 50%;
+}
+
+.watch-list__search-icon::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    bottom: -3px;
+    width: 6px;
+    height: 1.4px;
+    background: currentColor;
+    border-radius: 999px;
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+.watch-list__search-close {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8f3f46;
+    background: var(--color-surface);
+    border: 1px solid #c9baa6;
+    border-radius: 50%;
+
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.watch-list-tools.is-collapsible .movie-form--watch-list {
+    display: none;
+}
+
+.watch-list-tools.is-collapsible .watch-list__search-trigger {
+    display: flex;
+}
+
+.watch-list-tools.is-searching .watch-list__pick-button,
+.watch-list-tools.is-searching .watch-list__search-trigger {
+    display: none;
+}
+
+.watch-list-tools.is-searching .movie-form--watch-list {
+    display: block;
+    animation: watch-list-search-open 180ms ease-out both;
+}
+
+@keyframes watch-list-search-open {
+    from {
+        opacity: 0;
+        transform: scaleX(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+.random-pick-dialog {
+    width: min(calc(100vw - 48px), 390px);
+    max-width: none;
+    margin: auto;
+    padding: 24px 20px 20px;
+
+    color: var(--color-text);
+    background: var(--color-paper);
+    border: 1px solid #25211e;
+    border-radius: 14px;
+    box-shadow: 0 20px 55px rgba(37, 33, 30, 0.28);
+}
+
+.random-pick-dialog[open] {
+    animation: random-pick-arrive 260ms ease-out both;
+}
+
+.random-pick-dialog::backdrop {
+    background: rgba(25, 22, 19, 0.46);
+    backdrop-filter: blur(2px);
+}
+
+.random-pick-dialog__close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    color: #8f3f46;
+    background: transparent;
+    border: 0;
+
+    font: inherit;
+    font-size: 21px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.random-pick-dialog__eyebrow {
+    margin: 0 0 16px;
+    color: #9a4048;
+    font-family: "Oswald", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-align: center;
+}
+
+.random-pick-dialog__ticket {
+    position: relative;
+    min-height: 172px;
+    padding: 14px;
+
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+
+    background: var(--color-surface);
+    border: 1px solid #8a6a2a;
+    border-radius: 10px;
+}
+
+.random-pick-dialog__ticket::before,
+.random-pick-dialog__ticket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: var(--color-paper);
+    border: 1px solid #8a6a2a;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.random-pick-dialog__ticket::before {
+    left: -8px;
+    clip-path: inset(0 0 0 50%);
+}
+
+.random-pick-dialog__ticket::after {
+    right: -8px;
+    clip-path: inset(0 50% 0 0);
+}
+
+.random-pick-dialog__poster-wrap {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.random-pick-dialog__poster,
+.random-pick-dialog__poster-placeholder {
+    width: 96px;
+    height: 144px;
+    border-radius: 5px;
+}
+
+.random-pick-dialog__poster {
+    display: block;
+    object-fit: cover;
+}
+
+.random-pick-dialog__poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a8178;
+    background: #eee7db;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+}
+
+.random-pick-dialog__poster-placeholder[hidden],
+.random-pick-dialog__poster[hidden] {
+    display: none;
+}
+
+.random-pick-dialog__details {
+    min-width: 0;
+    padding-left: 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+
+    border-left: 1px dashed #8a6a2a;
+}
+
+.random-pick-dialog__admit {
+    color: #8a6a2a;
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+}
+
+.random-pick-dialog__details h2 {
+    max-width: 100%;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.random-pick-dialog__details p {
+    margin: 0;
+    color: #786f66;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+
+.random-pick-dialog__actions {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.random-pick-dialog__again,
+.random-pick-dialog__watched {
+    min-height: 38px;
+    padding: 0 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+    font: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.random-pick-dialog__again {
+    color: #8f3f46;
+    background: transparent;
+    border: 1px solid #8f3f46;
+}
+
+.random-pick-dialog__watched {
+    color: #ffffff;
+    background: #8f3f46;
+    border: 1px solid #8f3f46;
+}
+
+@keyframes random-pick-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(10px) rotate(-1deg) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .watch-list-tools.is-searching .movie-form--watch-list,
+    .random-pick-dialog[open] {
+        animation: none;
+    }
+}
+
 /* =========================
    Rewatch Ticket Stack
 ========================= */
@@ -6192,7 +6582,7 @@ body:has(.start-card--achievements) {
     padding: 3px;
 
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 
     background: #eee4d6;
     border: 1px solid rgba(37, 33, 30, 0.28);
@@ -6637,6 +7027,98 @@ body:has(.start-card--achievements) {
     text-align: center;
 }
 
+.stats-panel--faces {
+    padding-bottom: 16px;
+}
+
+.stats-panels--faces {
+    margin-top: 0;
+}
+
+.frequent-faces {
+    margin-top: 12px;
+}
+
+.frequent-face {
+    min-width: 0;
+    padding: 10px 0;
+
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+
+    border-bottom: 1px dashed rgba(138, 106, 42, 0.34);
+}
+
+.frequent-face:last-child {
+    border-bottom: 0;
+}
+
+.frequent-face__rank {
+    width: 28px;
+    height: 28px;
+
+    display: grid;
+    place-items: center;
+
+    color: #8f3f46;
+    border: 2px double currentColor;
+    border-radius: 50%;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.frequent-face:first-child .frequent-face__rank {
+    color: #9b7426;
+}
+
+.frequent-face__person {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.frequent-face__person strong {
+    color: #302b27;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.frequent-face__person span,
+.frequent-face__viewings span {
+    color: #8e8376;
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.frequent-face__viewings {
+    min-width: 42px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.frequent-face__viewings strong {
+    color: #8a6a2a;
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    line-height: 1;
+}
+
 @keyframes stats-bar-rise {
     from {
         opacity: 0;
@@ -6687,6 +7169,11 @@ body:has(.start-card--achievements) {
         gap: 16px;
     }
 
+    .stats-panels--faces {
+        margin-top: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .stats-panel {
         padding: 20px 18px 17px;
     }
@@ -6695,7 +7182,12 @@ body:has(.start-card--achievements) {
         grid-column: 1 / -1;
     }
 
-    .genre-chart {
+    .stats-panel--faces {
+        grid-column: 1 / -1;
+    }
+
+    .genre-chart,
+    .frequent-faces {
         max-width: 680px;
     }
 }
@@ -11019,4 +11511,495 @@ html.is-keyboard-navigation
     width: 80px;
     padding-right: 6px;
     padding-left: 6px;
+}
+
+/* ==================================================
+   STAMP BOOK - Year's Best
+================================================== */
+
+.year-best-emblem {
+    --emblem-size: 106px;
+    --ribbon-top: 72px;
+    --ribbon-height: 43px;
+    --ribbon-shift: 29px;
+
+    position: relative;
+
+    width: calc(var(--emblem-size) + 28px);
+    height: calc(var(--emblem-size) + 25px);
+    flex: 0 0 auto;
+
+    display: block;
+
+    color: #8f3f46;
+}
+
+.year-best-emblem::before {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+
+    width: var(--emblem-size);
+    height: var(--emblem-size);
+
+    background: #fffdf8;
+    border: 4px double currentColor;
+    border-radius: 50%;
+    outline: 1px dashed #a87c25;
+    outline-offset: -9px;
+    box-shadow:
+        0 0 0 4px #fffdf8,
+        0 0 0 5px rgba(168, 124, 37, 0.62),
+        2px 4px 0 rgba(95, 86, 74, 0.1);
+
+    transform: translateX(-50%);
+}
+
+.year-best-emblem__ribbon {
+    position: absolute;
+    z-index: 0;
+    top: var(--ribbon-top);
+
+    width: 34px;
+    height: var(--ribbon-height);
+
+    background: #8f3f46;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        50% 78%,
+        0 100%
+    );
+}
+
+.year-best-emblem__ribbon--left {
+    left: calc(50% - var(--ribbon-shift));
+    transform: rotate(8deg);
+}
+
+.year-best-emblem__ribbon--right {
+    right: calc(50% - var(--ribbon-shift));
+    transform: rotate(-8deg);
+}
+
+.year-best-emblem__inner {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+
+    width: var(--emblem-size);
+    height: var(--emblem-size);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Oswald", sans-serif;
+    text-align: center;
+
+    transform: translateX(-50%);
+}
+
+.year-best-emblem__star {
+    margin-bottom: 2px;
+
+    color: #a87c25;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.year-best-emblem__year {
+    color: #8a6a2a;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.13em;
+}
+
+.year-best-emblem strong,
+.year-best-emblem h2 {
+    margin: 5px 0 4px;
+
+    color: #8f3f46;
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+}
+
+.year-best-emblem small {
+    color: #6f655b;
+    font-size: 6px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.12em;
+}
+
+.year-best {
+    margin-top: 16px;
+}
+
+.year-best__panel {
+    padding: 0;
+
+    background: transparent;
+}
+
+.year-best__award-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.year-best-emblem--hero {
+    --emblem-size: 132px;
+    --ribbon-top: 91px;
+    --ribbon-height: 52px;
+    --ribbon-shift: 34px;
+}
+
+.year-best-emblem--hero .year-best-emblem__star {
+    font-size: 16px;
+}
+
+.year-best-emblem--hero .year-best-emblem__year {
+    font-size: 9px;
+}
+
+.year-best-emblem--hero h2 {
+    font-size: 25px;
+}
+
+.year-best-emblem--hero small {
+    font-size: 7px;
+}
+
+.year-best__award-header .stats-year-switch {
+    margin-top: 8px;
+}
+
+.year-best__form {
+    margin-top: 16px;
+}
+
+.year-best__list {
+    display: grid;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.year-best-card {
+    min-width: 0;
+    min-height: 76px;
+    padding: 7px 8px;
+
+    display: grid;
+    grid-template-columns: 31px 42px minmax(0, 1fr) 50px;
+    align-items: center;
+    gap: 8px;
+
+    background: #fcf8f0;
+    border: 1px solid rgba(95, 86, 74, 0.27);
+    border-radius: 9px;
+}
+
+.start-card--achievements .year-best-card {
+    margin: 0;
+}
+
+.year-best-card:first-child {
+    background: #fffaf0;
+    border-color: rgba(155, 116, 38, 0.72);
+    box-shadow: inset 3px 0 0 #a87c25;
+}
+
+.year-best-card__rank {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    color: #8f3f46;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-family: "Oswald", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.year-best-card:first-child .year-best-card__rank {
+    color: #fffdf8;
+    background: #a87c25;
+    border-color: #a87c25;
+}
+
+.year-best-card__poster {
+    width: 42px;
+    height: 60px;
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+
+    color: #9c9184;
+    background: #eee4d6;
+    border-radius: 4px;
+}
+
+.year-best-card__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.year-best-card__poster span {
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+}
+
+.year-best-card__details {
+    min-width: 0;
+}
+
+.year-best-card__details h3 {
+    margin: 0;
+    overflow: hidden;
+
+    color: #25211e;
+    font-size: 11px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.year-best-card__details p {
+    margin: 5px 0 0;
+
+    color: #8a6a2a;
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    letter-spacing: 0.06em;
+}
+
+.year-best-card__controls {
+    display: grid;
+    grid-template-columns: repeat(2, 23px);
+    gap: 3px;
+}
+
+.year-best-card__controls button {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #6d6257;
+    background: #fffdf8;
+    border: 1px solid rgba(95, 86, 74, 0.42);
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.year-best-card__controls button:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.year-best-card__controls .year-best-card__remove {
+    width: 49px;
+    grid-column: 1 / -1;
+
+    color: #a64d50;
+}
+
+.year-best__picker {
+    margin-top: 11px;
+    padding: 11px;
+
+    background: #f8f1e7;
+    border: 1px dashed rgba(143, 63, 70, 0.52);
+    border-radius: 9px;
+}
+
+.year-best__picker label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #8f3f46;
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.year-best__picker-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 6px;
+}
+
+.year-best__picker select,
+.year-best__picker button {
+    min-width: 0;
+    min-height: 36px;
+
+    border-radius: 7px;
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+}
+
+.year-best__picker select {
+    width: 100%;
+    padding: 0 9px;
+
+    color: #4d453e;
+    background: #fffdf8;
+    border: 1px solid rgba(95, 86, 74, 0.48);
+}
+
+.year-best__picker button {
+    padding: 0;
+
+    color: #fffdf8;
+    background: #8f3f46;
+    border: 1px solid #8f3f46;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.year-best__picker button:disabled {
+    color: #988e82;
+    background: #e3d9cc;
+    border-color: #e3d9cc;
+    cursor: default;
+}
+
+.year-best__footer {
+    margin-top: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.year-best__count {
+    margin: 0;
+
+    color: #8a6a2a;
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.year-best__count strong {
+    color: #8f3f46;
+    font-size: 14px;
+}
+
+.year-best__save {
+    min-width: 134px;
+    min-height: 37px;
+    padding: 8px 13px;
+
+    color: #fffdf8;
+    background: #8f3f46;
+    border: 1px solid #8f3f46;
+    border-radius: 999px;
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.year-best__save[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.year-best__no-films {
+    margin-top: 16px;
+    padding: 30px 16px;
+
+    color: #756b60;
+    background: #faf5ed;
+    border: 1px dashed rgba(143, 63, 70, 0.5);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.year-best__no-films span {
+    color: #a87c25;
+    font-size: 25px;
+}
+
+.year-best__no-films h3 {
+    margin: 9px 0 0;
+
+    color: #25211e;
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+
+.year-best__no-films p {
+    margin: 7px auto 0;
+    max-width: 250px;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+}
+
+@media (min-width: 768px) {
+    .year-best {
+        margin-top: 22px;
+    }
+
+    .year-best__panel {
+        width: min(100%, 520px);
+        margin: 0 auto;
+    }
+
+    .year-best-card {
+        grid-template-columns: 36px 46px minmax(0, 1fr) 50px;
+        padding: 8px 11px;
+        gap: 11px;
+    }
+
+    .year-best-card__poster {
+        width: 46px;
+        height: 66px;
+    }
+
+    .year-best-card__details h3 {
+        font-size: 12px;
+    }
+}
+
+/* Keep the expanding Watch List controls on one fixed row. */
+.start-card--watch-list .watch-list-tools .movie-form--watch-list {
+    width: auto;
+    margin: 0;
 }

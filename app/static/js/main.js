@@ -137,6 +137,181 @@ if (watchListSearchButton) {
     });
 }
 
+const watchListTools = document.querySelector(
+    "[data-watch-list-tools]"
+);
+
+if (watchListTools) {
+    const searchOpenButton = watchListTools.querySelector(
+        "[data-watch-list-search-open]"
+    );
+    const searchCloseButton = watchListTools.querySelector(
+        "[data-watch-list-search-close]"
+    );
+    const searchForm = watchListTools.querySelector(
+        "[data-watch-list-search-form]"
+    );
+    const searchInput = searchForm?.querySelector("#title");
+    const searchResults = searchForm?.querySelector(
+        "#watch-autocomplete-results"
+    );
+
+    const openWatchListSearch = () => {
+        watchListTools.classList.add("is-searching");
+        searchOpenButton?.setAttribute("aria-expanded", "true");
+
+        window.requestAnimationFrame(() => {
+            searchInput?.focus();
+        });
+    };
+
+    const closeWatchListSearch = () => {
+        if (searchInput) {
+            searchInput.value = "";
+            searchInput.setAttribute("aria-expanded", "false");
+        }
+
+        if (searchResults) {
+            searchResults.replaceChildren();
+            searchResults.style.display = "none";
+        }
+
+        watchListTools.classList.remove("is-searching");
+        searchOpenButton?.setAttribute("aria-expanded", "false");
+        searchOpenButton?.focus();
+    };
+
+    watchListTools.classList.add("is-collapsible");
+    searchOpenButton?.addEventListener("click", openWatchListSearch);
+    searchCloseButton?.addEventListener("click", closeWatchListSearch);
+
+    searchInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeWatchListSearch();
+        }
+    });
+}
+
+const randomPickButton = document.querySelector(
+    "[data-random-pick-button]"
+);
+const randomPickDialog = document.querySelector(
+    "[data-random-pick-dialog]"
+);
+
+if (randomPickButton && randomPickDialog) {
+    const eligibleCards = Array.from(
+        document.querySelectorAll(
+            '[data-random-pick-eligible="true"]'
+        )
+    );
+    const closeButton = randomPickDialog.querySelector(
+        "[data-random-pick-close]"
+    );
+    const againButton = randomPickDialog.querySelector(
+        "[data-random-pick-again]"
+    );
+    const pickedTitle = randomPickDialog.querySelector(
+        "[data-random-pick-title]"
+    );
+    const pickedDate = randomPickDialog.querySelector(
+        "[data-random-pick-date]"
+    );
+    const pickedPoster = randomPickDialog.querySelector(
+        "[data-random-pick-poster]"
+    );
+    const posterPlaceholder = randomPickDialog.querySelector(
+        "[data-random-pick-poster-placeholder]"
+    );
+    const watchedLink = randomPickDialog.querySelector(
+        "[data-random-pick-watched]"
+    );
+    let previousCard = null;
+
+    const chooseRandomCard = () => {
+        const choices = eligibleCards.length > 1
+            ? eligibleCards.filter((card) => card !== previousCard)
+            : eligibleCards;
+
+        if (!choices.length) {
+            return;
+        }
+
+        const pickedCard = choices[
+            Math.floor(Math.random() * choices.length)
+        ];
+        const sourcePoster = pickedCard.querySelector(
+            ".watch-card__poster-image"
+        );
+        const sourceTitle = pickedCard.querySelector(
+            ".watch-card__title"
+        );
+        const sourceDate = pickedCard.querySelector(
+            ".watch-card__release-year"
+        );
+        const sourceWatchedLink = pickedCard.querySelector(
+            ".watch-card__watched"
+        );
+
+        previousCard = pickedCard;
+        pickedTitle.textContent = sourceTitle?.textContent.trim() || "";
+        pickedDate.textContent = sourceDate?.textContent.trim() || "";
+        watchedLink.href = sourceWatchedLink?.href || "#";
+
+        if (sourcePoster) {
+            pickedPoster.src = sourcePoster.src;
+            pickedPoster.alt = sourcePoster.alt;
+            pickedPoster.hidden = false;
+            posterPlaceholder.hidden = true;
+        } else {
+            pickedPoster.removeAttribute("src");
+            pickedPoster.alt = "";
+            pickedPoster.hidden = true;
+            posterPlaceholder.hidden = false;
+        }
+
+        const statusAnnouncer = document.querySelector(
+            "#app-status-announcer"
+        );
+
+        if (statusAnnouncer) {
+            statusAnnouncer.textContent =
+                `Tonight's pick: ${pickedTitle.textContent}`;
+        }
+    };
+
+    const openRandomPick = () => {
+        chooseRandomCard();
+
+        if (typeof randomPickDialog.showModal === "function") {
+            randomPickDialog.showModal();
+        } else {
+            randomPickDialog.setAttribute("open", "");
+        }
+    };
+
+    const closeRandomPick = () => {
+        if (typeof randomPickDialog.close === "function") {
+            randomPickDialog.close();
+        } else {
+            randomPickDialog.removeAttribute("open");
+        }
+
+        randomPickButton.focus();
+    };
+
+    randomPickButton.addEventListener("click", openRandomPick);
+    againButton?.addEventListener("click", chooseRandomCard);
+    closeButton?.addEventListener("click", closeRandomPick);
+
+    randomPickDialog.addEventListener("click", (event) => {
+        if (event.target === randomPickDialog) {
+            closeRandomPick();
+        }
+    });
+}
+
 // =========================
 // Five Star Effect
 // =========================
@@ -2591,6 +2766,206 @@ replayableStamps.forEach((stamp) => {
         stamp.classList.add("is-replaying");
     });
 });
+
+// =========================
+// Year's Best Ranking
+// =========================
+
+const yearBest = document.querySelector("[data-year-best]");
+
+if (yearBest) {
+    const form = yearBest.querySelector("[data-year-best-form]");
+    const list = yearBest.querySelector("[data-year-best-list]");
+    const select = yearBest.querySelector("[data-year-best-select]");
+    const addButton = yearBest.querySelector("[data-year-best-add]");
+    const count = yearBest.querySelector("[data-year-best-count]");
+    const template = yearBest.querySelector("[data-year-best-template]");
+    const saveButton = yearBest.querySelector("[data-year-best-save]");
+    const limit = Number(yearBest.dataset.yearBestLimit) || 5;
+
+    const getItems = () => Array.from(
+        list?.querySelectorAll("[data-year-best-item]") || []
+    );
+
+    const announceRanking = (message) => {
+        const announcer = document.querySelector(
+            "#app-status-announcer"
+        );
+
+        if (!announcer) {
+            return;
+        }
+
+        announcer.textContent = "";
+
+        window.requestAnimationFrame(() => {
+            announcer.textContent = message;
+        });
+    };
+
+    const updateRanking = () => {
+        const items = getItems();
+
+        items.forEach((item, index) => {
+            const rank = item.querySelector("[data-year-best-rank]");
+            const upButton = item.querySelector("[data-year-best-up]");
+            const downButton = item.querySelector("[data-year-best-down]");
+            const removeButton = item.querySelector(
+                "[data-year-best-remove]"
+            );
+            const title = item.querySelector("h3")?.textContent.trim()
+                || "film";
+
+            if (rank) {
+                rank.textContent = String(index + 1);
+            }
+
+            if (upButton) {
+                upButton.disabled = index === 0;
+                upButton.setAttribute(
+                    "aria-label",
+                    `Move ${title} up`
+                );
+            }
+
+            if (downButton) {
+                downButton.disabled = index === items.length - 1;
+                downButton.setAttribute(
+                    "aria-label",
+                    `Move ${title} down`
+                );
+            }
+
+            removeButton?.setAttribute(
+                "aria-label",
+                `Remove ${title}`
+            );
+        });
+
+        if (count) {
+            count.textContent = String(items.length);
+        }
+
+        if (select) {
+            select.disabled = items.length >= limit;
+        }
+
+        if (addButton) {
+            addButton.disabled = (
+                items.length >= limit
+                || !select?.value
+            );
+        }
+    };
+
+    select?.addEventListener("change", updateRanking);
+
+    addButton?.addEventListener("click", () => {
+        if (!list || !select || !template || getItems().length >= limit) {
+            return;
+        }
+
+        const option = select.selectedOptions[0];
+
+        if (!option?.value) {
+            return;
+        }
+
+        const item = template.content.firstElementChild.cloneNode(true);
+        const hiddenInput = item.querySelector("input[name='movie_ids']");
+        const poster = item.querySelector("img");
+        const posterPlaceholder = item.querySelector(
+            ".year-best-card__poster span"
+        );
+        const title = option.dataset.title || option.textContent.trim();
+        const watchedOn = option.dataset.watchDate || "";
+        const posterPath = option.dataset.posterPath || "";
+
+        item.dataset.movieId = option.value;
+
+        if (hiddenInput) {
+            hiddenInput.value = option.value;
+        }
+
+        const titleElement = item.querySelector("h3");
+        const dateElement = item.querySelector("p");
+
+        if (titleElement) {
+            titleElement.textContent = title;
+        }
+
+        if (dateElement) {
+            dateElement.textContent = `WATCHED ${watchedOn}`;
+        }
+
+        if (poster && posterPath) {
+            poster.src = `https://image.tmdb.org/t/p/w185${posterPath}`;
+            poster.hidden = false;
+            posterPlaceholder?.setAttribute("hidden", "");
+        }
+
+        option.disabled = true;
+        select.value = "";
+        list.appendChild(item);
+        updateRanking();
+        announceRanking(`${title} added to year's best.`);
+    });
+
+    list?.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        const item = event.target.closest("[data-year-best-item]");
+
+        if (!button || !item) {
+            return;
+        }
+
+        const title = item.querySelector("h3")?.textContent.trim()
+            || "Film";
+
+        if (button.matches("[data-year-best-up]")) {
+            const previousItem = item.previousElementSibling;
+
+            if (previousItem) {
+                list.insertBefore(item, previousItem);
+                announceRanking(`${title} moved up.`);
+            }
+        } else if (button.matches("[data-year-best-down]")) {
+            const nextItem = item.nextElementSibling;
+
+            if (nextItem) {
+                list.insertBefore(nextItem, item);
+                announceRanking(`${title} moved down.`);
+            }
+        } else if (button.matches("[data-year-best-remove]")) {
+            const option = Array.from(select?.options || []).find(
+                (candidate) => candidate.value === item.dataset.movieId
+            );
+
+            if (option) {
+                option.disabled = false;
+            }
+
+            item.remove();
+            announceRanking(`${title} removed from year's best.`);
+        }
+
+        updateRanking();
+    });
+
+    form?.addEventListener("submit", (event) => {
+        if (!saveButton || form.dataset.submitting === "true") {
+            event.preventDefault();
+            return;
+        }
+
+        form.dataset.submitting = "true";
+        saveButton.disabled = true;
+        saveButton.setAttribute("aria-busy", "true");
+        saveButton.textContent = "SAVING...";
+    });
+
+    updateRanking();
+}
 
 // =========================
 // Stats Film Data Sync

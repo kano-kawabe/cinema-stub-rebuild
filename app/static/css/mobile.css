@@ -275,6 +275,32 @@
     margin: 0 0 8px;
 }
 
+/* Collection / Watch Listだけ縦のページスクロールを固定 */
+html.page-lock-scroll,
+body.page-lock-scroll {
+    width: 100%;
+    height: 100svh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body.page-lock-scroll .site-main {
+    width: 100%;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.page-lock-scroll .start-card--collection,
+body.page-lock-scroll .start-card--watch-list {
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
 .start-card--collection .collection-search__input {
     min-width: 0;
     flex: 1 1 auto;
@@ -2034,4 +2060,73 @@
 .start-card--ticket-form
 .movie-form > .movie-form__group:last-of-type {
     margin-bottom: 0;
+}
+
+/* Watch Listの検索はPICKと同じ一段で入れ替える */
+.start-card--watch-list .watch-list-tools {
+    width: 100%;
+    margin: 0 auto 16px;
+    gap: 7px;
+}
+
+.start-card--watch-list
+.watch-list-tools
+.movie-form--watch-list {
+    width: auto;
+    margin: 0;
+}
+
+.start-card--watch-list .watch-list__pick-button {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+}
+
+.start-card--watch-list .watch-list__search-trigger {
+    height: 38px;
+    padding: 0 15px;
+}
+
+.start-card--watch-list .watch-list__search-close {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+}
+
+.start-card--watch-list
+.watch-list-tools.is-searching
+.watch-list__input-row {
+    gap: 5px;
+}
+
+.start-card--watch-list
+.watch-list-tools.is-searching
+.watch-list__input-row input {
+    min-width: 0;
+}
+
+.random-pick-dialog {
+    width: min(calc(100vw - 42px), 360px);
+    padding: 22px 16px 18px;
+}
+
+.random-pick-dialog__ticket {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 156px;
+    padding: 12px;
+}
+
+.random-pick-dialog__poster,
+.random-pick-dialog__poster-placeholder {
+    width: 88px;
+    height: 132px;
+}
+
+.random-pick-dialog__details {
+    padding-left: 12px;
+}
+
+.random-pick-dialog__details h2 {
+    font-size: 16px;
 }

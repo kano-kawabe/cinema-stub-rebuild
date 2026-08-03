@@ -3,6 +3,8 @@
 {% block title %}
 {% if active_view == "stats" %}
 Viewing Stats
+{% elif active_view == "best" %}
+Year's Best
 {% else %}
 My Stamp Book
 {% endif %}
@@ -28,6 +30,8 @@ My Stamp Book
             <p class="cinema-logo__page">
                 {% if active_view == "stats" %}
                     VIEWING STATS
+                {% elif active_view == "best" %}
+                    YEAR'S BEST
                 {% else %}
                     STAMP BOOK
                 {% endif %}
@@ -66,6 +70,19 @@ My Stamp Book
             {% endif %}
         >
             STATS
+        </a>
+        <a
+            class="archive-tabs__link{% if active_view == 'best' %} archive-tabs__link--active{% endif %}"
+            href="{{ url_for(
+                'main.achievements',
+                view='best',
+                year=stats['selected_year']
+            ) }}"
+            {% if active_view == "best" %}
+                aria-current="page"
+            {% endif %}
+        >
+            BEST 5
         </a>
     </nav>
 
@@ -181,6 +198,10 @@ My Stamp Book
             </li>
         {% endfor %}
     </ul>
+
+    {% elif active_view == "best" %}
+
+        {% include "components/year_best.html" %}
 
     {% else %}
 
@@ -380,6 +401,11 @@ My Stamp Book
                                 name="year"
                                 value="{{ stats['selected_year'] }}"
                             >
+                            <input
+                                type="hidden"
+                                name="view"
+                                value="stats"
+                            >
                             <button
                                 class="genre-sync__button"
                                 type="submit"
@@ -425,6 +451,115 @@ My Stamp Book
                 {% elif not stats["metadata_missing_count"] %}
                     <p class="genre-chart__empty">
                         NO GENRE DATA YET
+                    </p>
+                {% endif %}
+            </section>
+            <section class="stats-panel stats-panel--faces">
+                <header class="stats-panel__header">
+                    <div>
+                        <p class="stats-panel__eyebrow">
+                            WHO KEEPS APPEARING?
+                        </p>
+                        <h2 class="stats-panel__title">
+                            FREQUENT FACES
+                        </h2>
+                    </div>
+
+                    <p class="stats-panel__total">
+                        TOP 8
+                    </p>
+                </header>
+
+                {% if stats["cast_metadata_missing_count"] %}
+                    <div class="genre-sync">
+                        <div>
+                            <p class="genre-sync__title">
+                                COMPLETE YOUR FILM DATA
+                            </p>
+                            <p class="genre-sync__copy">
+                                {{ stats["cast_metadata_missing_count"] }}
+                                {% if stats["cast_metadata_missing_count"] == 1 %}
+                                    TICKET NEEDS
+                                {% else %}
+                                    TICKETS NEED
+                                {% endif %}
+                                CAST INFO
+                            </p>
+                        </div>
+
+                        <form
+                            action="{{ url_for('main.sync_stats_metadata') }}"
+                            method="post"
+                            data-stats-sync-form
+                        >
+                            <input
+                                type="hidden"
+                                name="year"
+                                value="{{ stats['selected_year'] }}"
+                            >
+                            <input
+                                type="hidden"
+                                name="view"
+                                value="stats"
+                            >
+                            <button
+                                class="genre-sync__button"
+                                type="submit"
+                                data-stats-sync-button
+                            >
+                                SYNC FILM DATA
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+                {% if stats["frequent_faces"] %}
+                    <div
+                        class="frequent-faces"
+                        role="list"
+                        aria-label="Most frequently seen principal cast members"
+                    >
+                        {% for face in stats["frequent_faces"] %}
+                            <div
+                                class="frequent-face"
+                                role="listitem"
+                                aria-label="{{ face['name'] }}: {{ face['viewing_count'] }} viewings across {{ face['film_count'] }} films"
+                            >
+                                <span
+                                    class="frequent-face__rank"
+                                    aria-hidden="true"
+                                >
+                                    0{{ loop.index }}
+                                </span>
+
+                                <div class="frequent-face__person">
+                                    <strong>{{ face["name"] }}</strong>
+                                    <span>
+                                        {{ face["film_count"] }}
+                                        {% if face["film_count"] == 1 %}
+                                            FILM
+                                        {% else %}
+                                            FILMS
+                                        {% endif %}
+                                    </span>
+                                </div>
+
+                                <div class="frequent-face__viewings">
+                                    <strong>
+                                        {{ face["viewing_count"] }}
+                                    </strong>
+                                    <span>VIEWINGS</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <p class="genre-chart__note">
+                        BASED ON THE TOP FIVE BILLED CAST MEMBERS PER FILM.
+                    </p>
+                {% elif not stats["cast_metadata_missing_count"] %}
+                    <p class="genre-chart__empty">
+                        NO CAST DATA YET
                     </p>
                 {% endif %}
             </section>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"{% block html_attributes %}{% endblock %}>
 <head>
     <meta charset="UTF-8">
 
@@ -31,17 +31,17 @@
 
     <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css', v='20260803-6') }}"
+    href="{{ url_for('static', filename='css/style.css', v='20260803-15') }}"
 >
 <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/mobile.css', v='20260803-2') }}"
+    href="{{ url_for('static', filename='css/mobile.css', v='20260803-4') }}"
     media="(max-width: 767px)"
 >
     
 </head>
 
-<body>
+<body{% block body_attributes %}{% endblock %}>
 
     <div class="page-transition"></div>
 
@@ -83,7 +83,7 @@
 </main>
 
     <script
-        src="{{ url_for('static', filename='js/main.js', v='20260803-2') }}"
+        src="{{ url_for('static', filename='js/main.js', v='20260803-6') }}"
         defer
     ></script>
 </body>
