@@ -116,6 +116,7 @@
                 EDIT
             </a>
 
+            {% if g.user["username"] != config["DEMO_USERNAME"] %}
             <form
                 method="post"
                 action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
@@ -129,6 +130,7 @@
                     DELETE
                 </button>
             </form>
+            {% endif %}
         </div>
 
         <p class="movie-card__admit">

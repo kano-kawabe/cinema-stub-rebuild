@@ -163,6 +163,14 @@ def login_required(view):
 
     return wrapped_view
 
+
+def is_demo_user():
+    return (
+        g.user is not None
+        and g.user["username"]
+        == current_app.config["DEMO_USERNAME"]
+    )
+
 @main.route("/register")
 def register():
     return render_template("register.html")
@@ -915,6 +923,13 @@ def watch_to_collection(movie_id):
 @main.route("/movies/<int:movie_id>/delete", methods=("POST",))
 @login_required
 def delete_movie(movie_id):
+    if is_demo_user():
+        flash(
+            "Movies cannot be deleted from the demo account.",
+            "error",
+        )
+        return redirect(url_for("main.collection"))
+
     delete_movie_by_id(
         movie_id,
         g.user["id"],
@@ -961,6 +976,13 @@ def toggle_movie_favorite(movie_id):
 @main.route("/watch-list/<int:movie_id>/delete", methods=("POST",))
 @login_required
 def delete_watch_list_movie(movie_id):
+    if is_demo_user():
+        flash(
+            "Watch List items cannot be deleted from the demo account.",
+            "error",
+        )
+        return redirect(url_for("main.watch_list"))
+
     delete_watch_movie_by_id(
         movie_id,
         g.user["id"],
@@ -1044,6 +1066,13 @@ def edit_movie(movie_id):
 @main.route("/change-password", methods=("GET", "POST"))
 @login_required
 def change_password():
+    if is_demo_user():
+        flash(
+            "Password changes are disabled for the demo account.",
+            "error",
+        )
+        return redirect(url_for("main.settings"))
+
     if request.method == "POST":
         current_password = request.form["current_password"]
         new_password = request.form["new_password"]

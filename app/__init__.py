@@ -16,6 +16,7 @@ def create_app():
         SECRET_KEY=os.getenv("SECRET_KEY"),
         TMDB_TOKEN=os.getenv("TMDB_TOKEN"),
         DEMO_MODE=os.getenv("DEMO_MODE", "false").lower() == "true",
+        DEMO_USERNAME=os.getenv("DEMO_USERNAME", "portfolio_demo"),
         DATABASE_URL=os.getenv("DATABASE_URL"),
     )
 

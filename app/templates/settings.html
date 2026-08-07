@@ -88,6 +88,29 @@ Settings | Cinema Stub
 
         <div class="settings-console__panel">
 
+            {% if g.user["username"] == config["DEMO_USERNAME"] %}
+            <div
+                class="settings-control"
+                aria-disabled="true"
+            >
+                <span
+                    class="settings-control__light"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="settings-control__text">
+                    <small>DEMO ACCOUNT</small>
+                    <strong>PASSWORD LOCKED</strong>
+                </span>
+
+                <span
+                    class="settings-control__button"
+                    aria-hidden="true"
+                >
+                    LOCKED
+                </span>
+            </div>
+            {% else %}
             <a
                 class="settings-control"
                 href="{{ url_for('main.change_password') }}"
@@ -109,6 +132,7 @@ Settings | Cinema Stub
                     OPEN
                 </span>
             </a>
+            {% endif %}
 
             <a
                 class="settings-control settings-control--logout"

@@ -185,6 +185,7 @@ Watch List
                             WATCHED
                         </a>
 
+{% if g.user["username"] != config["DEMO_USERNAME"] %}
 <form
     method="post"
     action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
@@ -201,6 +202,7 @@ Watch List
 </button>
 
 </form>
+{% endif %}
 
                     </div>
 
