@@ -213,6 +213,34 @@ def login():
     return render_template("login.html")
 
 
+@main.route("/demo-login", methods=("POST",))
+def demo_login():
+    if not current_app.config["DEMO_MODE"]:
+        return redirect(url_for("main.login"))
+
+    from app.db import get_db
+
+    user = get_db().execute(
+        """
+        SELECT id
+        FROM users
+        WHERE username = %s
+        """,
+        (current_app.config["DEMO_USERNAME"],),
+    ).fetchone()
+
+    if user is None:
+        flash("Demo account is not available.", "error")
+        return redirect(url_for("main.login"))
+
+    session.clear()
+    session["user_id"] = user["id"]
+
+    flash("Demo screening started.", "success")
+
+    return redirect(url_for("main.index"))
+
+
 @main.route("/logout")
 def logout():
     session.clear()

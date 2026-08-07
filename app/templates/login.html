@@ -72,6 +72,25 @@ Login | Cinema Stub
             ENTER CINEMA
         </button>
 
+        {% if config["DEMO_MODE"] %}
+        <p class="demo-login__divider">
+            <span>OR</span>
+        </p>
+
+        <button
+            type="submit"
+            class="movie-form__submit demo-login__button"
+            formaction="{{ url_for('main.demo_login') }}"
+            formnovalidate
+        >
+            TRY DEMO ACCOUNT
+        </button>
+
+        <p class="demo-login__note">
+            No username or password required
+        </p>
+        {% endif %}
+
     </form>
 
     <a

@@ -395,6 +395,46 @@ body {
     transform: translateY(-1px);
 }
 
+.demo-login__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 0;
+
+    color: #8b7b69;
+    font-family: "Oswald", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.demo-login__divider::before,
+.demo-login__divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid rgba(37, 37, 37, 0.18);
+}
+
+.movie-form .demo-login__button {
+    margin-top: 14px;
+    color: #2c2823;
+    background: #d8b65d;
+}
+
+.movie-form .demo-login__button:hover {
+    background: #cda64a;
+}
+
+.demo-login__note {
+    margin: 10px 0 0;
+    color: #756b60;
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
 .movie-form {
     width: min(100%, 340px);
     margin: 12px auto 0;
