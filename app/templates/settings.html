@@ -88,6 +88,29 @@ Settings | Cinema Stub
 
         <div class="settings-console__panel">
 
+            <a
+                class="settings-control"
+                href="{{ url_for('main.export_backup') }}"
+                download
+            >
+                <span
+                    class="settings-control__light"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="settings-control__text">
+                    <small>DATA ARCHIVE</small>
+                    <strong>EXPORT BACKUP</strong>
+                </span>
+
+                <span
+                    class="settings-control__button"
+                    aria-hidden="true"
+                >
+                    SAVE
+                </span>
+            </a>
+
             {% if g.user["username"] == config["DEMO_USERNAME"] %}
             <div
                 class="settings-control"

@@ -524,6 +524,51 @@ body {
     box-shadow: 0 0 0 2px rgba(182, 138, 46, .18);
 }
 
+.movie-form__date-input {
+    position: relative;
+    width: 100%;
+}
+
+.movie-form__date-input.has-custom-date-display
+.movie-form__date-native {
+    position: relative;
+    z-index: 1;
+
+    color: transparent !important;
+    caret-color: transparent;
+}
+
+.movie-form__date-input.has-custom-date-display
+.movie-form__date-native::-webkit-date-and-time-value,
+.movie-form__date-input.has-custom-date-display
+.movie-form__date-native::-webkit-datetime-edit {
+    color: transparent;
+}
+
+.movie-form__date-display {
+    position: absolute;
+    z-index: 2;
+    inset: 0 48px 0 12px;
+
+    display: none;
+    align-items: center;
+
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+
+    pointer-events: none;
+}
+
+.movie-form__date-input.has-custom-date-display
+.movie-form__date-display {
+    display: flex;
+}
+
+.movie-form__date-display.is-empty {
+    color: #8b8174;
+}
+
 .movie-form__group textarea {
     resize: vertical;
     min-height: 120px;
@@ -4670,8 +4715,9 @@ body {
 
     color: #25211e;
 
+    font-family: "Oswald", sans-serif;
     font-size: clamp(25px, 6.8vw, 34px);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.035em;
     line-height: 1;
     white-space: nowrap;
@@ -12042,4 +12088,12 @@ html.is-keyboard-navigation
 .start-card--watch-list .watch-list-tools .movie-form--watch-list {
     width: auto;
     margin: 0;
+}
+
+/* Keep the top navigation in the ticket-label typeface. */
+.top-nav__link,
+.top-nav__settings,
+.start-card--issue .top-nav__settings::after {
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
 }

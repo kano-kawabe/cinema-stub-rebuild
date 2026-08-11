@@ -14,13 +14,12 @@ from flask import (
     g,
 )
 
-from zoneinfo import ZoneInfo
 from functools import wraps
 from werkzeug.security import (
     check_password_hash,
     generate_password_hash,
 )
-from datetime import datetime
+from datetime import date, datetime
 
 from app.achievement_catalog import (
     DOUBLE_FEATURE_ACHIEVEMENT,
@@ -42,6 +41,7 @@ from app.services import (
     toggle_favorite,
     search_movies, 
     search_tmdb_movies,
+    search_tmdb_suggestions,
     unlock_new_achievements,
     get_unlocked_achievements,
     unlock_special_achievement,
@@ -57,6 +57,11 @@ from app.services import (
     sync_five_star_club_achievement,
     sync_fan_favorite_achievement,
     MovieSearchError,
+)
+from app.time_utils import (
+    JAPAN_TIMEZONE,
+    now_in_japan,
+    today_in_japan,
 )
 
 def create_barcode(ticket_number):
@@ -171,6 +176,24 @@ def is_demo_user():
         == current_app.config["DEMO_USERNAME"]
     )
 
+
+def is_demo_read_only():
+    return (
+        is_demo_user()
+        and current_app.config["DEMO_READ_ONLY"]
+    )
+
+
+def reject_demo_write(endpoint, **url_values):
+    """Redirect shared demo users before a persistent write."""
+
+    if not is_demo_read_only():
+        return None
+
+    flash("Demo account is read-only.", "error")
+
+    return redirect(url_for(endpoint, **url_values))
+
 @main.route("/register")
 def register():
     return render_template("register.html")
@@ -236,7 +259,10 @@ def demo_login():
     session.clear()
     session["user_id"] = user["id"]
 
-    flash("Demo screening started.", "success")
+    if current_app.config["DEMO_READ_ONLY"]:
+        flash("Read-only demo screening started.", "success")
+    else:
+        flash("Demo screening started.", "success")
 
     return redirect(url_for("main.index"))
 
@@ -258,7 +284,7 @@ def autocomplete_movies():
         return jsonify([])
 
     try:
-        movies = search_tmdb_movies(
+        movies = search_tmdb_suggestions(
             title=keyword,
             token=current_app.config["TMDB_TOKEN"],
         )
@@ -273,95 +299,23 @@ def autocomplete_movies():
 
     return jsonify(movies[:8])
 
-@main.route("/", methods=("GET", "POST"))
-@login_required
-def index():
-    if request.method == "POST":
-        title = request.form["title"].strip()
-        watch_date = request.form["watch_date"]
-        viewing_method = request.form.get(
-            "viewing_method",
-            "theater",
-        )
-        rating = request.form["rating"]
-        memory = request.form["memory"].strip()
 
-        error = validate_movie_form(
-            title=title,
-            watch_date=watch_date,
-            viewing_method=viewing_method,
-            rating=rating,
-        )
-
-        if error is not None:
-            flash(error, "error")
-        else:
-            search_error = False
-
-            try:
-                movies = search_tmdb_movies(
-                    title=title,
-                    token=current_app.config["TMDB_TOKEN"],
-                )
-            except MovieSearchError:
-                movies = []
-                search_error = True
-
-            return render_template(
-                "movie_candidates.html",
-                movies=movies,
-                search_error=search_error,
-                search_query=title,
-                form_data={
-                    "watch_date": watch_date,
-                    "viewing_method": viewing_method,
-                    "rating": rating,
-                    "memory": memory,
-                },
-            )
-
-    movies = get_movies(g.user["id"])
-    today = datetime.now()
-
-    return render_template(
-        "issue.html",
-        movies=movies,
-        today=today,
-    )
-
-@main.route("/movies/from-candidate", methods=("POST",))
-@login_required
-def create_movie_from_candidate():
-    title = request.form["title"].strip()
-    poster_path = request.form.get("poster_path", "").strip() or None
-    release_date = request.form.get("release_date", "").strip() or None
-    tmdb_id = request.form.get("tmdb_id", type=int)
-    runtime_minutes = request.form.get("runtime_minutes", type=int)
-    genres = parse_candidate_genres(
-        request.form.get("genres", "")
-    )
-    cast_ids, cast_names = parse_candidate_cast(
-        request.form.get("cast_ids", ""),
-        request.form.get("cast_names", ""),
-    )
-    watch_date = request.form["watch_date"]
-    viewing_method = request.form.get(
-        "viewing_method",
-        "theater",
-    )
-    rating = request.form["rating"]
-    memory = request.form["memory"].strip()
-
-    error = validate_movie_form(
-        title=title,
-        watch_date=watch_date,
-        viewing_method=viewing_method,
-        rating=rating,
-    )
-
-    if error is not None:
-        flash(error, "error")
-        return redirect(url_for("main.index"))
+def save_collection_movie_and_redirect(
+    *,
+    title,
+    watch_date,
+    viewing_method,
+    rating,
+    memory,
+    poster_path=None,
+    release_date=None,
+    tmdb_id=None,
+    runtime_minutes=None,
+    genres=None,
+    cast_ids=None,
+    cast_names=None,
+):
+    """映画を保存し、通常のCollection画面へ移動する。"""
 
     previous_watch_count = count_movie_watches(
         user_id=g.user["id"],
@@ -429,6 +383,139 @@ def create_movie_from_candidate():
         )
     )
 
+@main.route("/", methods=("GET", "POST"))
+@login_required
+def index():
+    if request.method == "POST":
+        title = request.form["title"].strip()
+        watch_date = request.form["watch_date"]
+        viewing_method = request.form.get(
+            "viewing_method",
+            "theater",
+        )
+        rating = request.form["rating"]
+        memory = request.form["memory"].strip()
+
+        error = validate_movie_form(
+            title=title,
+            watch_date=watch_date,
+            viewing_method=viewing_method,
+            rating=rating,
+        )
+
+        if error is not None:
+            flash(error, "error")
+        else:
+            search_error = False
+
+            try:
+                movies = search_tmdb_movies(
+                    title=title,
+                    token=current_app.config["TMDB_TOKEN"],
+                )
+            except MovieSearchError:
+                movies = []
+                search_error = True
+
+            if not search_error and len(movies) == 1:
+                demo_redirect = reject_demo_write("main.index")
+
+                if demo_redirect is not None:
+                    return demo_redirect
+
+                selected_movie = movies[0]
+
+                return save_collection_movie_and_redirect(
+                    title=selected_movie.get("title") or title,
+                    watch_date=watch_date,
+                    viewing_method=viewing_method,
+                    rating=rating,
+                    memory=memory,
+                    poster_path=selected_movie.get("poster_path"),
+                    release_date=selected_movie.get("release_date"),
+                    tmdb_id=selected_movie.get("tmdb_id"),
+                    runtime_minutes=selected_movie.get("runtime"),
+                    genres=selected_movie.get("genres", []),
+                    cast_ids=selected_movie.get("cast_ids", []),
+                    cast_names=selected_movie.get("cast_names", []),
+                )
+
+            return render_template(
+                "movie_candidates.html",
+                movies=movies,
+                search_error=search_error,
+                search_query=title,
+                form_data={
+                    "watch_date": watch_date,
+                    "viewing_method": viewing_method,
+                    "rating": rating,
+                    "memory": memory,
+                },
+            )
+
+    movies = get_movies(g.user["id"])
+    today = now_in_japan()
+
+    return render_template(
+        "issue.html",
+        movies=movies,
+        today=today,
+    )
+
+@main.route("/movies/from-candidate", methods=("POST",))
+@login_required
+def create_movie_from_candidate():
+    demo_redirect = reject_demo_write("main.index")
+
+    if demo_redirect is not None:
+        return demo_redirect
+
+    title = request.form["title"].strip()
+    poster_path = request.form.get("poster_path", "").strip() or None
+    release_date = request.form.get("release_date", "").strip() or None
+    tmdb_id = request.form.get("tmdb_id", type=int)
+    runtime_minutes = request.form.get("runtime_minutes", type=int)
+    genres = parse_candidate_genres(
+        request.form.get("genres", "")
+    )
+    cast_ids, cast_names = parse_candidate_cast(
+        request.form.get("cast_ids", ""),
+        request.form.get("cast_names", ""),
+    )
+    watch_date = request.form["watch_date"]
+    viewing_method = request.form.get(
+        "viewing_method",
+        "theater",
+    )
+    rating = request.form["rating"]
+    memory = request.form["memory"].strip()
+
+    error = validate_movie_form(
+        title=title,
+        watch_date=watch_date,
+        viewing_method=viewing_method,
+        rating=rating,
+    )
+
+    if error is not None:
+        flash(error, "error")
+        return redirect(url_for("main.index"))
+
+    return save_collection_movie_and_redirect(
+        title=title,
+        watch_date=watch_date,
+        viewing_method=viewing_method,
+        rating=rating,
+        memory=memory,
+        poster_path=poster_path,
+        release_date=release_date,
+        tmdb_id=tmdb_id,
+        runtime_minutes=runtime_minutes,
+        genres=genres,
+        cast_ids=cast_ids,
+        cast_names=cast_names,
+    )
+
 def validate_movie_form(
     title,
     watch_date,
@@ -470,9 +557,7 @@ def collection():
 
     all_movie_rows = get_movies(g.user["id"])
 
-    today = datetime.now(
-        ZoneInfo("Asia/Tokyo")
-    ).date()
+    today = today_in_japan()
 
     anniversary_movies = []
 
@@ -563,9 +648,7 @@ def achievements():
     elif active_view not in {"stamps", "stats", "best"}:
         active_view = "stamps"
 
-    current_year = datetime.now(
-        ZoneInfo("Asia/Tokyo")
-    ).year
+    current_year = now_in_japan().year
     requested_year = request.args.get(
         "year",
         type=int,
@@ -577,11 +660,12 @@ def achievements():
         else current_year
     )
 
-    # 機能追加前に達成していたDOUBLE FEATUREも補完する
-    sync_double_feature_achievement(user_id)
-    # 機能追加前の⭐5作品も数えて補完する
-    sync_five_star_club_achievement(user_id)
-    sync_fan_favorite_achievement(user_id)
+    if not is_demo_read_only():
+        # 機能追加前に達成していたDOUBLE FEATUREも補完する
+        sync_double_feature_achievement(user_id)
+        # 機能追加前の⭐5作品も数えて補完する
+        sync_five_star_club_achievement(user_id)
+        sync_fan_favorite_achievement(user_id)
 
     unlocked_milestones = get_unlocked_achievements(
         user_id
@@ -623,15 +707,22 @@ def achievements():
 @login_required
 def update_annual_best():
     selected_year = request.form.get("year", type=int)
-    current_year = datetime.now(
-        ZoneInfo("Asia/Tokyo")
-    ).year
+    current_year = now_in_japan().year
 
     if (
         selected_year is None
         or not 1900 <= selected_year <= 2100
     ):
         selected_year = current_year
+
+    demo_redirect = reject_demo_write(
+        "main.achievements",
+        view="best",
+        year=selected_year,
+    )
+
+    if demo_redirect is not None:
+        return demo_redirect
 
     raw_movie_ids = request.form.getlist("movie_ids")
 
@@ -668,15 +759,22 @@ def sync_stats_metadata():
 
     if return_view != "stats":
         return_view = "stats"
-    current_year = datetime.now(
-        ZoneInfo("Asia/Tokyo")
-    ).year
+    current_year = now_in_japan().year
     selected_year = (
         requested_year
         if requested_year is not None
         and 1900 <= requested_year <= 2100
         else current_year
     )
+
+    demo_redirect = reject_demo_write(
+        "main.achievements",
+        view=return_view,
+        year=selected_year,
+    )
+
+    if demo_redirect is not None:
+        return demo_redirect
 
     tmdb_token = current_app.config["TMDB_TOKEN"]
 
@@ -756,9 +854,7 @@ def watch_list():
 
     movies = get_watch_list(g.user["id"])
 
-    today = datetime.now(
-        ZoneInfo("Asia/Tokyo")
-    ).date()
+    today = today_in_japan()
     pickable_movie_ids = set()
 
     for movie in movies:
@@ -782,6 +878,11 @@ def watch_list():
 @main.route("/watch-list/from-candidate", methods=("POST",))
 @login_required
 def create_watch_movie_from_candidate():
+    demo_redirect = reject_demo_write("main.watch_list")
+
+    if demo_redirect is not None:
+        return demo_redirect
+
     title = request.form["title"].strip()
     poster_path = request.form.get("poster_path", "").strip() or None
     release_date = request.form.get("release_date", "").strip() or None
@@ -844,15 +945,18 @@ def watch_to_collection(movie_id):
         "genres": watch_movie["genres"],
         "cast_ids": watch_movie["cast_ids"],
         "cast_names": watch_movie["cast_names"],
-        "watch_date": datetime.now(
-            ZoneInfo("Asia/Tokyo")
-        ).strftime("%Y-%m-%d"),
+        "watch_date": now_in_japan().strftime("%Y-%m-%d"),
         "viewing_method": "theater",
         "rating": "",
         "memory": "",
     }
 
     if request.method == "POST":
+        demo_redirect = reject_demo_write("main.watch_list")
+
+        if demo_redirect is not None:
+            return demo_redirect
+
         title = request.form["title"].strip()
         watch_date = request.form["watch_date"]
         viewing_method = request.form.get(
@@ -973,6 +1077,11 @@ def delete_movie(movie_id):
 )
 @login_required
 def toggle_movie_favorite(movie_id):
+    demo_redirect = reject_demo_write("main.collection")
+
+    if demo_redirect is not None:
+        return demo_redirect
+
     favorite_added = toggle_favorite(
         movie_id,
         g.user["id"],
@@ -1033,6 +1142,11 @@ def edit_movie(movie_id):
         return redirect(url_for("main.collection"))
 
     if request.method == "POST":
+        demo_redirect = reject_demo_write("main.collection")
+
+        if demo_redirect is not None:
+            return demo_redirect
+
         title = request.form["title"].strip()
         watch_date = request.form["watch_date"]
         viewing_method = request.form.get(
@@ -1160,6 +1274,163 @@ def change_password():
 @login_required
 def settings():
     return render_template("settings.html")
+
+
+def backup_json_default(value):
+    """JSONへ保存する日付と日時をISO形式へ変換する。"""
+
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=JAPAN_TIMEZONE)
+
+        return value.astimezone(JAPAN_TIMEZONE).isoformat()
+
+    if isinstance(value, date):
+        return value.isoformat()
+
+    raise TypeError(
+        f"{type(value).__name__} is not JSON serializable"
+    )
+
+
+@main.route("/settings/export")
+@login_required
+def export_backup():
+    """ログイン中のユーザーの映画記録をJSONで書き出す。"""
+
+    from app.db import get_db
+
+    db = get_db()
+    user_id = g.user["id"]
+
+    def fetch_rows(query):
+        return [
+            dict(row)
+            for row in db.execute(
+                query,
+                (user_id,),
+            ).fetchall()
+        ]
+
+    movies = fetch_rows(
+        """
+        SELECT
+            id,
+            title,
+            watch_date,
+            viewing_method,
+            rating,
+            memory,
+            favorite,
+            poster_path,
+            release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
+            cast_ids,
+            cast_names,
+            ticket_number,
+            seat,
+            created_at
+        FROM movies
+        WHERE user_id = %s
+        ORDER BY id
+        """
+    )
+
+    watch_list = fetch_rows(
+        """
+        SELECT
+            id,
+            title,
+            poster_path,
+            release_date,
+            tmdb_id,
+            runtime_minutes,
+            genres,
+            cast_ids,
+            cast_names,
+            created_at
+        FROM watch_list
+        WHERE user_id = %s
+        ORDER BY id
+        """
+    )
+
+    achievements = fetch_rows(
+        """
+        SELECT milestone, unlocked_at
+        FROM achievements
+        WHERE user_id = %s
+        ORDER BY milestone
+        """
+    )
+
+    annual_best = fetch_rows(
+        """
+        SELECT best_year, rank_position, movie_id
+        FROM annual_best
+        WHERE user_id = %s
+        ORDER BY best_year, rank_position
+        """
+    )
+
+    special_table = db.execute(
+        """
+        SELECT to_regclass(
+            'public.special_achievements'
+        ) AS table_name
+        """
+    ).fetchone()
+
+    if special_table["table_name"] is None:
+        special_achievements = []
+    else:
+        special_achievements = fetch_rows(
+            """
+            SELECT achievement_key, unlocked_at
+            FROM special_achievements
+            WHERE user_id = %s
+            ORDER BY unlocked_at, achievement_key
+            """
+        )
+
+    exported_at = now_in_japan()
+    backup = {
+        "format": "cinema-stub-backup",
+        "schema_version": 1,
+        "exported_at": exported_at,
+        "account": {
+            "username": g.user["username"],
+        },
+        "movies": movies,
+        "watch_list": watch_list,
+        "achievements": achievements,
+        "special_achievements": special_achievements,
+        "annual_best": annual_best,
+    }
+
+    payload = json.dumps(
+        backup,
+        ensure_ascii=False,
+        indent=2,
+        default=backup_json_default,
+    ) + "\n"
+
+    filename = (
+        "cinema-stub-backup-"
+        f"{exported_at.strftime('%Y-%m-%d')}.json"
+    )
+    response = current_app.response_class(
+        payload,
+        mimetype="application/json",
+    )
+    response.headers["Content-Disposition"] = (
+        f'attachment; filename="{filename}"'
+    )
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
 
 @main.route("/about")
 @login_required

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"{% block html_attributes %}{% endblock %}>
+<html lang="ja-JP"{% block html_attributes %}{% endblock %}>
 <head>
     <meta charset="UTF-8">
 
@@ -27,15 +27,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
     <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css', v='20260803-15') }}"
+    href="{{ url_for('static', filename='css/style.css', v='20260811-2') }}"
 >
 <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='css/mobile.css', v='20260803-4') }}"
+    href="{{ url_for('static', filename='css/mobile.css', v='20260811-1') }}"
     media="(max-width: 767px)"
 >
     
@@ -83,7 +83,7 @@
 </main>
 
     <script
-        src="{{ url_for('static', filename='js/main.js', v='20260803-6') }}"
+        src="{{ url_for('static', filename='js/main.js', v='20260810-4') }}"
         defer
     ></script>
 </body>

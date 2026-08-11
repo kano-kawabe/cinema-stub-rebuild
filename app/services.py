@@ -295,6 +295,84 @@ def normalize_movie_title(title):
         normalized_title,
     )
 
+
+def search_tmdb_suggestions(title, token, limit=8):
+    """TMDBから入力補完用の軽量な映画候補を取得する。"""
+
+    if not title:
+        return []
+
+    if not token:
+        raise MovieSearchError(
+            "Movie search is not configured."
+        )
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "accept": "application/json",
+    }
+    params = {
+        "query": title,
+        "language": "ja-JP",
+    }
+
+    try:
+        response = requests.get(
+            TMDB_SEARCH_URL,
+            headers=headers,
+            params=params,
+            timeout=6,
+        )
+        response.raise_for_status()
+        results = response.json().get("results", [])
+    except (requests.RequestException, ValueError) as error:
+        raise MovieSearchError(
+            "Movie search could not be completed."
+        ) from error
+
+    normalized_query = normalize_movie_title(title)
+    matching_results = []
+
+    for movie in results:
+        localized_title = normalize_movie_title(
+            movie.get("title", "")
+        )
+        original_title = normalize_movie_title(
+            movie.get("original_title", "")
+        )
+
+        if (
+            normalized_query in localized_title
+            or normalized_query in original_title
+        ):
+            matching_results.append(movie)
+
+    matching_results.sort(
+        key=lambda movie: (
+            not normalize_movie_title(
+                movie.get("title", "")
+            ).startswith(normalized_query),
+            not normalize_movie_title(
+                movie.get("original_title", "")
+            ).startswith(normalized_query),
+            -movie.get("popularity", 0),
+        )
+    )
+
+    safe_limit = max(1, min(int(limit), 8))
+
+    return [
+        {
+            "title": movie.get("title"),
+            "original_title": movie.get("original_title"),
+            "poster_path": movie.get("poster_path"),
+            "release_date": movie.get("release_date"),
+            "tmdb_id": movie.get("id"),
+        }
+        for movie in matching_results[:safe_limit]
+    ]
+
+
 def search_tmdb_movies(title, token):
     """TMDBから映画候補を最大5件取得する。"""
 

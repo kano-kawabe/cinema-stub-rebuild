@@ -31,16 +31,27 @@
         DATE
     </label>
 
-    <input
-        id="watch_date"
-        name="watch_date"
-        type="date"
-        value="{{ request.form.get(
-            'watch_date',
-            movie.watch_date if movie else today.strftime('%Y-%m-%d')
-        ) }}"
-        required
-    >
+    <div class="movie-form__date-input">
+        <input
+            id="watch_date"
+            class="movie-form__date-native"
+            name="watch_date"
+            type="date"
+            lang="ja-JP"
+            value="{{ request.form.get(
+                'watch_date',
+                movie.watch_date if movie else today.strftime('%Y-%m-%d')
+            ) }}"
+            data-date-input
+            required
+        >
+
+        <span
+            class="movie-form__date-display"
+            data-date-display
+            aria-hidden="true"
+        ></span>
+    </div>
 </div>
 
 {% set current_viewing_method = request.form.get(

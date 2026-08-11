@@ -88,6 +88,9 @@ Login | Cinema Stub
 
         <p class="demo-login__note">
             No username or password required
+            {% if config["DEMO_READ_ONLY"] %}
+                · READ ONLY
+            {% endif %}
         </p>
         {% endif %}
 

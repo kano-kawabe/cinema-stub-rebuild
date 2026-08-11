@@ -6,6 +6,34 @@ const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
+document.querySelectorAll("[data-date-input]").forEach((input) => {
+    const display = input.parentElement?.querySelector(
+        "[data-date-display]"
+    );
+
+    if (!display) {
+        return;
+    }
+
+    input.parentElement.classList.add("has-custom-date-display");
+
+    const updateDateDisplay = () => {
+        const [year, month, day] = input.value.split("-");
+        const hasCompleteDate = Boolean(year && month && day);
+
+        display.textContent = hasCompleteDate
+            ? `${year}/${month}/${day}`
+            : "YYYY/MM/DD";
+
+        display.classList.toggle("is-empty", !hasCompleteDate);
+    };
+
+    input.addEventListener("input", updateDateDisplay);
+    input.addEventListener("change", updateDateDisplay);
+
+    updateDateDisplay();
+});
+
 // Announce server-rendered notifications after the live regions exist.
 const announceFlashMessages = () => {
     const statusAnnouncer = document.querySelector(
@@ -1445,6 +1473,7 @@ const autocompleteResults =
     document.getElementById("watch-autocomplete-results");
 
 let autocompleteController = null;
+let autocompleteTimer = null;
 
 const normalizeMovieTitle = (text) => {
     return String(text || "")
@@ -1456,6 +1485,14 @@ const normalizeMovieTitle = (text) => {
 if (titleInput && autocompleteResults) {
 
     const closeAutocomplete = () => {
+        window.clearTimeout(autocompleteTimer);
+        autocompleteTimer = null;
+
+        if (autocompleteController) {
+            autocompleteController.abort();
+            autocompleteController = null;
+        }
+
         autocompleteResults.replaceChildren();
         autocompleteResults.style.display = "none";
         titleInput.setAttribute("aria-expanded", "false");
@@ -1472,12 +1509,15 @@ if (titleInput && autocompleteResults) {
         titleInput.focus();
     };
 
-    titleInput.addEventListener("input", async () => {
+    titleInput.addEventListener("input", () => {
 
         const keyword = titleInput.value.trim();
 
+        window.clearTimeout(autocompleteTimer);
+
         if (autocompleteController) {
             autocompleteController.abort();
+            autocompleteController = null;
         }
 
         if (keyword.length < 2) {
@@ -1485,110 +1525,120 @@ if (titleInput && autocompleteResults) {
             return;
         }
 
-        autocompleteController = new AbortController();
+        autocompleteTimer = window.setTimeout(async () => {
+            autocompleteTimer = null;
 
-        try {
-            const response = await fetch(
-                `/movies/autocomplete?q=${encodeURIComponent(keyword)}`,
-                {
-                    signal: autocompleteController.signal
-                }
-            );
+            const requestController = new AbortController();
+            autocompleteController = requestController;
 
-            if (!response.ok) {
-                throw new Error("映画候補を取得できませんでした。");
-            }
-
-            const movies = await response.json();
-
-            const currentKeyword = titleInput.value.trim();
-
-            if (currentKeyword !== keyword) {
-                return;
-            }
-
-            const normalizedKeyword =
-                normalizeMovieTitle(currentKeyword);
-
-            const filteredMovies = movies.filter((movie) => {
-                const title =
-                    normalizeMovieTitle(movie.title);
-
-                const originalTitle =
-                    normalizeMovieTitle(movie.original_title);
-
-                return (
-                    title.includes(normalizedKeyword) ||
-                    originalTitle.includes(normalizedKeyword)
+            try {
+                const response = await fetch(
+                    `/movies/autocomplete?q=${encodeURIComponent(keyword)}`,
+                    {
+                        signal: requestController.signal
+                    }
                 );
-            });
 
-            autocompleteResults.replaceChildren();
+                if (!response.ok) {
+                    throw new Error("映画候補を取得できませんでした。");
+                }
 
-            filteredMovies.forEach((movie, index) => {
+                const movies = await response.json();
 
-                const item = document.createElement("button");
+                const currentKeyword = titleInput.value.trim();
 
-                item.className = "autocomplete-item";
-                item.type = "button";
-                item.id = `movie-suggestion-${index}`;
-                item.setAttribute("role", "option");
-                item.textContent = movie.title;
+                if (currentKeyword !== keyword) {
+                    return;
+                }
 
-                item.addEventListener("click", () => {
-                    selectAutocompleteMovie(movie);
-                });
+                const normalizedKeyword =
+                    normalizeMovieTitle(currentKeyword);
 
-                item.addEventListener("keydown", (event) => {
-                    const items = Array.from(
-                        autocompleteResults.querySelectorAll(
-                            ".autocomplete-item"
-                        )
+                const filteredMovies = movies.filter((movie) => {
+                    const title =
+                        normalizeMovieTitle(movie.title);
+
+                    const originalTitle =
+                        normalizeMovieTitle(movie.original_title);
+
+                    return (
+                        title.includes(normalizedKeyword) ||
+                        originalTitle.includes(normalizedKeyword)
                     );
-
-                    const itemIndex = items.indexOf(item);
-
-                    if (event.key === "ArrowDown") {
-                        event.preventDefault();
-                        items[itemIndex + 1]?.focus();
-                    }
-
-                    if (event.key === "ArrowUp") {
-                        event.preventDefault();
-
-                        if (itemIndex === 0) {
-                            titleInput.focus();
-                        } else {
-                            items[itemIndex - 1]?.focus();
-                        }
-                    }
-
-                    if (event.key === "Escape") {
-                        event.preventDefault();
-                        closeAutocomplete();
-                        titleInput.focus();
-                    }
                 });
 
-                autocompleteResults.appendChild(item);
+                autocompleteResults.replaceChildren();
 
-            });
+                filteredMovies.forEach((movie, index) => {
 
-            if (filteredMovies.length > 0) {
-                openAutocomplete();
-            } else {
+                    const item = document.createElement("button");
+
+                    item.className = "autocomplete-item";
+                    item.type = "button";
+                    item.id = `movie-suggestion-${index}`;
+                    item.setAttribute("role", "option");
+                    item.textContent = movie.title;
+
+                    item.addEventListener("click", () => {
+                        selectAutocompleteMovie(movie);
+                    });
+
+                    item.addEventListener("keydown", (event) => {
+                        const items = Array.from(
+                            autocompleteResults.querySelectorAll(
+                                ".autocomplete-item"
+                            )
+                        );
+
+                        const itemIndex = items.indexOf(item);
+
+                        if (event.key === "ArrowDown") {
+                            event.preventDefault();
+                            items[itemIndex + 1]?.focus();
+                        }
+
+                        if (event.key === "ArrowUp") {
+                            event.preventDefault();
+
+                            if (itemIndex === 0) {
+                                titleInput.focus();
+                            } else {
+                                items[itemIndex - 1]?.focus();
+                            }
+                        }
+
+                        if (event.key === "Escape") {
+                            event.preventDefault();
+                            closeAutocomplete();
+                            titleInput.focus();
+                        }
+                    });
+
+                    autocompleteResults.appendChild(item);
+
+                });
+
+                if (filteredMovies.length > 0) {
+                    openAutocomplete();
+                } else {
+                    closeAutocomplete();
+                }
+
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    return;
+                }
+
+                console.error(error);
+
                 closeAutocomplete();
+            } finally {
+                if (autocompleteController === requestController) {
+                    autocompleteController = null;
+                }
             }
 
-        } catch (error) {
-            if (error.name === "AbortError") {
-                return;
-            }
-
-            console.error(error);
-
-            closeAutocomplete();
-        }
+        }, 300);
 
     });
 
