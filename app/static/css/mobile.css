@@ -2130,11 +2130,3 @@ body.page-lock-scroll .start-card--watch-list {
 .random-pick-dialog__details h2 {
     font-size: 16px;
 }
-
-/* Keep the top navigation in the ticket-label typeface. */
-.top-nav__link,
-.top-nav__settings,
-.start-card--issue .top-nav__settings::after {
-    font-family: "Oswald", sans-serif;
-    font-weight: 500;
-}
