@@ -194,10 +194,6 @@ def reject_demo_write(endpoint, **url_values):
 
     return redirect(url_for(endpoint, **url_values))
 
-@main.route("/register")
-def register():
-    return render_template("register.html")
-
 @main.route("/login", methods=("GET", "POST"))
 def login():
     if request.method == "POST":

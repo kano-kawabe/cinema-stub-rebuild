@@ -9363,166 +9363,6 @@ body:has(.anniversary-memory)::before {
 }
 
 /* ========================================
-   REGISTER - invitation ticket
-======================================== */
-
-.start-card--register .register-form {
-    position: relative;
-
-    width: min(100%, 380px);
-    padding: 22px 20px 18px;
-
-    background: #fffdf8;
-    border: 1px solid #25211e;
-    border-radius: 12px;
-}
-
-/* 半券の切り欠き */
-.start-card--register .register-form::before,
-.start-card--register .register-form::after {
-    content: "";
-
-    position: absolute;
-    top: 55%;
-
-    width: 16px;
-    height: 16px;
-
-    background: var(--color-paper);
-    border: 1px solid #25211e;
-    border-radius: 50%;
-}
-
-.start-card--register .register-form::before {
-    left: -9px;
-}
-
-.start-card--register .register-form::after {
-    right: -9px;
-}
-
-.register-form__ticket-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-}
-
-.register-form__eyebrow {
-    margin: 0 0 4px;
-
-    color: #9b7426;
-
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: .2em;
-}
-
-.register-form__heading {
-    margin: 0;
-
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: .08em;
-}
-
-.register-form__badge {
-    flex: 0 0 auto;
-
-    padding: 5px 8px;
-
-    color: #9b7426;
-    border: 1px dashed #9b7426;
-    border-radius: 999px;
-
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: .1em;
-
-    transform: rotate(3deg);
-}
-
-.register-form__divider {
-    margin: 13px 0 16px;
-
-    border-top: 1px dashed #b98d3b;
-}
-
-.start-card--register
-.register-form .movie-form__group {
-    gap: 6px;
-    margin-bottom: 13px;
-}
-
-.start-card--register
-.register-form .movie-form__group label {
-    font-size: 10px;
-}
-
-.start-card--register
-.register-form .movie-form__group input {
-    min-height: 42px;
-    padding: 8px 10px;
-}
-
-/* 招待コードだけ別の小さな券 */
-.start-card--register
-.register-form .movie-form__group:last-of-type {
-    margin-top: 3px;
-    padding: 11px;
-
-    background: #f7efdf;
-    border: 1px dashed #b98d3b;
-    border-radius: 8px;
-}
-
-.start-card--register
-.register-form .movie-form__group:last-of-type input {
-    background: #fffdf8;
-}
-
-.start-card--register
-.register-form .movie-form__submit {
-    min-height: 46px;
-    margin-top: 16px;
-}
-
-.start-card--register
-.register-form .movie-form__submit:disabled {
-    opacity: 1;
-    cursor: not-allowed;
-}
-
-.register-form__notice {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-
-    margin: 11px 0 0;
-
-    color: #756b60;
-
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: .1em;
-}
-
-.register-form__notice span {
-    width: 7px;
-    height: 7px;
-
-    background: #9b7426;
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 2px rgba(155, 116, 38, .16);
-}
-
-.start-card--register .movie-form__back {
-    margin-top: 16px;
-}
-
-/* ========================================
    WATCHED AT selector
 ======================================== */
 
@@ -9878,8 +9718,7 @@ body:has(.anniversary-memory)::before {
 }
 
 .about-content__tmdb-notice,
-.about-content__copyright,
-.register-form__notice{
+.about-content__copyright{
     font-size: var(--font-micro);
 }
 
@@ -9891,7 +9730,6 @@ body:has(.anniversary-memory)::before {
 .collection-search__input,
 .watch-card,
 .achievement-sticker,
-.register-form,
 .settings-control {
     border-width: var(--line-thin);
 }
