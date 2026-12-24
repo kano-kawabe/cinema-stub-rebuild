@@ -6662,12 +6662,12 @@ body:has(.start-card--achievements) {
 /* Stamp book / stats switch */
 
 .archive-tabs {
-    width: min(100%, 320px);
+    width: min(100%, 260px);
     margin: 18px auto 0;
     padding: 3px;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
 
     background: #eee4d6;
     border: 1px solid rgba(37, 33, 30, 0.28);
@@ -6710,8 +6710,8 @@ body:has(.start-card--achievements) {
 
 .stats-summary__ticket {
     min-width: 0;
-    min-height: 92px;
-    padding: 12px 7px 10px;
+    min-height: 72px;
+    padding: 10px 7px 8px;
 
     display: flex;
     flex-direction: column;
@@ -6742,7 +6742,7 @@ body:has(.start-card--achievements) {
 
     color: #25211e;
     font-family: "Oswald", sans-serif;
-    font-size: 25px;
+    font-size: 22px;
     line-height: 0.9;
 }
 
@@ -6766,7 +6766,7 @@ body:has(.start-card--achievements) {
 
 .stats-panel {
     min-width: 0;
-    padding: 16px 14px 14px;
+    padding: 13px 14px 12px;
 
     background: #fffdf8;
     border: 1px solid #25211e;
@@ -6774,7 +6774,7 @@ body:has(.start-card--achievements) {
 }
 
 .stats-panel__header {
-    min-height: 38px;
+    min-height: 30px;
 
     display: flex;
     align-items: flex-start;
@@ -6860,7 +6860,7 @@ body:has(.start-card--achievements) {
 .stats-chart__plot {
     position: relative;
 
-    height: 190px;
+    height: 132px;
 
     display: grid;
     align-items: stretch;
@@ -7036,7 +7036,7 @@ body:has(.start-card--achievements) {
     margin-top: 18px;
 
     display: grid;
-    gap: 11px;
+    gap: 8px;
 }
 
 .genre-row {
@@ -7126,7 +7126,7 @@ body:has(.start-card--achievements) {
 
 .frequent-face {
     min-width: 0;
-    padding: 10px 0;
+    padding: 7px 0;
 
     display: grid;
     grid-template-columns: 28px minmax(0, 1fr) auto;
@@ -7245,7 +7245,7 @@ body:has(.start-card--achievements) {
     }
 
     .stats-summary__ticket {
-        min-height: 104px;
+        min-height: 84px;
     }
 
     .stats-panels {
@@ -7267,7 +7267,8 @@ body:has(.start-card--achievements) {
         grid-column: 1 / -1;
     }
 
-    .stats-panel--faces {
+    .stats-panel--faces,
+    .stats-panel--best {
         grid-column: 1 / -1;
     }
 
@@ -12181,4 +12182,178 @@ html.is-keyboard-navigation
 .start-card--watch-list .watch-list-tools .movie-form--watch-list {
     width: auto;
     margin: 0;
+}
+
+/* ==================================================
+   STAMP BOOK - My Best Film
+================================================== */
+
+.my-best__seal {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #8f3f46;
+    background: #fffaf0;
+    border: 3px double currentColor;
+    border-radius: 50%;
+    outline: 1px dashed rgba(168, 124, 37, 0.72);
+    outline-offset: -6px;
+
+    font-family: "Oswald", sans-serif;
+    line-height: 1;
+    transform: rotate(-5deg);
+}
+
+.my-best__seal span {
+    color: #a87c25;
+    font-size: 13px;
+}
+
+.my-best__seal small {
+    margin-top: 2px;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.my-best__film {
+    margin-top: 12px;
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+
+    text-align: left;
+    background: #fffaf0;
+    border: 1px solid rgba(155, 116, 38, 0.72);
+    border-radius: 10px;
+    box-shadow: inset 3px 0 0 #a87c25;
+}
+
+.my-best__poster {
+    width: 52px;
+    height: 74px;
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+
+    color: #9c9184;
+    background: #eee4d6;
+    border-radius: 5px;
+}
+
+.my-best__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-best__poster span {
+    font-family: "Oswald", sans-serif;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+}
+
+.my-best__details {
+    min-width: 0;
+}
+
+.my-best__details h3 {
+    margin: 0;
+
+    color: #25211e;
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.my-best__details p {
+    margin: 6px 0 0;
+
+    color: #8a6a2a;
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.07em;
+}
+
+.my-best__details .my-best__rating {
+    color: #8f3f46;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.my-best__empty {
+    margin: 12px 0 0;
+    padding: 18px 12px;
+
+    color: #756b60;
+    background: #faf5ed;
+    border: 1px dashed rgba(143, 63, 70, 0.5);
+    border-radius: 10px;
+
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.my-best__form {
+    margin-top: 11px;
+    text-align: left;
+}
+
+.my-best__form label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #8f3f46;
+    font-family: "Oswald", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.my-best__picker-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 6px;
+}
+
+.my-best__picker-row select,
+.my-best__picker-row button {
+    min-width: 0;
+    min-height: 36px;
+
+    border-radius: 7px;
+    font-family: "Oswald", sans-serif;
+    font-size: 9px;
+}
+
+.my-best__picker-row select {
+    width: 100%;
+    padding: 0 9px;
+
+    color: #4d453e;
+    background: #fffdf8;
+    border: 1px solid rgba(95, 86, 74, 0.48);
+}
+
+.my-best__picker-row button {
+    padding: 0;
+
+    color: #fffdf8;
+    background: #8f3f46;
+    border: 1px solid #8f3f46;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
 }

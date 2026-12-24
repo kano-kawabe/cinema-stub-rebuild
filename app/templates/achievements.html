@@ -3,8 +3,6 @@
 {% block title %}
 {% if active_view == "stats" %}
 Viewing Stats
-{% elif active_view == "best" %}
-Year's Best
 {% else %}
 My Stamp Book
 {% endif %}
@@ -30,8 +28,6 @@ My Stamp Book
             <p class="cinema-logo__page">
                 {% if active_view == "stats" %}
                     VIEWING STATS
-                {% elif active_view == "best" %}
-                    YEAR'S BEST
                 {% else %}
                     STAMP BOOK
                 {% endif %}
@@ -70,19 +66,6 @@ My Stamp Book
             {% endif %}
         >
             STATS
-        </a>
-        <a
-            class="archive-tabs__link{% if active_view == 'best' %} archive-tabs__link--active{% endif %}"
-            href="{{ url_for(
-                'main.achievements',
-                view='best',
-                year=stats['selected_year']
-            ) }}"
-            {% if active_view == "best" %}
-                aria-current="page"
-            {% endif %}
-        >
-            BEST 5
         </a>
     </nav>
 
@@ -245,10 +228,6 @@ My Stamp Book
         })();
     </script>
 
-    {% elif active_view == "best" %}
-
-        {% include "components/year_best.html" %}
-
     {% else %}
 
     <div class="viewing-stats">
@@ -368,9 +347,6 @@ My Stamp Book
                         </h2>
                     </div>
 
-                    <p class="stats-panel__total">
-                        {{ stats["all_time_count"] }} TOTAL
-                    </p>
                 </header>
 
                 <div
@@ -609,6 +585,8 @@ My Stamp Book
                     </p>
                 {% endif %}
             </section>
+
+            {% include "components/year_best.html" %}
         </div>
     </div>
 

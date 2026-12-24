@@ -641,11 +641,9 @@ def achievements():
     active_view = request.args.get("view", "stamps")
     legacy_book_view = request.args.get("book")
 
-    if active_view == "faces":
+    if active_view in {"faces", "best"} or legacy_book_view == "best":
         active_view = "stats"
-    elif active_view == "stamps" and legacy_book_view == "best":
-        active_view = "best"
-    elif active_view not in {"stamps", "stats", "best"}:
+    elif active_view not in {"stamps", "stats"}:
         active_view = "stamps"
 
     current_year = now_in_japan().year
@@ -717,7 +715,7 @@ def update_annual_best():
 
     demo_redirect = reject_demo_write(
         "main.achievements",
-        view="best",
+        view="stats",
         year=selected_year,
     )
 
@@ -725,27 +723,42 @@ def update_annual_best():
         return demo_redirect
 
     raw_movie_ids = request.form.getlist("movie_ids")
+    raw_best_movie_id = request.form.get("best_movie_id")
 
     try:
-        movie_ids = [
-            int(movie_id)
-            for movie_id in raw_movie_ids
-            if movie_id
-        ]
+        if raw_best_movie_id:
+            best_movie_id = int(raw_best_movie_id)
+            existing_best = get_annual_best(
+                g.user["id"],
+                selected_year,
+            )
+            # MY BEST FILMを変えても、旧BEST 5の2位以下は消さない。
+            preserved_ids = [
+                movie["id"]
+                for movie in existing_best[1:]
+                if movie["id"] != best_movie_id
+            ]
+            movie_ids = [best_movie_id, *preserved_ids][:5]
+        else:
+            movie_ids = [
+                int(movie_id)
+                for movie_id in raw_movie_ids
+                if movie_id
+            ]
         save_annual_best(
             g.user["id"],
             selected_year,
             movie_ids,
         )
     except (TypeError, ValueError):
-        flash("YEAR'S BEST COULD NOT BE SAVED", "error")
+        flash("MY BEST FILM COULD NOT BE SAVED", "error")
     else:
-        flash("YEAR'S BEST SAVED", "success")
+        flash("MY BEST FILM SAVED", "success")
 
     return redirect(
         url_for(
             "main.achievements",
-            view="best",
+            view="stats",
             year=selected_year,
         )
     )
