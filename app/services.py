@@ -1,4 +1,5 @@
 import random
+import uuid
 
 from concurrent.futures import ThreadPoolExecutor
 
@@ -501,14 +502,9 @@ def save_movie(
 
     db = get_db()
 
-    next_movie_id = db.execute(
-        """
-        SELECT COALESCE(MAX(id), 0) + 1 AS next_id
-        FROM movies
-        """
-    ).fetchone()["next_id"]
-
-    ticket_number = create_ticket_number(next_movie_id)
+    # 半券番号は、保存で確定したIDから作る。
+    # INSERTとUPDATEは同じトランザクションで、最後にまとめてcommitする。
+    placeholder_ticket_number = f"PENDING-{uuid.uuid4().hex}"
     seat = create_seat()
 
     saved_movie = db.execute(
@@ -543,7 +539,7 @@ def save_movie(
             viewing_method,
             rating,
             memory,
-            ticket_number,
+            placeholder_ticket_number,
             seat,
             poster_path,
             release_date,
@@ -554,6 +550,20 @@ def save_movie(
             cast_names or [],
         ),
     ).fetchone()
+
+    ticket_number = create_ticket_number(saved_movie["id"])
+
+    db.execute(
+        """
+        UPDATE movies
+        SET ticket_number = %s
+        WHERE id = %s
+        """,
+        (
+            ticket_number,
+            saved_movie["id"],
+        ),
+    )
 
     db.commit()
 
@@ -1623,5 +1633,3 @@ def save_watch_movie(
     )
 
     db.commit()
-
-
