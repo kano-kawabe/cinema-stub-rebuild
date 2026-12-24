@@ -89,27 +89,6 @@ body {
     letter-spacing: 0.02em;
 }
 
-.empty-state-message {
-    color: #756b60;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1.5;
-    text-transform: uppercase;
-}
-
-.start-card__status {
-    display: inline-block;
-    margin: 0;
-    padding: 12px 18px;
-    color: #ffffff;
-    background: var(--color-accent);
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-}
-
 .start-card ul {
     margin: 24px 0 0;
     padding: 0;
@@ -219,14 +198,6 @@ body {
     margin: 0 0 36px;
     font-size: 22px;
     font-weight: 700;
-}
-
-
-.movie-card__seat {
-    margin: 28px 0 20px;
-    text-align: right;
-    font-size: 14px;
-    letter-spacing: 0.05em;
 }
 
 .movie-card__date {
@@ -2725,32 +2696,6 @@ body {
     max-width: 1100px;
 }
 
-.tmdb-logo {
-    position: absolute;
-
-    left: 18px;
-    bottom: 38px;
-    right: auto;
-
-    width: 72px;
-    height: auto;
-
-    display: block;
-
-    transform: rotate(-10deg);
-}
-
-.tmdb-link {
-    color: inherit;
-    text-decoration: none;
-
-    transition: opacity 0.2s ease;
-}
-
-.tmdb-link:hover {
-    opacity: 0.7;
-}
-
 /* =========================
    Movie Candidates
 ========================= */
@@ -2845,32 +2790,8 @@ body {
     margin: 4px auto 0;
 }
 
-/* シンプルなボタン */
-.movie-candidates__back {
-    display: block;
-
-    width: fit-content;
-
-    margin: 0 0 24px;
-
-    color: #756d62;
-
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
-}
-
 .start-card--candidates {
     text-align: left;
-}
-
-.movie-candidates__back:hover {
-    color: #8f3f46;
-    transform: translateX(-2px);
 }
 
 .movie-form__back {
@@ -3062,31 +2983,9 @@ body {
     line-height: 1.35;
 }
 
-/* =========================
-   Movie Candidate Colors
-========================= */
-
-/* BACK */
-.start-card--candidates .movie-candidates__back {
-    color: rgba(37, 33, 30, 0.72);
-}
-
-.start-card--candidates .movie-candidates__back:hover {
-    color: #9d3e49;
-}
-
 /* 公開日・上映時間 */
 .start-card--candidates .movie-candidate__year {
     color: rgba(37, 33, 30, 0.58);
-}
-
-/* ページ位置 */
-.start-card--candidates .movie-candidate-indicator__dot {
-    background: rgba(37, 33, 30, 0.20);
-}
-
-.start-card--candidates .movie-candidate-indicator__dot.is-active {
-    background: #25211e;
 }
 
 /* SELECTEDスタンプ */
@@ -3156,79 +3055,6 @@ body {
             rotate(-8deg)
             scale(1);
     }
-}
-
-.movie-candidates__eyebrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.movie-candidates__eyebrow::before,
-.movie-candidates__eyebrow::after {
-    content: "";
-    width: 20px;
-    height: 1px;
-    background: rgba(139, 115, 85, 0.45);
-}
-.movie-suggestions {
-    display: none;
-
-    margin-top: 8px;
-
-    width: 100%;
-
-    background: #f8f2e8;
-
-    border: 2px solid #2b2b2b;
-    border-radius: 12px;
-
-    overflow: hidden;
-
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-}
-
-.movie-suggestions__item {
-    display: block;
-    width: 100%;
-    padding: 12px 14px;
-
-    border: 0;
-    border-bottom: 1px dashed rgba(43, 43, 43, 0.35);
-
-    background: transparent;
-    color: #2b2b2b;
-
-    font: inherit;
-    text-align: left;
-
-    cursor: pointer;
-}
-
-.movie-suggestions__item:last-child {
-    border-bottom: 0;
-}
-
-.movie-suggestions__item {
-    display: block;
-    width: 100%;
-    padding: 12px 14px;
-
-    border: 0;
-    border-bottom: 1px dashed rgba(43, 43, 43, 0.35);
-
-    background: transparent;
-    color: #2b2b2b;
-
-    font: inherit;
-    text-align: left;
-
-    cursor: pointer;
-}
-
-.movie-suggestions__item:last-child {
-    border-bottom: 0;
 }
 
 /* =========================
@@ -4193,7 +4019,6 @@ input[type="submit"] {
 .movie-card__actions a,
 .movie-card__actions button,
 .top-nav__link,
-.movie-candidates__back,
 .movie-form__back {
     transition:
         color 0.15s ease,
@@ -4210,7 +4035,6 @@ input[type="submit"] {
 .movie-card__actions a:active,
 .movie-card__actions button:active,
 .top-nav__link:active,
-.movie-candidates__back:active,
 .movie-form__back:active {
     transform: translateY(1px) scale(0.98);
 }
@@ -4226,7 +4050,6 @@ input[type="submit"] {
 .movie-card__actions a:active,
 .movie-card__actions button:active,
 .top-nav__link:active,
-.movie-candidates__back:active,
 .movie-form__back:active,
 .watch-card__delete:active {
     color: #8f3f46;
@@ -6057,10 +5880,6 @@ body:has(.start-card--achievements) {
     padding-bottom: 16px;
 }
 
-.stats-panels--faces {
-    margin-top: 0;
-}
-
 .frequent-faces {
     margin-top: 12px;
 }
@@ -6195,11 +6014,6 @@ body:has(.start-card--achievements) {
         gap: 16px;
     }
 
-    .stats-panels--faces {
-        margin-top: 0;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .stats-panel {
         padding: 20px 18px 17px;
     }
@@ -6217,54 +6031,6 @@ body:has(.start-card--achievements) {
     .frequent-faces {
         max-width: 680px;
     }
-}
-
-/* CSS trophy */
-
-.achievement-trophy {
-    position: relative;
-
-    width: 38px;
-    height: 28px;
-    flex: 0 0 auto;
-
-    display: block;
-
-    color: #9b7426;
-    background: currentColor;
-    border-radius: 3px 3px 18px 18px;
-}
-
-.achievement-trophy::before {
-    content: "";
-
-    position: absolute;
-    z-index: -1;
-    top: 3px;
-    left: -8px;
-
-    width: 54px;
-    height: 17px;
-
-    border: 4px solid currentColor;
-    border-radius: 12px;
-}
-
-.achievement-trophy::after {
-    content: "";
-
-    position: absolute;
-    top: 25px;
-    left: 4px;
-
-    width: 30px;
-    height: 21px;
-
-    background:
-        linear-gradient(currentColor, currentColor)
-        center top / 5px 15px no-repeat,
-        linear-gradient(currentColor, currentColor)
-        center bottom / 28px 5px no-repeat;
 }
 
 /* Sticker grid */
@@ -6618,12 +6384,6 @@ body:has(.start-card--achievements) {
     font-size: 11px;
 }
 
-.achievement-sticker__text {
-    min-width: 0;
-    width: 100%;
-    margin-top: 6px;
-}
-
 .achievement-sticker__name {
     min-height: 25px;
     margin: 6px 0 0;
@@ -6632,31 +6392,6 @@ body:has(.start-card--achievements) {
     line-height: 1.25;
     letter-spacing: 0.04em;
     text-align: center;
-}
-
-.achievement-sticker__description {
-    min-height: 32px;
-    margin: 7px 0 0;
-
-    color: #756b60;
-
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.achievement-sticker__status {
-    width: fit-content;
-
-    margin: 10px auto 0;
-    padding: 3px 8px;
-
-    color: #fffdf8;
-    background: #a64d50;
-    border-radius: 999px;
-
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
 }
 
 /* Locked sticker */
@@ -6687,16 +6422,8 @@ body:has(.start-card--achievements) {
 }
 
 .achievement-sticker--locked
-.achievement-sticker__name,
-.achievement-sticker--locked
-.achievement-sticker__description {
+.achievement-sticker__name{
     color: #aaa094;
-}
-
-.achievement-sticker--locked
-.achievement-sticker__status {
-    color: #8f867a;
-    background: #e4dbce;
 }
 
 /* Back link */
@@ -6713,94 +6440,6 @@ body:has(.start-card--achievements) {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-decoration: none;
-}
-
-/* Collection stamp-book link */
-
-.start-card--collection
-.achievement-trophy-link {
-    position: relative;
-
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #9b7426;
-    background: #fffdf8;
-
-    border: 1px solid #9b7426;
-    border-radius: 50%;
-    outline: 1px dashed #b9a98e;
-    outline-offset: 2px;
-
-    text-decoration: none;
-
-    -webkit-tap-highlight-color: rgba(155, 116, 38, 0.08);
-    touch-action: manipulation;
-}
-
-.start-card--collection
-.achievement-trophy-link::after {
-    content: "★";
-
-    position: absolute;
-    top: -6px;
-    right: -4px;
-
-    padding: 1px;
-
-    color: #a64d50;
-    background: var(--color-paper);
-
-    font-size: 8px;
-    line-height: 1;
-}
-
-/* Collectionでは小さなトロフィーにする */
-
-.start-card--collection
-.achievement-trophy-link
-.achievement-trophy {
-    top: -4px;
-
-    width: 22px;
-    height: 16px;
-
-    border-radius: 2px 2px 10px 10px;
-}
-
-/* 取っ手は付けず、すっきりした形にする */
-
-.start-card--collection
-.achievement-trophy-link
-.achievement-trophy::before {
-    display: none;
-}
-
-.start-card--collection
-.achievement-trophy-link
-.achievement-trophy::after {
-    top: 14px;
-    left: 2px;
-
-    width: 18px;
-    height: 14px;
-
-    background:
-        linear-gradient(currentColor, currentColor)
-        center top / 3px 10px no-repeat,
-        linear-gradient(currentColor, currentColor)
-        center bottom / 16px 3px no-repeat;
-}
-
-.start-card--collection
-.achievement-trophy-link:active {
-    top: 1px;
-    opacity: 0.7;
 }
 
 /* Slim projector logo */
@@ -6821,38 +6460,6 @@ body:has(.start-card--achievements) {
 
 .cinema-logo__beam {
     padding-left: 12px;
-}
-
-/* Monochrome trophy link */
-
-.start-card--collection
-.achievement-trophy-link {
-    color: #25211e;
-    background: #fffdf8;
-
-    border-color: #25211e;
-    outline: none;
-}
-
-.start-card--collection
-.achievement-trophy-link
-.achievement-trophy {
-    color: #8a6a2a;
-    background: #8a6a2a;
-
-    border: 1.5px solid currentColor;
-}
-
-/* ==================================================
-   Special Achievement - Trophy Pop
-================================================== */
-
-.achievement-trophy-link--unlocked {
-    animation:
-        trophy-unlock-pop
-        900ms
-        cubic-bezier(0.2, 0.9, 0.3, 1.2)
-        both;
 }
 
 .trophy-unlock-effect {
@@ -6989,9 +6596,6 @@ body:has(.start-card--achievements) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .achievement-trophy-link--unlocked {
-        animation: none;
-    }
 
     .trophy-unlock-effect__star {
         display: none;
@@ -7890,54 +7494,6 @@ body:has(.start-card--achievements) {
     content: none !important;
 }
 
-/* CSSで作るトロフィー */
-.top-nav__stamp-icon {
-    position: relative;
-
-    width: 24px;
-    height: 10px;
-    margin-bottom: 9px;
-
-    display: block;
-
-    color: #b8871c;
-
-    border: 2px solid currentColor;
-    border-top: 0;
-    border-radius: 0 0 9px 9px;
-}
-
-.top-nav__stamp-icon::before {
-    content: "";
-
-    position: absolute;
-    left: 4px;
-    top: -2px;
-
-    width: 12px;
-    height: 10px;
-
-    background: currentColor;
-    border-radius: 2px 2px 7px 7px;
-}
-
-.top-nav__stamp-icon::after {
-    content: "";
-
-    position: absolute;
-    left: 5px;
-    top: 9px;
-
-    width: 10px;
-    height: 10px;
-
-    background:
-        linear-gradient(currentColor, currentColor)
-        center top / 2px 7px no-repeat,
-        linear-gradient(currentColor, currentColor)
-        center bottom / 10px 2px no-repeat;
-}
-
 /* ISSUE TICKET */
 .start-card:not(.start-card--issue)
 .top-nav__link:nth-of-type(1)::before {
@@ -7972,9 +7528,7 @@ body:has(.start-card--achievements) {
 }
 
 .start-card--about
-.top-nav__link:nth-of-type(2)::before,
-.start-card--about
-.top-nav__stamp-icon {
+.top-nav__link:nth-of-type(2)::before{
     color: #d2a96c;
 }
 
@@ -8056,16 +7610,6 @@ body:has(.start-card--achievements) {
     opacity: 0.45;
 }
 
-/* 鉛筆のペン先を本体にぴったり接続 */
-.movie-card__edit-icon::before {
-    top: -1.5px;
-    right: -4px;
-
-    border-top-width: 4px;
-    border-bottom-width: 4px;
-    border-left-width: 4px;
-}
-
 /* ========================================
    Top navigation：固定CSS線画アイコン
 ======================================== */
@@ -8111,13 +7655,6 @@ body:has(.start-card--achievements) {
     --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%221%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M9.33%204v16M14.67%204v16M4%209.33h16M4%2014.67h16%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
 }
 
-/* ハート */
-.top-nav__icon--heart {
-    color: #b24e61;
-
-    --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78L12%2021.23l8.84-8.84a5.5%205.5%200%200%200%200-7.78Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
-}
-
 /* トロフィー */
 .top-nav__icon--trophy {
     color: #b8871c;
@@ -8133,10 +7670,6 @@ body:has(.start-card--achievements) {
 .start-card--about .top-nav__icon--collection,
 .start-card--about .top-nav__icon--trophy {
     color: #d2a96c;
-}
-
-.start-card--about .top-nav__icon--heart {
-    color: #df8492;
 }
 
 /* ========================================
@@ -8865,19 +8398,6 @@ body:has(.start-card--achievements) {
     transform: scale(.8);
   }
 
-  .start-card--achievements .achievement-sticker__text {
-    margin-top: 7px;
-  }
-
-  .start-card--achievements .achievement-sticker__description {
-    min-height: 30px;
-    margin-top: 5px;
-  }
-
-  .start-card--achievements .achievement-sticker__status {
-    margin-top: 8px;
-  }
-
   /* 以前の「最後の奇数カードを半幅で中央」の解除 */
   .start-card--achievements
   .achievement-sticker:last-child:nth-child(odd) {
@@ -9272,10 +8792,6 @@ body:has(.start-card--achievements) {
 /* 解除済みスタンプをアンティークゴールドに */
 .achievement-sticker--unlocked .achievement-sticker__seal {
     color: #9b7426;
-}
-
-.achievement-sticker--unlocked .achievement-sticker__status {
-    background: #9b7426;
 }
 
 .achievement-sticker--unlocked .ink-splash {
@@ -10356,16 +9872,14 @@ body:has(.anniversary-memory)::before {
 }
 
 .movie-form__back,
-.stamp-book__back,
-.movie-candidates__back {
+.stamp-book__back{
     font-size: var(--font-link);
     line-height: 1.4;
 }
 
 .about-content__tmdb-notice,
 .about-content__copyright,
-.register-form__notice,
-.achievement-sticker__status {
+.register-form__notice{
     font-size: var(--font-micro);
 }
 
@@ -10388,8 +9902,7 @@ body:has(.anniversary-memory)::before {
 .movie-card__memory,
 .watch-card__title,
 .movie-candidate__title,
-.achievement-sticker__name,
-.achievement-sticker__description {
+.achievement-sticker__name{
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -10406,16 +9919,6 @@ body:has(.anniversary-memory)::before {
     display: grid;
     place-items: center;
     text-align: center;
-}
-
-.empty-state-message {
-    width: min(100%, 320px);
-    margin: var(--space-6) auto 0;
-    padding: var(--space-5) var(--space-4);
-
-    background: var(--color-surface);
-    border: var(--line-thin) dashed #c9baa6;
-    border-radius: 10px;
 }
 
 /* Keep the reel number readable between its four holes */
