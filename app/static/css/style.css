@@ -227,7 +227,6 @@ body {
 }
 
 
-
 .movie-card__seat {
     margin: 28px 0 20px;
     text-align: right;
@@ -287,50 +286,6 @@ body {
 .movie-card__actions .movie-card__favorite-button--active {
     color: #b52f43;
     font-size: 22px;
-}
-
-.page-nav {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 8px 0 16px;
-    flex-wrap: nowrap;
-}
-
-.page-nav__link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    line-height: 1;
-    gap: 6px;
-
-    min-height: 38px;
-    padding: 0.65rem 1.35rem;
-    color: var(--color-text);
-    background: #fffaf2;
-    border: 1px solid rgba(37, 37, 37, 0.18);
-    border-radius: 999px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
-}
-
-.page-nav__link:hover {
-    transform: translateY(-2px);
-    background: #ffffff;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
-}
-/* ７・１８追記 */
-.page-nav__divider {
-    color: #cbbca7;
-    font-size: 12px;
-    user-select: none;
-    pointer-events: none;
 }
 
 .movie-form button[type="submit"],
@@ -1584,15 +1539,6 @@ body {
 }
 
 /* =========================
-   Collection Spacing
-========================= */
-
-.collection-header + .page-nav {
-    margin-top: 0;
-    margin-bottom: 1.4rem;
-}
-
-/* =========================
    Toast Message
 ========================= */
 
@@ -1681,9 +1627,6 @@ body {
         transform: translateX(24px);
     }
 }
-.watch-list + .page-nav {
-    margin-top: 32px;
-}
 
 .collection-count {
     width: 100%;
@@ -1710,7 +1653,6 @@ body {
 
     color: #2f2f2f;
 }
-
 
 
 /* =========================
@@ -3730,11 +3672,6 @@ body {
     font-style: italic;
 }
 
-.about-header + .page-nav {
-    margin-top: 0;
-    margin-bottom: 1.4rem;
-}
-
 .notebook-content__tmdb {
     margin: 4px 0 0;
 
@@ -5248,7 +5185,6 @@ input[type="submit"] {
 .watch-card__delete,
 .movie-card__actions a,
 .movie-card__actions button,
-.page-nav__link,
 .top-nav__link,
 .movie-candidates__back,
 .movie-form__back {
@@ -5266,7 +5202,6 @@ input[type="submit"] {
 .watch-card__delete:active,
 .movie-card__actions a:active,
 .movie-card__actions button:active,
-.page-nav__link:active,
 .top-nav__link:active,
 .movie-candidates__back:active,
 .movie-form__back:active {
@@ -5283,7 +5218,6 @@ input[type="submit"] {
 
 .movie-card__actions a:active,
 .movie-card__actions button:active,
-.page-nav__link:active,
 .top-nav__link:active,
 .movie-candidates__back:active,
 .movie-form__back:active,
@@ -11691,491 +11625,6 @@ html.is-keyboard-navigation
     width: 80px;
     padding-right: 6px;
     padding-left: 6px;
-}
-
-/* ==================================================
-   STAMP BOOK - Year's Best
-================================================== */
-
-.year-best-emblem {
-    --emblem-size: 106px;
-    --ribbon-top: 72px;
-    --ribbon-height: 43px;
-    --ribbon-shift: 29px;
-
-    position: relative;
-
-    width: calc(var(--emblem-size) + 28px);
-    height: calc(var(--emblem-size) + 25px);
-    flex: 0 0 auto;
-
-    display: block;
-
-    color: #8f3f46;
-}
-
-.year-best-emblem::before {
-    content: "";
-
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 50%;
-
-    width: var(--emblem-size);
-    height: var(--emblem-size);
-
-    background: #fffdf8;
-    border: 4px double currentColor;
-    border-radius: 50%;
-    outline: 1px dashed #a87c25;
-    outline-offset: -9px;
-    box-shadow:
-        0 0 0 4px #fffdf8,
-        0 0 0 5px rgba(168, 124, 37, 0.62),
-        2px 4px 0 rgba(95, 86, 74, 0.1);
-
-    transform: translateX(-50%);
-}
-
-.year-best-emblem__ribbon {
-    position: absolute;
-    z-index: 0;
-    top: var(--ribbon-top);
-
-    width: 34px;
-    height: var(--ribbon-height);
-
-    background: #8f3f46;
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        50% 78%,
-        0 100%
-    );
-}
-
-.year-best-emblem__ribbon--left {
-    left: calc(50% - var(--ribbon-shift));
-    transform: rotate(8deg);
-}
-
-.year-best-emblem__ribbon--right {
-    right: calc(50% - var(--ribbon-shift));
-    transform: rotate(-8deg);
-}
-
-.year-best-emblem__inner {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    left: 50%;
-
-    width: var(--emblem-size);
-    height: var(--emblem-size);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    font-family: "Oswald", sans-serif;
-    text-align: center;
-
-    transform: translateX(-50%);
-}
-
-.year-best-emblem__star {
-    margin-bottom: 2px;
-
-    color: #a87c25;
-    font-size: 13px;
-    line-height: 1;
-}
-
-.year-best-emblem__year {
-    color: #8a6a2a;
-    font-size: 8px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.13em;
-}
-
-.year-best-emblem strong,
-.year-best-emblem h2 {
-    margin: 5px 0 4px;
-
-    color: #8f3f46;
-    font-family: "Oswald", sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: 0.02em;
-}
-
-.year-best-emblem small {
-    color: #6f655b;
-    font-size: 6px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.12em;
-}
-
-.year-best {
-    margin-top: 16px;
-}
-
-.year-best__panel {
-    padding: 0;
-
-    background: transparent;
-}
-
-.year-best__award-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.year-best-emblem--hero {
-    --emblem-size: 132px;
-    --ribbon-top: 91px;
-    --ribbon-height: 52px;
-    --ribbon-shift: 34px;
-}
-
-.year-best-emblem--hero .year-best-emblem__star {
-    font-size: 16px;
-}
-
-.year-best-emblem--hero .year-best-emblem__year {
-    font-size: 9px;
-}
-
-.year-best-emblem--hero h2 {
-    font-size: 25px;
-}
-
-.year-best-emblem--hero small {
-    font-size: 7px;
-}
-
-.year-best__award-header .stats-year-switch {
-    margin-top: 8px;
-}
-
-.year-best__form {
-    margin-top: 16px;
-}
-
-.year-best__list {
-    display: grid;
-    gap: 8px;
-
-    margin: 0;
-    padding: 0;
-
-    list-style: none;
-}
-
-.year-best-card {
-    min-width: 0;
-    min-height: 76px;
-    padding: 7px 8px;
-
-    display: grid;
-    grid-template-columns: 31px 42px minmax(0, 1fr) 50px;
-    align-items: center;
-    gap: 8px;
-
-    background: #fcf8f0;
-    border: 1px solid rgba(95, 86, 74, 0.27);
-    border-radius: 9px;
-}
-
-.start-card--achievements .year-best-card {
-    margin: 0;
-}
-
-.year-best-card:first-child {
-    background: #fffaf0;
-    border-color: rgba(155, 116, 38, 0.72);
-    box-shadow: inset 3px 0 0 #a87c25;
-}
-
-.year-best-card__rank {
-    width: 29px;
-    height: 29px;
-
-    display: grid;
-    place-items: center;
-
-    color: #8f3f46;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    font-family: "Oswald", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.year-best-card:first-child .year-best-card__rank {
-    color: #fffdf8;
-    background: #a87c25;
-    border-color: #a87c25;
-}
-
-.year-best-card__poster {
-    width: 42px;
-    height: 60px;
-    overflow: hidden;
-
-    display: grid;
-    place-items: center;
-
-    color: #9c9184;
-    background: #eee4d6;
-    border-radius: 4px;
-}
-
-.year-best-card__poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.year-best-card__poster span {
-    font-family: "Oswald", sans-serif;
-    font-size: 7px;
-    letter-spacing: 0.08em;
-}
-
-.year-best-card__details {
-    min-width: 0;
-}
-
-.year-best-card__details h3 {
-    margin: 0;
-    overflow: hidden;
-
-    color: #25211e;
-    font-size: 11px;
-    line-height: 1.35;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.year-best-card__details p {
-    margin: 5px 0 0;
-
-    color: #8a6a2a;
-    font-family: "Oswald", sans-serif;
-    font-size: 7px;
-    letter-spacing: 0.06em;
-}
-
-.year-best-card__controls {
-    display: grid;
-    grid-template-columns: repeat(2, 23px);
-    gap: 3px;
-}
-
-.year-best-card__controls button {
-    width: 23px;
-    height: 23px;
-    padding: 0;
-
-    display: grid;
-    place-items: center;
-
-    color: #6d6257;
-    background: #fffdf8;
-    border: 1px solid rgba(95, 86, 74, 0.42);
-    border-radius: 5px;
-    font-size: 11px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.year-best-card__controls button:disabled {
-    opacity: 0.25;
-    cursor: default;
-}
-
-.year-best-card__controls .year-best-card__remove {
-    width: 49px;
-    grid-column: 1 / -1;
-
-    color: #a64d50;
-}
-
-.year-best__picker {
-    margin-top: 11px;
-    padding: 11px;
-
-    background: #f8f1e7;
-    border: 1px dashed rgba(143, 63, 70, 0.52);
-    border-radius: 9px;
-}
-
-.year-best__picker label {
-    display: block;
-    margin-bottom: 7px;
-
-    color: #8f3f46;
-    font-family: "Oswald", sans-serif;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-}
-
-.year-best__picker-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 48px;
-    gap: 6px;
-}
-
-.year-best__picker select,
-.year-best__picker button {
-    min-width: 0;
-    min-height: 36px;
-
-    border-radius: 7px;
-    font-family: "Oswald", sans-serif;
-    font-size: 9px;
-}
-
-.year-best__picker select {
-    width: 100%;
-    padding: 0 9px;
-
-    color: #4d453e;
-    background: #fffdf8;
-    border: 1px solid rgba(95, 86, 74, 0.48);
-}
-
-.year-best__picker button {
-    padding: 0;
-
-    color: #fffdf8;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.year-best__picker button:disabled {
-    color: #988e82;
-    background: #e3d9cc;
-    border-color: #e3d9cc;
-    cursor: default;
-}
-
-.year-best__footer {
-    margin-top: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.year-best__count {
-    margin: 0;
-
-    color: #8a6a2a;
-    font-family: "Oswald", sans-serif;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-}
-
-.year-best__count strong {
-    color: #8f3f46;
-    font-size: 14px;
-}
-
-.year-best__save {
-    min-width: 134px;
-    min-height: 37px;
-    padding: 8px 13px;
-
-    color: #fffdf8;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
-    border-radius: 999px;
-    font-family: "Oswald", sans-serif;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-}
-
-.year-best__save[aria-busy="true"] {
-    opacity: 0.7;
-    cursor: wait;
-}
-
-.year-best__no-films {
-    margin-top: 16px;
-    padding: 30px 16px;
-
-    color: #756b60;
-    background: #faf5ed;
-    border: 1px dashed rgba(143, 63, 70, 0.5);
-    border-radius: 10px;
-    text-align: center;
-}
-
-.year-best__no-films span {
-    color: #a87c25;
-    font-size: 25px;
-}
-
-.year-best__no-films h3 {
-    margin: 9px 0 0;
-
-    color: #25211e;
-    font-family: "Oswald", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-}
-
-.year-best__no-films p {
-    margin: 7px auto 0;
-    max-width: 250px;
-
-    font-family: "Oswald", sans-serif;
-    font-size: 8px;
-    line-height: 1.6;
-    letter-spacing: 0.06em;
-}
-
-@media (min-width: 768px) {
-    .year-best {
-        margin-top: 22px;
-    }
-
-    .year-best__panel {
-        width: min(100%, 520px);
-        margin: 0 auto;
-    }
-
-    .year-best-card {
-        grid-template-columns: 36px 46px minmax(0, 1fr) 50px;
-        padding: 8px 11px;
-        gap: 11px;
-    }
-
-    .year-best-card__poster {
-        width: 46px;
-        height: 66px;
-    }
-
-    .year-best-card__details h3 {
-        font-size: 12px;
-    }
 }
 
 /* Keep the expanding Watch List controls on one fixed row. */

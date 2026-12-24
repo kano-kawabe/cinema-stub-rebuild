@@ -13,17 +13,6 @@
     border-radius: 0;
 }
 
-.page-nav {
-    flex-wrap: nowrap;
-    gap: 8px;
-}
-
-.page-nav__link {
-    min-width: 0;
-    padding: 0.65rem 1rem;
-    white-space: nowrap;
-}
-
 .toast-container {
     top: 12px;
     right: 12px;
@@ -78,15 +67,6 @@
 .start-card:not(.start-card--collection):not(.start-card--candidates) {
     padding-top: 28px;
     
-}
-
-.page-nav {
-    margin-top: 2px;
-    margin-bottom: 16px;
-}
-
-.page-nav--bottom {
-    justify-content: center;
 }
 
 .movie-form__group {
@@ -224,19 +204,6 @@
     margin-bottom: 0;
     flex: 0 0 100%;
     scroll-snap-align: center;
-}
-
-.start-card:not(.start-card--collection):not(.start-card--candidates) .page-nav a {
-    min-height: auto;
-    padding: 4px 8px;
-
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-
-    font-size: 12px;
-    color: #756b60;
 }
 
 .collection-indicator {
@@ -617,10 +584,6 @@ body.page-lock-scroll .start-card--watch-list {
     height: 405px;
 }
 
-.start-card--about .page-nav {
-    justify-content: center;
-}
-
 .start-card--about .desk-laptop {
     display: none;
 }
@@ -695,7 +658,6 @@ body.page-lock-scroll .start-card--watch-list {
 }
 
 
-
 .start-card--about .notebook-content__label--movie-data {
     margin-top: 10px;
 }
@@ -722,123 +684,6 @@ body.page-lock-scroll .start-card--watch-list {
     margin-bottom: 12px;
 }
 
-/* =========================
-   Top Navigation
-========================= */
-
-.start-card--issue .page-nav,
-.start-card--about .page-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-
-    width: 100%;
-    max-width: 300px;
-
-    margin: 8 auto 16px;
-}
-
-.start-card--issue .page-nav a.page-nav__link,
-.start-card--about .page-nav a.page-nav__link {
-    min-height: 30px;
-    position: relative;
-    padding: 6px 0;
-
-    color: #756b60;
-    background: transparent;
-
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.start-card--issue .page-nav a.page-nav__link + a.page-nav__link::before,
-.start-card--about .page-nav a.page-nav__link + a.page-nav__link::before {
-    content: "│";
-
-    position: absolute;
-    left: 0;
-
-    color: #d7c9b3;
-    font-size: 11px;
-    font-weight: 400;
-}
-
-.start-card--issue .page-nav a.page-nav__link:hover,
-.start-card--about .page-nav a.page-nav__link:hover {
-    color: #9d3e49;
-    background: transparent;
-    box-shadow: none;
-
-    transform: translateY(-1px);
-}
-
-/* TOP navigation keeps its natural text widths */
-
-.start-card--issue .page-nav {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-
-    width: auto;
-    max-width: none;
-
-    margin: 8 auto 16px;
-
-    justify-content: center;
-}
-
-.start-card--issue .page-nav a.page-nav__link {
-    padding: 6px 7px;
-}
-
-.start-card--issue .page-nav a.page-nav__link + a.page-nav__link::before {
-    position: static;
-
-    margin-right: 7px;
-}
-
-/* =========================
-   Bottom UI Typography
-========================= */
-
-.start-card .page-nav.page-nav--bottom a.page-nav__link {
-    padding: 6px 8px;
-
-    color: #25211e;
-
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.page-nav--bottom .page-nav__divider {
-    color: #b8aa96;
-    font-size: 10px;
-}
-
-/* =========================
-   Unified Navigation Type
-========================= */
-
-.start-card.start-card--issue .page-nav a.page-nav__link,
-.start-card.start-card--about .page-nav a.page-nav__link {
-    color: #25211e;
-
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
 /* Movie candidates back navigation */
 
 .start-card--candidates .movie-candidates__back {
@@ -861,28 +706,6 @@ body.page-lock-scroll .start-card--watch-list {
     text-transform: uppercase;
 
     margin-bottom: 0;
-}
-
-.start-card.start-card--about
-.page-nav.page-nav--bottom {
-    margin-top: -56px;
-}
-
-/* About dark cinema navigation */
-
-.start-card.start-card--about
-.page-nav a.page-nav__link {
-    color: #f4ecdf;
-}
-
-.start-card.start-card--about
-.page-nav a.page-nav__link:hover {
-    color: #d2a96c;
-}
-
-.start-card.start-card--about
-.page-nav a.page-nav__link + a.page-nav__link::before {
-    color: #8c7765;
 }
 
 /* =========================
