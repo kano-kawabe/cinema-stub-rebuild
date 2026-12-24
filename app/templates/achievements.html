@@ -88,6 +88,15 @@ My Stamp Book
 
     {% if active_view == "stamps" %}
 
+    {% set unlocked_count = stamps | selectattr("unlocked") | list | length %}
+    <div class="stamp-book__progress" aria-label="{{ unlocked_count }} of {{ stamps | length }} stamps collected">
+        <span>{{ unlocked_count }} / {{ stamps | length }}</span>
+        <span class="stamp-book__progress-bar" aria-hidden="true">
+            <span style="width: {{ (unlocked_count * 100 / (stamps | length)) if stamps else 0 }}%"></span>
+        </span>
+        <span>STAMPED</span>
+    </div>
+
     <ul class="stamp-book__grid">
         {% for stamp in stamps %}
             <li
@@ -98,6 +107,7 @@ My Stamp Book
                     {% else %}
                         achievement-sticker--locked
                     {% endif %}
+                    {% if loop.first %}is-selected{% endif %}
                 "
             >
                 <button
@@ -106,13 +116,16 @@ My Stamp Book
                         achievement-sticker__seal--{{ stamp.seal_type }}
                     "
                     type="button"
+                    data-stamp-detail
+                    data-stamp-name="{{ stamp.name }}"
+                    data-stamp-description="{{ stamp.description }}"
+                    data-stamp-status="{% if stamp.unlocked %}STAMPED{% else %}LOCKED{% endif %}"
+                    aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"
                     {% if stamp.unlocked %}
                         data-stamp-replay
-                        aria-label="Replay {{ stamp.name }} stamp"
+                        aria-label="Replay {{ stamp.name }} stamp and show details"
                     {% else %}
-                        disabled
-                        aria-hidden="true"
-                        tabindex="-1"
+                        aria-label="Show {{ stamp.name }} details"
                     {% endif %}
                 >
                     <span
@@ -178,26 +191,59 @@ My Stamp Book
                     {% endif %}
                 </button>
 
-                <div class="achievement-sticker__text">
-                    <h3 class="achievement-sticker__name">
-                        {{ stamp.name }}
-                    </h3>
-
-                    <p class="achievement-sticker__description">
-                        {{ stamp.description }}
-                    </p>
-
-                    <p class="achievement-sticker__status">
-                        {% if stamp.unlocked %}
-                            STAMPED
-                        {% else %}
-                            LOCKED
-                        {% endif %}
-                    </p>
-                </div>
+                <h3 class="achievement-sticker__name">
+                    {{ stamp.name }}
+                </h3>
             </li>
         {% endfor %}
     </ul>
+
+    {% if stamps %}
+    <div class="stamp-book__detail" aria-live="polite">
+        <div class="stamp-book__detail-text">
+            <h3 data-stamp-detail-name>{{ stamps[0].name }}</h3>
+            <p data-stamp-detail-description>{{ stamps[0].description }}</p>
+        </div>
+        <span
+            class="stamp-book__detail-status{% if not stamps[0].unlocked %} stamp-book__detail-status--locked{% endif %}"
+            data-stamp-detail-status
+        >
+            {% if stamps[0].unlocked %}STAMPED{% else %}LOCKED{% endif %}
+        </span>
+    </div>
+    {% endif %}
+
+    <script>
+        (() => {
+            const buttons = document.querySelectorAll("[data-stamp-detail]");
+            const detailName = document.querySelector("[data-stamp-detail-name]");
+            const detailDescription = document.querySelector("[data-stamp-detail-description]");
+            const detailStatus = document.querySelector("[data-stamp-detail-status]");
+
+            if (!buttons.length || !detailName || !detailDescription || !detailStatus) {
+                return;
+            }
+
+            buttons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    buttons.forEach((other) => {
+                        other.setAttribute("aria-pressed", "false");
+                        other.closest(".achievement-sticker")?.classList.remove("is-selected");
+                    });
+
+                    button.setAttribute("aria-pressed", "true");
+                    button.closest(".achievement-sticker")?.classList.add("is-selected");
+                    detailName.textContent = button.dataset.stampName;
+                    detailDescription.textContent = button.dataset.stampDescription;
+                    detailStatus.textContent = button.dataset.stampStatus;
+                    detailStatus.classList.toggle(
+                        "stamp-book__detail-status--locked",
+                        button.dataset.stampStatus !== "STAMPED"
+                    );
+                });
+            });
+        })();
+    </script>
 
     {% elif active_view == "best" %}
 
