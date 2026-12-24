@@ -30,45 +30,6 @@ class MovieSearchError(RuntimeError):
     """Raised when movie search could not be completed."""
 
 
-def search_tmdb_movie(title, token):
-    """TMDBから映画を検索し、最初の1件を返す。"""
-
-    if not title or not token:
-        return None
-
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "accept": "application/json",
-    }
-
-    params = {
-        "query": title,
-        "language": "ja-JP",
-    }
-
-    response = requests.get(
-        TMDB_SEARCH_URL,
-        headers=headers,
-        params=params,
-        timeout=10,
-    )
-
-    response.raise_for_status()
-
-    results = response.json().get("results", [])
-
-    if not results:
-        return None
-
-    movie = results[0]
-
-    return {
-    "tmdb_id": movie.get("id"),
-    "title": movie.get("title", title),
-    "poster_path": movie.get("poster_path"),
-    "release_date": movie.get("release_date"),
-}
-
 def get_tmdb_genres(token):
     """TMDBのジャンル一覧を取得する。"""
 
@@ -99,35 +60,6 @@ def get_tmdb_genres(token):
         genre["id"]: genre["name"]
         for genre in genres
     }
-
-def get_tmdb_runtime(movie_id, token):
-    """TMDBから上映時間を取得する。"""
-
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "accept": "application/json",
-    }
-
-    params = {
-        "language": "ja-JP",
-    }
-
-    try:
-        response = requests.get(
-            f"{TMDB_MOVIE_URL}/{movie_id}",
-            headers=headers,
-            params=params,
-            timeout=10,
-        )
-
-        response.raise_for_status()
-
-    except requests.RequestException:
-        return None
-
-    movie = response.json()
-
-    return movie.get("runtime")
 
 
 def get_tmdb_movie_details(movie_id, token):
@@ -1320,31 +1252,9 @@ def get_unlocked_achievements(user_id):
         for row in unlocked_rows
     }
 
-def ensure_special_achievements_table():
-    """特殊スタンプ用テーブルを既存DBにも安全に追加する。"""
-    db = get_db()
-    db.execute(
-        """
-        CREATE TABLE IF NOT EXISTS special_achievements (
-            user_id INTEGER NOT NULL,
-            achievement_key TEXT NOT NULL,
-            unlocked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-            PRIMARY KEY (user_id, achievement_key),
-
-            CONSTRAINT special_achievements_user_id_fkey
-                FOREIGN KEY (user_id)
-                REFERENCES users (id)
-                ON DELETE CASCADE
-        )
-        """
-    )
-    db.commit()
-
 
 def unlock_special_achievement(user_id, achievement_key):
     """特殊スタンプを未取得の場合だけ保存する。"""
-    ensure_special_achievements_table()
     db = get_db()
 
     unlocked = db.execute(
@@ -1367,7 +1277,6 @@ def unlock_special_achievement(user_id, achievement_key):
 
 def get_unlocked_special_achievements(user_id):
     """取得済み特殊スタンプを取得する。"""
-    ensure_special_achievements_table()
     db = get_db()
 
     rows = db.execute(
@@ -1715,13 +1624,4 @@ def save_watch_movie(
 
     db.commit()
 
-def save_movie_from_watch_list(title):
-    """Watch ListからCollectionへ映画を追加する。"""
-
-    save_movie(
-        title=title,
-        watch_date="",
-        rating=3,
-        memory="",
-    )
 
