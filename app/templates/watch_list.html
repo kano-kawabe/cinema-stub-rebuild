@@ -65,12 +65,13 @@ Watch List
         <span>Search for a movie...</span>
     </button>
 
-    <form
+<form
         id="watch-list-search-form"
         method="post"
         class="movie-form movie-form--watch-list"
         data-watch-list-search-form
     >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="movie-form__group">
             <div class="watch-list__input-row">
                 <input
@@ -191,6 +192,7 @@ Watch List
     action="{{ url_for('main.delete_watch_list_movie', movie_id=movie['id']) }}"
     data-watch-remove-form
 >
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <button
     type="submit"
     class="watch-card__delete"

@@ -33,7 +33,8 @@ Login | Cinema Stub
 
     
 
-    <form method="post" class="movie-form">
+<form method="post" class="movie-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <div class="movie-form__group">
             <label for="username">

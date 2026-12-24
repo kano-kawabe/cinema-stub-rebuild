@@ -157,10 +157,16 @@ Settings | Cinema Stub
             </a>
             {% endif %}
 
-            <a
-                class="settings-control settings-control--logout"
-                href="{{ url_for('main.logout') }}"
+            <form
+                method="post"
+                action="{{ url_for('main.logout') }}"
             >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button
+                    type="submit"
+                    class="settings-control settings-control--logout"
+                    style="width: 100%; font: inherit; cursor: pointer;"
+                >
                 <span
                     class="settings-control__light"
                     aria-hidden="true"
@@ -177,7 +183,8 @@ Settings | Cinema Stub
                 >
                     EXIT
                 </span>
-            </a>
+                </button>
+            </form>
 
         </div>
 

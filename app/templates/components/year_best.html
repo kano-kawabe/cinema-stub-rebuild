@@ -51,6 +51,7 @@
             action="{{ url_for('main.update_annual_best') }}"
             method="post"
         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input
                 type="hidden"
                 name="year"

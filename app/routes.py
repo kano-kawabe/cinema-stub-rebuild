@@ -267,7 +267,7 @@ def demo_login():
     return redirect(url_for("main.index"))
 
 
-@main.route("/logout")
+@main.route("/logout", methods=("POST",))
 def logout():
     session.clear()
 

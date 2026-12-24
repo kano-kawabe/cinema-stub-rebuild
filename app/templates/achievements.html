@@ -418,6 +418,7 @@ My Stamp Book
                             method="post"
                             data-stats-sync-form
                         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <input
                                 type="hidden"
                                 name="year"
@@ -514,6 +515,7 @@ My Stamp Book
                             method="post"
                             data-stats-sync-form
                         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <input
                                 type="hidden"
                                 name="year"

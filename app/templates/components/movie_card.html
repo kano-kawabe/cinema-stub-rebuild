@@ -26,10 +26,11 @@
 
         <div class="movie-card__actions">
 
-    <form
+<form
         method="post"
         action="{{ url_for('main.toggle_movie_favorite', movie_id=movie['id']) }}"
     >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button
             type="submit"
             class="movie-card__favorite-button favorite-button{% if movie['favorite'] %} movie-card__favorite-button--active{% endif %}"
@@ -117,11 +118,12 @@
             </a>
 
             {% if g.user["username"] != config["DEMO_USERNAME"] %}
-            <form
+<form
                 method="post"
                 action="{{ url_for('main.delete_movie', movie_id=movie['id']) }}"
                 class="movie-card__delete-form"
             >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button
                     type="submit"
                     class="movie-card__menu-action movie-card__menu-action--delete"

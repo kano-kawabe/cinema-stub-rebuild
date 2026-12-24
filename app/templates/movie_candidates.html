@@ -71,10 +71,11 @@ Choose a Movie
     {% endif %}
 </p>
 
-                        <form
+<form
                             method="post"
                             action="{{ url_for('main.create_watch_movie_from_candidate') if candidate_mode == 'watch_list' else url_for('main.create_movie_from_candidate') }}"
                         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <input
                                 type="hidden"
                                 name="title"
