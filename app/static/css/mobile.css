@@ -559,13 +559,13 @@ body.page-lock-scroll .start-card--watch-list {
 
 .top-nav__link,
 .top-nav__settings {
-    -webkit-tap-highlight-color: rgba(143, 63, 70, 0.06);
+    -webkit-tap-highlight-color: rgba(138, 74, 63, 0.06);
     touch-action: manipulation;
 }
 
 .top-nav__link:active,
 .top-nav__settings:active {
-    color: #8f3f46;
+    color: #8a4a3f;
     background-color: transparent;
     transform: translateY(1px) scale(0.98);
 }
@@ -780,7 +780,7 @@ body.page-lock-scroll .start-card--watch-list {
 
 .top-nav__link:active,
 .start-card--issue .top-nav__settings:active {
-    color: #8f3f46;
+    color: #8a4a3f;
     background: rgba(255, 253, 248, 0.72);
     border-color: rgba(37, 33, 30, 0.18);
 

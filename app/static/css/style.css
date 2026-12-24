@@ -2,7 +2,7 @@
     --color-background: #1b1b1b;
     --color-paper: #f8f2e8;
     --color-text: #252525;
-    --color-accent: #a64d50;
+    --color-accent: #9a5548;
     --color-outline: #5c4a3d;
     --color-gold: #9b7426;
     --color-surface: #fffdf8;
@@ -174,7 +174,7 @@ body {
 
 .movie-card__actions a:hover,
 .movie-card__actions button:hover {
-    color: #8f3f46;
+    color: #8a4a3f;
     background: transparent;
     transform: translateY(-1px);
 }
@@ -266,7 +266,7 @@ body {
     padding: 14px 28px;
 
     color: var(--color-paper);
-    background: #7a2e27;
+    background: #7c4438;
 
     border: none;
     border-radius: 999px;
@@ -312,7 +312,7 @@ body {
 }
 
 .movie-form button[type="submit"]:hover {
-    background: #7a2e27;
+    background: #7c4438;
     transform: translateY(-1px);
 }
 
@@ -662,9 +662,9 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: rgba(143, 63, 70, 0.8);
-    border-color: rgba(143, 63, 70, 0.75);
-    border: 1px dashed #8f3f46;
+    color: rgba(138, 74, 63, 0.8);
+    border-color: rgba(138, 74, 63, 0.75);
+    border: 1px dashed #8a4a3f;
     border-radius: 50%;
     font-size: 11px;
     font-weight: 700;
@@ -821,8 +821,8 @@ body {
 
 .watch-card__watched {
     color: #fffdf8;
-    background: #7a2e27;
-    border: 1px solid #7a2e27;
+    background: #7c4438;
+    border: 1px solid #7c4438;
 }
 
 .watch-card__delete {
@@ -841,15 +841,15 @@ body {
 
 .watch-card__watched:hover {
     color: #fffdf8;
-    background: #7f353d;
-    border-color: #842f3a;
+    background: #7c4438;
+    border-color: #84503f;
     transform: translateY(-1px);
 }
 
 .watch-card__delete:hover {
-    color: #7f353d;
-    background: rgba(143, 63, 70, 0.06);
-    border-color: rgba(143, 63, 70, 0.55);
+    color: #7c4438;
+    background: rgba(138, 74, 63, 0.06);
+    border-color: rgba(138, 74, 63, 0.55);
     opacity: 1;
     transform: translateY(-1px);
 }
@@ -911,7 +911,7 @@ body {
     width: 56px;
     height: 54px;
 
-    border: 3px solid #7b1f24;
+    border: 3px solid #84463a;
     border-radius: 3px 3px 10px 10px;
 
     background:
@@ -919,8 +919,8 @@ body {
             90deg,
             #f8ead4 0,
             #f8ead4 10px,
-            #8e2730 10px,
-            #8e2730 20px
+            #84463a 10px,
+            #84463a 20px
         );
 
     clip-path: polygon(5% 0, 95% 0, 84% 100%, 16% 100%);
@@ -939,7 +939,7 @@ body {
 
     border-radius: 50%;
     background: #f8ead4;
-    color: #7b1f24;
+    color: #84463a;
 
     font-family: Georgia, serif;
     font-size: 9px;
@@ -1298,7 +1298,7 @@ body {
 }
 
 .favorite-confetti__piece:nth-child(3n) {
-    background: #8e2730;
+    background: #84463a;
 }
 
 .favorite-confetti__piece--heart {
@@ -1521,7 +1521,7 @@ body {
 
 .toast-message--error::before {
     content: "!";
-    color: #9d3e49;
+    color: #965044;
 }
 
 .toast-message--hide {
@@ -1649,11 +1649,11 @@ body {
     gap: 1px;
 
     color: #ffffff;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
+    background: #8a4a3f;
+    border: 1px solid #8a4a3f;
     border-radius: 50%;
     box-shadow:
-        inset 0 0 0 3px #8f3f46,
+        inset 0 0 0 3px #8a4a3f,
         inset 0 0 0 4px rgba(255, 255, 255, 0.78);
 
     cursor: pointer;
@@ -1664,7 +1664,7 @@ body {
 }
 
 .watch-list__pick-button:hover:not(:disabled) {
-    background: #81373e;
+    background: #7c4438;
     transform: rotate(2deg) scale(1.04);
 }
 
@@ -1740,7 +1740,7 @@ body {
     align-items: center;
     justify-content: center;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     background: var(--color-surface);
     border: 1px solid #c9baa6;
     border-radius: 50%;
@@ -1813,7 +1813,7 @@ body {
     height: 30px;
     padding: 0;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     background: transparent;
     border: 0;
 
@@ -1826,7 +1826,7 @@ body {
 
 .random-pick-dialog__eyebrow {
     margin: 0 0 16px;
-    color: #9a4048;
+    color: #965044;
     font-family: "Oswald", sans-serif;
     font-size: 10px;
     font-weight: 600;
@@ -1967,15 +1967,15 @@ body {
 }
 
 .random-pick-dialog__again {
-    color: #8f3f46;
+    color: #8a4a3f;
     background: transparent;
-    border: 1px solid #8f3f46;
+    border: 1px solid #8a4a3f;
 }
 
 .random-pick-dialog__watched {
     color: #ffffff;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
+    background: #8a4a3f;
+    border: 1px solid #8a4a3f;
 }
 
 @keyframes random-pick-arrive {
@@ -2076,7 +2076,7 @@ body {
     gap: 4px;
     flex: 0 0 60px;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     background: transparent;
     border: 3px double currentColor;
     border-radius: 50%;
@@ -2087,7 +2087,7 @@ body {
     letter-spacing: 0.1em;
     line-height: 1;
 
-    box-shadow: inset 0 0 0 1px rgba(143, 63, 70, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(138, 74, 63, 0.14);
     opacity: 0.86;
     transform: rotate(-7deg);
     cursor: pointer;
@@ -2101,14 +2101,14 @@ body {
 
 .movie-stack__switch:hover,
 .movie-stack__switch:focus-visible {
-    color: #7f303a;
-    background: rgba(143, 63, 70, 0.035);
+    color: #7c4438;
+    background: rgba(138, 74, 63, 0.035);
     opacity: 1;
     transform: rotate(-7deg) scale(1.04);
 }
 
 .movie-stack__switch:focus-visible {
-    outline: 2px solid rgba(143, 63, 70, 0.42);
+    outline: 2px solid rgba(138, 74, 63, 0.42);
     outline-offset: 3px;
 }
 
@@ -2220,7 +2220,7 @@ body {
 .start-card--collection
 .movie-card__actions
 .movie-card__favorite-button--active {
-    color: #9d3e49;
+    color: #965044;
 }
 
 /* 半券内の補助文字 */
@@ -2619,7 +2619,7 @@ body {
     padding: 0 16px;
 
     color: #ffffff;
-    background: #8f3f46;
+    background: #8a4a3f;
 
     border: none;
     border-radius: 999px;
@@ -2819,7 +2819,7 @@ body {
 }
 
 .movie-form__back:hover {
-    color: #8f3f46;
+    color: #8a4a3f;
     transform: translateY(-2px);
 }
 
@@ -2839,9 +2839,9 @@ body {
 
     padding: 8px 14px;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     background: rgba(255, 253, 248, 0.88);
-    border: 3px double #8f3f46;
+    border: 3px double #8a4a3f;
     border-radius: 4px;
 
     font-size: 18px;
@@ -2960,9 +2960,9 @@ body {
 .movie-candidate__select:hover {
     transform: translateY(-2px);
 
-    background: #7f353d;
+    background: #7c4438;
 
-    /* box-shadow: 0 8px 16px rgba(143, 63, 70, 0.28); */
+    /* box-shadow: 0 8px 16px rgba(138, 74, 63, 0.28); */
 }
 
 .movie-candidate__select:active {
@@ -2990,8 +2990,8 @@ body {
 
 /* SELECTEDスタンプ */
 .start-card--candidates .movie-candidate::after {
-    color: #9d3e49;
-    border-color: #9d3e49;
+    color: #965044;
+    border-color: #965044;
 }
 
 .movie-candidate__year {
@@ -3089,7 +3089,7 @@ body {
 
     box-sizing: border-box;
 
-    color: #a33a46;
+    color: #965044;
     background: #fff8ef;
 
     border: 3px solid #c58b96;
@@ -3098,7 +3098,7 @@ body {
     box-shadow:
         inset 0 0 0 5px #fff8ef,
         inset 0 0 0 6px rgba(197, 139, 150, 0.45),
-        0 12px 0 rgba(163, 58, 70, 0.1),
+        0 12px 0 rgba(150, 80, 68, 0.1),
         0 20px 35px rgba(74, 48, 42, 0.18);
 
     animation:
@@ -3176,7 +3176,7 @@ body {
     width: auto;
     height: auto;
 
-    color: #a33a46;
+    color: #965044;
     background: transparent;
 
     font-size: 18px;
@@ -4052,8 +4052,8 @@ input[type="submit"] {
 .top-nav__link:active,
 .movie-form__back:active,
 .watch-card__delete:active {
-    color: #8f3f46;
-    border-color: #8f3f46;
+    color: #8a4a3f;
+    border-color: #8a4a3f;
 }
 
 /* 塗りボタンは押下中だけ少し濃い赤 */
@@ -4061,8 +4061,8 @@ input[type="submit"] {
 .movie-candidate__select:active,
 .watch-card__watched:active {
     color: #fffdf8;
-    background-color: #8f3f46;
-    border-color: #8f3f46;
+    background-color: #8a4a3f;
+    border-color: #8a4a3f;
 }
 
 /* =========================
@@ -4295,13 +4295,13 @@ input[type="submit"] {
 
 .settings-control--logout
 .settings-control__light {
-    background: #a94d53;
+    background: #a05a4c;
     border-color: #6f252b;
 }
 
 .settings-control--logout
 .settings-control__button {
-    background: #8f3f46;
+    background: #8a4a3f;
 }
 
 /* 操作盤下部 */
@@ -4381,7 +4381,7 @@ input[type="submit"] {
     grid-template-columns: 44px minmax(0, 1fr);
     align-items: center;
 
-    background: #8f3f46;
+    background: #8a4a3f;
     border: 1px solid #6f3036;
     border-radius: 5px;
 
@@ -4447,7 +4447,7 @@ input[type="submit"] {
 }
 
 .movie-card__menu-action:hover {
-    color: #8f3f46;
+    color: #8a4a3f;
     background: transparent;
     transform: none;
 }
@@ -4585,7 +4585,7 @@ input[type="submit"] {
     padding: 8px 12px;
 
     color: #fffdf8;
-    background: #8f342d;
+    background: #8a4a3f;
     border-radius: 999px;
 
     font-family: "Oswald", sans-serif;
@@ -4597,7 +4597,7 @@ input[type="submit"] {
 }
 
 .cinema-empty__action:hover {
-    background: #7a2e27;
+    background: #7c4438;
 }
 
 /* Collection: ticket machine waiting for its first issue */
@@ -4851,7 +4851,7 @@ input[type="submit"] {
 /* Real search failure: tickets visibly jammed in the machine */
 
 .cinema-empty--jam {
-    border-color: rgba(166, 77, 80, .55);
+    border-color: rgba(154, 85, 72, .55);
 }
 
 .cinema-empty--jam
@@ -4960,7 +4960,7 @@ input[type="submit"] {
 }
 
 .top-nav__settings:hover {
-    color: #9d3e49;
+    color: #965044;
     transform: translateY(-1px);
 }
 
@@ -4993,7 +4993,7 @@ input[type="submit"] {
     align-items: center;
     gap: 5px;
 
-    color: #9d3e49;
+    color: #965044;
     background: rgba(255, 253, 248, 0.95);
 
     border: 4px double currentColor;
@@ -5455,7 +5455,7 @@ body:has(.start-card--achievements) {
 }
 
 .archive-tabs__link--active {
-    color: #8f3f46;
+    color: #8a4a3f;
     background: #fffdf8;
     box-shadow: 0 2px 5px rgba(95, 86, 74, 0.12);
 }
@@ -5496,7 +5496,7 @@ body:has(.start-card--achievements) {
 }
 
 .stats-summary__ticket span {
-    color: #8f3f46;
+    color: #8a4a3f;
     font-size: 8px;
     font-weight: 600;
 }
@@ -5549,7 +5549,7 @@ body:has(.start-card--achievements) {
 .stats-panel__eyebrow {
     margin: 0 0 5px;
 
-    color: #a64d50;
+    color: #9a5548;
     font-family: "Oswald", sans-serif;
     font-size: 8px;
     font-weight: 600;
@@ -5596,7 +5596,7 @@ body:has(.start-card--achievements) {
     display: grid;
     place-items: center;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     font-size: 12px;
     line-height: 1;
     text-decoration: none;
@@ -5714,7 +5714,7 @@ body:has(.start-card--achievements) {
 
     display: block;
 
-    background: #a64d50;
+    background: #9a5548;
     border-radius: 3px 3px 0 0;
 
     transform-origin: center bottom;
@@ -5746,7 +5746,7 @@ body:has(.start-card--achievements) {
     gap: 12px;
 
     background: #f5ede2;
-    border: 1px dashed rgba(143, 63, 70, 0.45);
+    border: 1px dashed rgba(138, 74, 63, 0.45);
     border-radius: 9px;
 }
 
@@ -5760,7 +5760,7 @@ body:has(.start-card--achievements) {
 }
 
 .genre-sync__title {
-    color: #8f3f46;
+    color: #8a4a3f;
     font-size: 9px;
     font-weight: 600;
 }
@@ -5777,8 +5777,8 @@ body:has(.start-card--achievements) {
     padding: 7px 10px;
 
     color: #fffdf8;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
+    background: #8a4a3f;
+    border: 1px solid #8a4a3f;
     border-radius: 999px;
     box-shadow: none;
 
@@ -5843,7 +5843,7 @@ body:has(.start-card--achievements) {
 
     display: block;
 
-    background: #a64d50;
+    background: #9a5548;
     border-radius: inherit;
     transform-origin: left center;
     animation: genre-bar-grow 430ms ease-out both;
@@ -5907,7 +5907,7 @@ body:has(.start-card--achievements) {
     display: grid;
     place-items: center;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     border: 2px double currentColor;
     border-radius: 50%;
 
@@ -6182,7 +6182,7 @@ body:has(.start-card--achievements) {
 }
 
 .achievement-sticker__seal:focus-visible {
-    outline: 2px solid #a64d50;
+    outline: 2px solid #9a5548;
     outline-offset: 3px;
     border-radius: 10px;
 }
@@ -6190,7 +6190,7 @@ body:has(.start-card--achievements) {
 @media (hover: hover) and (pointer: fine) {
     .achievement-sticker--unlocked
     .achievement-sticker__seal:focus-visible {
-        outline: 2px solid #a64d50;
+        outline: 2px solid #9a5548;
         outline-offset: 5px;
         border-radius: 10px;
     }
@@ -6479,7 +6479,7 @@ body:has(.start-card--achievements) {
     top: 0;
     left: 0;
 
-    color: #a64d50;
+    color: #9a5548;
 
     font-size: 10px;
     line-height: 1;
@@ -6719,7 +6719,7 @@ body:has(.start-card--achievements) {
     align-items: center;
     gap: 5px;
 
-    color: #a64d50;
+    color: #9a5548;
     background: rgba(255, 253, 248, 0.94);
 
     border: 4px double currentColor;
@@ -6936,7 +6936,7 @@ body:has(.start-card--achievements) {
 .no-tickets__title {
     margin: 0;
 
-    color: #a64d50;
+    color: #9a5548;
 
     font-family: "Oswald", sans-serif;
     font-size: 20px;
@@ -7449,7 +7449,7 @@ body:has(.start-card--achievements) {
 
     .top-nav__link:hover,
     .top-nav__settings:hover {
-        color: #8f3f46;
+        color: #8a4a3f;
         background: rgba(255, 253, 248, 0.72);
         border-color: rgba(37, 33, 30, 0.18);
 
@@ -7497,7 +7497,7 @@ body:has(.start-card--achievements) {
 /* ISSUE TICKET */
 .start-card:not(.start-card--issue)
 .top-nav__link:nth-of-type(1)::before {
-    color: #9d3e49;
+    color: #965044;
 }
 
 /* ABOUT */
@@ -7643,7 +7643,7 @@ body:has(.start-card--achievements) {
 
 /* 半券 */
 .top-nav__icon--ticket {
-    color: #9d3e49;
+    color: #965044;
 
     --top-nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%207h18v3a2%202%200%200%200%200%204v3H3v-3a2%202%200%200%200%200-4V7Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
 }
@@ -8552,20 +8552,20 @@ body:has(.start-card--achievements) {
     background:
         radial-gradient(
             circle at 18% 24%,
-            rgba(166, 77, 80, .38) 0 5%,
+            rgba(154, 85, 72, .38) 0 5%,
             transparent 7%
         ),
         radial-gradient(
             circle at 84% 36%,
-            rgba(166, 77, 80, .30) 0 4%,
+            rgba(154, 85, 72, .30) 0 4%,
             transparent 7%
         ),
         radial-gradient(
             circle at 34% 88%,
-            rgba(166, 77, 80, .34) 0 5%,
+            rgba(154, 85, 72, .34) 0 5%,
             transparent 8%
         ),
-        rgba(166, 77, 80, .18);
+        rgba(154, 85, 72, .18);
 
     border-radius: 47% 53% 49% 51%;
     filter: blur(2px);
@@ -8598,7 +8598,7 @@ body:has(.start-card--achievements) {
     width: var(--ink-size);
     height: var(--ink-size);
 
-    background: #a64d50;
+    background: #9a5548;
     border-radius: 48% 52% 45% 55%;
 
     opacity: 0;
@@ -10120,9 +10120,9 @@ html.is-keyboard-navigation
 
 /* Watch List：REMOVE処理中 */
 .watch-card__delete[aria-busy="true"] {
-    color: #8f3f46;
-    background: rgba(143, 63, 70, 0.06);
-    border-color: rgba(143, 63, 70, 0.55);
+    color: #8a4a3f;
+    background: rgba(138, 74, 63, 0.06);
+    border-color: rgba(138, 74, 63, 0.55);
 
     opacity: 0.7;
     cursor: wait;
@@ -10157,7 +10157,7 @@ html.is-keyboard-navigation
     align-items: center;
     justify-content: center;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     background: #fffaf0;
     border: 3px double currentColor;
     border-radius: 50%;
@@ -10245,7 +10245,7 @@ html.is-keyboard-navigation
 }
 
 .my-best__details .my-best__rating {
-    color: #8f3f46;
+    color: #8a4a3f;
     font-size: 10px;
     font-weight: 600;
 }
@@ -10256,7 +10256,7 @@ html.is-keyboard-navigation
 
     color: #756b60;
     background: #faf5ed;
-    border: 1px dashed rgba(143, 63, 70, 0.5);
+    border: 1px dashed rgba(138, 74, 63, 0.5);
     border-radius: 10px;
 
     font-family: "Oswald", sans-serif;
@@ -10274,7 +10274,7 @@ html.is-keyboard-navigation
     display: block;
     margin-bottom: 6px;
 
-    color: #8f3f46;
+    color: #8a4a3f;
     font-family: "Oswald", sans-serif;
     font-size: 8px;
     font-weight: 600;
@@ -10310,8 +10310,8 @@ html.is-keyboard-navigation
     padding: 0;
 
     color: #fffdf8;
-    background: #8f3f46;
-    border: 1px solid #8f3f46;
+    background: #8a4a3f;
+    border: 1px solid #8a4a3f;
     font-weight: 600;
     letter-spacing: 0.08em;
     cursor: pointer;
