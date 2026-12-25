@@ -1600,9 +1600,41 @@ def save_watch_movie(
     cast_ids=None,
     cast_names=None,
 ):
-    """ログイン中のユーザーのWatch Listへ映画を追加する。"""
+    """ログイン中のユーザーのWatch Listへ映画を追加し、重複した場合はFalseを返す。"""
 
     db = get_db()
+
+    if tmdb_id is not None:
+        existing_movie = db.execute(
+            """
+            SELECT id
+            FROM watch_list
+            WHERE user_id = %s
+              AND tmdb_id = %s
+            """,
+            (
+                user_id,
+                tmdb_id,
+            ),
+        ).fetchone()
+    else:
+        existing_movie = db.execute(
+            """
+            SELECT id
+            FROM watch_list
+            WHERE user_id = %s
+              AND title = %s
+              AND release_date IS NOT DISTINCT FROM %s
+            """,
+            (
+                user_id,
+                title,
+                release_date,
+            ),
+        ).fetchone()
+
+    if existing_movie is not None:
+        return False
 
     db.execute(
         """

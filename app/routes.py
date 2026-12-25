@@ -920,7 +920,7 @@ def create_watch_movie_from_candidate():
         flash("Enter a movie title.", "error")
         return redirect(url_for("main.watch_list"))
 
-    save_watch_movie(
+    added = save_watch_movie(
         user_id=g.user["id"],
         title=title,
         poster_path=poster_path,
@@ -931,6 +931,10 @@ def create_watch_movie_from_candidate():
         cast_ids=cast_ids,
         cast_names=cast_names,
     )
+
+    if added is False:
+        flash("Already in Watch List.", "error")
+        return redirect(url_for("main.watch_list"))
 
     flash("Added to Watch List.", "success")
 
