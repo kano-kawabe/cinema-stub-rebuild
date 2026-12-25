@@ -87,12 +87,47 @@ document.addEventListener("pointerdown", () => {
     );
 });
 
+const hasFutureWatchDate = (form) => {
+    const watchDate = form.querySelector(
+        '[name="watch_date"]'
+    )?.value;
+
+    if (!watchDate) {
+        return false;
+    }
+
+    const todayParts = new Intl.DateTimeFormat(
+        "en-US",
+        {
+            timeZone: "Asia/Tokyo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }
+    ).formatToParts(new Date());
+
+    const todayValues = Object.fromEntries(
+        todayParts.map((part) => [part.type, part.value])
+    );
+    const todayInJapan = [
+        todayValues.year,
+        todayValues.month,
+        todayValues.day,
+    ].join("-");
+
+    return watchDate > todayInJapan;
+};
+
 const issueButton = document.querySelector("[data-issue-submit]");
 
 if (issueButton) {
     const issueForm = issueButton.closest("form");
 
     issueForm.addEventListener("submit", (event) => {
+        if (hasFutureWatchDate(issueForm)) {
+            return;
+        }
+
         event.preventDefault();
 
         issueButton.disabled = true;
@@ -114,6 +149,10 @@ if (editButton) {
     const editForm = editButton.closest("form");
 
     editForm.addEventListener("submit", (event) => {
+        if (hasFutureWatchDate(editForm)) {
+            return;
+        }
+
         event.preventDefault();
 
         editButton.disabled = true;

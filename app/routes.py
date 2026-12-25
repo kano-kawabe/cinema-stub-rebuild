@@ -524,7 +524,18 @@ def validate_movie_form(
         return "Enter a movie title."
 
     if not watch_date:
-        return "鑑賞日を入力してください。"
+        return "Enter a watch date."
+
+    try:
+        watched_on = datetime.strptime(
+            watch_date,
+            "%Y-%m-%d",
+        ).date()
+    except ValueError:
+        return "Enter a valid watch date."
+
+    if watched_on > today_in_japan():
+        return "Watch date cannot be in the future."
 
     if viewing_method not in {
         "theater",
@@ -533,15 +544,15 @@ def validate_movie_form(
         return "Choose where you watched the movie."
 
     if not rating:
-        return "評価を選択してください。"
+        return "Select a rating."
 
     try:
         rating_number = int(rating)
     except ValueError:
-        return "評価が正しくありません。"
+        return "Enter a valid rating."
 
     if rating_number not in range(1, 6):
-        return "評価は1から5までで選択してください。"
+        return "Rating must be between 1 and 5."
 
     return None
 
