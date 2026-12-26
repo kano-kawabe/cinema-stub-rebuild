@@ -119,6 +119,18 @@ def create_app():
             """
         )
 
+        database.execute(
+            """
+            CREATE TABLE IF NOT EXISTS login_attempts (
+                username TEXT PRIMARY KEY,
+                failed_count INTEGER NOT NULL DEFAULT 0,
+                locked_until TIMESTAMPTZ,
+                updated_at TIMESTAMPTZ NOT NULL
+                    DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+
         database.commit()
 
     def generate_csrf_token():

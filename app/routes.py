@@ -19,7 +19,7 @@ from werkzeug.security import (
     check_password_hash,
     generate_password_hash,
 )
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from app.achievement_catalog import (
     DOUBLE_FEATURE_ACHIEVEMENT,
@@ -199,10 +199,38 @@ def login():
     if request.method == "POST":
         username = request.form["username"].strip()
         password = request.form["password"]
+        attempt_key = username.casefold()
 
         from app.db import get_db
 
-        user = get_db().execute(
+        db = get_db()
+        attempt = db.execute(
+            """
+            SELECT failed_count, locked_until
+            FROM login_attempts
+            WHERE username = %s
+            """,
+            (attempt_key,),
+        ).fetchone()
+
+        if attempt is not None and attempt["locked_until"] is not None:
+            if attempt["locked_until"] > datetime.now(timezone.utc):
+                flash(
+                    "Too many failed attempts. Try again later.",
+                    "error",
+                )
+                return render_template("login.html")
+
+            db.execute(
+                """
+                DELETE FROM login_attempts
+                WHERE username = %s
+                """,
+                (attempt_key,),
+            )
+            db.commit()
+
+        user = db.execute(
             """
             SELECT id, username, password_hash
             FROM users
@@ -222,10 +250,46 @@ def login():
             error = "Username or password is incorrect."
 
         if error is None:
+            db.execute(
+                """
+                DELETE FROM login_attempts
+                WHERE username = %s
+                """,
+                (attempt_key,),
+            )
+            db.commit()
             session.clear()
             session["user_id"] = user["id"]
 
             return redirect(url_for("main.index"))
+
+        failed_attempt = db.execute(
+            """
+            INSERT INTO login_attempts (
+                username,
+                failed_count,
+                locked_until,
+                updated_at
+            )
+            VALUES (%s, 1, NULL, CURRENT_TIMESTAMP)
+            ON CONFLICT (username) DO UPDATE SET
+                failed_count =
+                    login_attempts.failed_count + 1,
+                locked_until = CASE
+                    WHEN login_attempts.failed_count + 1 >= 5
+                    THEN CURRENT_TIMESTAMP
+                        + INTERVAL '15 minutes'
+                    ELSE NULL
+                END,
+                updated_at = CURRENT_TIMESTAMP
+            RETURNING failed_count
+            """,
+            (attempt_key,),
+        ).fetchone()
+        db.commit()
+
+        if failed_attempt["failed_count"] >= 5:
+            error = "Too many failed attempts. Try again later."
 
         flash(error, "error")
 
