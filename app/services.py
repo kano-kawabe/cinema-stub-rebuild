@@ -884,8 +884,9 @@ def build_viewing_stats(movie_rows, selected_year):
                 -len(face["films"]),
                 face["name"].casefold(),
             ),
-        )[:8]
-    ]
+        )
+        if face["viewing_count"] >= 2
+    ][:5]
 
     busiest_month_count = monthly_max
     busiest_month = None
