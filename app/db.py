@@ -39,6 +39,97 @@ def init_db():
         cursor.execute(schema)
 
     db.commit()
+    migrate_db()
+
+
+def migrate_db():
+    """既存DBへ不足しているカラムとテーブルを追加する。"""
+
+    db = get_db()
+
+    db.execute(
+        """
+        ALTER TABLE movies
+        ADD COLUMN IF NOT EXISTS viewing_method TEXT
+            NOT NULL DEFAULT 'theater'
+        """
+    )
+
+    db.execute(
+        """
+        ALTER TABLE movies
+            ADD COLUMN IF NOT EXISTS tmdb_id BIGINT,
+            ADD COLUMN IF NOT EXISTS runtime_minutes INTEGER,
+            ADD COLUMN IF NOT EXISTS genres TEXT[]
+                NOT NULL DEFAULT '{}'::TEXT[],
+            ADD COLUMN IF NOT EXISTS cast_ids BIGINT[]
+                NOT NULL DEFAULT '{}'::BIGINT[],
+            ADD COLUMN IF NOT EXISTS cast_names TEXT[]
+                NOT NULL DEFAULT '{}'::TEXT[]
+        """
+    )
+
+    db.execute(
+        """
+        ALTER TABLE watch_list
+            ADD COLUMN IF NOT EXISTS tmdb_id BIGINT,
+            ADD COLUMN IF NOT EXISTS runtime_minutes INTEGER,
+            ADD COLUMN IF NOT EXISTS genres TEXT[]
+                NOT NULL DEFAULT '{}'::TEXT[],
+            ADD COLUMN IF NOT EXISTS cast_ids BIGINT[]
+                NOT NULL DEFAULT '{}'::BIGINT[],
+            ADD COLUMN IF NOT EXISTS cast_names TEXT[]
+                NOT NULL DEFAULT '{}'::TEXT[]
+        """
+    )
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS annual_best (
+            user_id INTEGER NOT NULL,
+            best_year INTEGER NOT NULL
+                CHECK (best_year BETWEEN 1900 AND 2100),
+            rank_position INTEGER NOT NULL
+                CHECK (rank_position BETWEEN 1 AND 5),
+            movie_id INTEGER NOT NULL,
+
+            PRIMARY KEY (
+                user_id,
+                best_year,
+                rank_position
+            ),
+            UNIQUE (
+                user_id,
+                best_year,
+                movie_id
+            ),
+
+            CONSTRAINT annual_best_user_id_fkey
+                FOREIGN KEY (user_id)
+                REFERENCES users (id)
+                ON DELETE CASCADE,
+
+            CONSTRAINT annual_best_movie_id_fkey
+                FOREIGN KEY (movie_id)
+                REFERENCES movies (id)
+                ON DELETE CASCADE
+        )
+        """
+    )
+
+    db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS login_attempts (
+            username TEXT PRIMARY KEY,
+            failed_count INTEGER NOT NULL DEFAULT 0,
+            locked_until TIMESTAMPTZ,
+            updated_at TIMESTAMPTZ NOT NULL
+                DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+
+    db.commit()
 
 
 @click.command("init-db")
@@ -51,6 +142,14 @@ def init_db_command():
     )
     init_db()
     click.echo("Initialized the Cinema Stub database.")
+
+
+@click.command("migrate-db")
+def migrate_db_command():
+    """不足しているカラムとテーブルを既存DBへ追加する。"""
+
+    migrate_db()
+    click.echo("Database migration completed.")
 
 
 @click.command("create-user")
@@ -152,5 +251,6 @@ def init_app(app):
 
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+    app.cli.add_command(migrate_db_command)
     app.cli.add_command(create_user_command)
     app.cli.add_command(reset_password_command)
